@@ -88,17 +88,20 @@ function createEngine(){
  const worker=new Worker('./stockfish-worker.js');engine=worker;
  engineReady=new Promise((resolve,reject)=>{
   const timeout=setTimeout(()=>reject(new Error('Tempo esgotado ao carregar o Stockfish.')),30000);
-  worker.onerror=()=>{clearTimeout(timeout);reject(new Error('Não foi possível carregar o adversário. Verifique a internet.'))};
+  worker.onerror=e=>{clearTimeout(timeout);reject(new Error('Falha ao carregar Stockfish: '+(e.message||'erro de rede ou arquivo bloqueado.')))};
   worker.onmessage=e=>{
-   const msg=String(e.data||'');
-   if(msg==='uciok')worker.postMessage('isready');
-   else if(msg==='readyok'){clearTimeout(timeout);$('engineStatus').textContent='Stockfish pronto para jogar.';resolve(worker)}
-   else if(msg.startsWith('bestmove ')){
-    computerThinking=false;
-    const uci=msg.split(/\s+/)[1];
-    if(uci&&uci!=='(none)'&&isComputerTurn()){
-     const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});
-     if(result){last={from:result.from,to:result.to};selected=null;$('feedback').textContent='Computador jogou '+result.san+'.';render()}
+   const lines=String(e.data||'').split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+   for(const msg of lines){
+    if(msg.startsWith('engineerror ')){clearTimeout(timeout);reject(new Error(msg.slice(12)));return}
+    if(msg==='uciok')worker.postMessage('isready');
+    else if(msg==='readyok'){clearTimeout(timeout);$('engineStatus').textContent='Stockfish pronto para jogar.';resolve(worker)}
+    else if(msg.startsWith('bestmove ')){
+     computerThinking=false;
+     const uci=msg.split(/\s+/)[1];
+     if(uci&&uci!=='(none)'&&isComputerTurn()){
+      const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});
+      if(result){last={from:result.from,to:result.to};selected=null;$('feedback').textContent='Computador jogou '+result.san+'.';render()}
+     }
     }
    }
   };
