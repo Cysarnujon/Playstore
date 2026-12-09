@@ -52,15 +52,15 @@
 <div class="app">
 <header class="top">
   <div class="brand"><div class="brand-mark">✦</div><div><h1>ATLAS</h1><small>ÁLBUM DE COLECIONÁVEIS</small></div></div>
-  <div class="wallet" id="totalBadge">✧ 0 / 219</div>
+  <div class="wallet" id="totalBadge">✧ 0 / 274</div>
 </header>
 <main>
 <section id="home">
-  <div class="hero"><div class="eyebrow">Sua jornada começa aqui</div><h2>Um universo<br>para descobrir.</h2><p>Explore 17 coleções de mitologias, criaturas lendárias e animais de diferentes regiões do planeta. Todas as cartas estão disponíveis desde o início. Cada carta descoberta passa a fazer parte do seu álbum.</p></div>
+  <div class="hero"><div class="eyebrow">Sua jornada começa aqui</div><h2>Um universo<br>para descobrir.</h2><p>Explore 25 coleções de mitologias, criaturas lendárias, natureza e festas culturais. Todas as cartas estão disponíveis desde o início. Cada carta descoberta passa a fazer parte do seu álbum.</p></div>
   <div class="stats">
     <div class="stat"><strong id="uniqueCount">0</strong><span>Cartas descobertas</span></div>
     <div class="stat"><strong id="percentCount">0%</strong><span>Álbum completo</span></div>
-    <div class="stat"><strong id="availableCount">219</strong><span>Cartas disponíveis</span></div>
+    <div class="stat"><strong id="availableCount">274</strong><span>Cartas disponíveis</span></div>
   </div>
   <div class="section-head"><div><h3>Escolha um baralho</h3><p>Entre em uma coleção para ver suas cartas.</p></div></div>
   <div class="deck-grid" id="deckGrid"></div>
@@ -140,6 +140,77 @@ const deckData = [
 ]}
 ,{id:"fish",name:"Peixes",short:"Peixes",symbol:"🐟",bg:"linear-gradient(135deg,#174c68,#40a5ad)",cards:[
 ["Tubarão-baleia","🦈","Maior peixe atual, alimenta-se filtrando plâncton."],["Piranha","🐟","Peixe de água doce sul-americano com dentes afiados."],["Peixe-disco","🐠","Peixe amazônico de corpo arredondado, conhecido por suas cores e padrões."],["Peixe-cirurgião","🐠","Peixe recifal reconhecido por espinhos afiados próximos à cauda."],["Peixe-leão","🦁","Peixe recifal com espinhos venenosos."],["Atum-rabilho","🐟","Peixe veloz de grande porte e corpo hidrodinâmico."],["Peixe-espada","🗡️","Predador oceânico com bico longo e achatado."],["Baiacu","🐡","Peixe que pode inflar o corpo quando ameaçado."],["Peixe-agulha","🐟","Peixe de corpo alongado e focinho comprido, comum em águas costeiras."],["Enguia-elétrica","⚡","Peixe sul-americano capaz de produzir descargas elétricas."],["Peixe-lua","🌕","Peixe de corpo arredondado que vive em mar aberto."],["Salmão","🐟","Peixe migratório que muitas espécies levam do mar aos rios."]
+]},
+{id:"folclore",name:"Folclore Brasileiro",short:"Folclore",symbol:"🪇",bg:"linear-gradient(135deg,#174d3d,#b37a38)",cards:[
+["Saci-pererê","🧢","Menino de uma perna só que usa gorro vermelho e apronta travessuras."],
+["Curupira","🌳","Guardião das florestas, famoso pelos pés virados para trás."],
+["Iara","🧜‍♀️","Misteriosa Mãe-d'Água que encanta com seu canto nos rios."],
+["Boitatá","🐍","Serpente de fogo que protege os campos contra quem ameaça a natureza."],
+["Cuca","🐊","Bruxa do folclore representada como uma criatura semelhante a um jacaré."],
+["Boto-cor-de-rosa","🐬","Encantado dos rios amazônicos que, nas lendas, assume forma humana."],
+["Mula sem cabeça","🔥","Aparição lendária que galopa soltando chamas no lugar da cabeça."],
+["Negrinho do Pastoreio","🕯️","Personagem lendário gaúcho associado à busca de objetos perdidos e à esperança."],
+["Vitória-régia","🌺","Lenda indígena explica a origem da planta aquática que floresce à noite."],
+["Caipora","🦌","Protetor dos animais e da mata, que confunde caçadores e invasores."],
+["Mapinguari","👹","Criatura gigantesca das lendas amazônicas, temida nas profundezas da floresta."],
+["Corpo-seco","👻","Assombração de uma pessoa rejeitada pela terra após uma vida de maldades."]
+]},
+{id:"elements",name:"Elementos Naturais",short:"Elementos",symbol:"🌋",bg:"linear-gradient(135deg,#164e67,#4d8a86)",cards:[
+["Terra","🌱","Elemento da firmeza, dos minerais, das montanhas e da vida que brota."],
+["Água","🌊","Elemento dos rios, mares e chuvas; símbolo de fluidez e transformação."],
+["Fogo","🔥","Energia das chamas, do calor e das mudanças; pode aquecer ou consumir."],
+["Ar","🌬️","Elemento invisível dos ventos e da atmosfera, essencial à respiração."],
+["Éter","✨","Quinto elemento presente em antigas tradições filosóficas, associado ao espaço celeste."]
+]},
+{id:"christmas",name:"Natal",short:"Natal",symbol:"🎄",bg:"linear-gradient(135deg,#174b35,#a52d3a)",cards:[
+["Árvore de Natal","🎄","Árvore decorada que representa vida, celebração e união."],
+["Papai Noel","🎅","Personagem natalino que entrega presentes às crianças."],
+["Estrela de Belém","⭐","Estrela que, na tradição cristã, guiou os Reis Magos."],
+["Presépio","🛖","Representação do nascimento de Jesus em Belém."],
+["Rena","🦌","Animal que, na tradição popular, puxa o trenó do Papai Noel."],
+["Guirlanda","🎀","Enfeite circular colocado nas portas como símbolo de boas-vindas."]
+]},
+{id:"newyear",name:"Ano Novo",short:"Ano Novo",symbol:"🎆",bg:"linear-gradient(135deg,#263c70,#b68b42)",cards:[
+["Fogos da Virada","🎆","Luzes no céu que celebram a chegada de um novo ano."],
+["Réveillon","🥂","Celebração da passagem de um ano para o seguinte."],
+["Uvas da Sorte","🍇","Tradição de comer doze uvas e fazer desejos para o novo ano."],
+["Lentilha","🥣","Alimento associado à prosperidade em tradições de Ano Novo."],
+["Roupa Branca","🤍","Costume popular no Brasil ligado ao desejo de paz e renovação."],
+["Contagem Regressiva","⏳","Contagem dos últimos segundos antes da virada do calendário."]
+]},
+{id:"carnival",name:"Carnaval",short:"Carnaval",symbol:"🎭",bg:"linear-gradient(135deg,#702c83,#e19b35)",cards:[
+["Samba","🥁","Gênero musical e dança fundamentais em muitas celebrações carnavalescas."],
+["Máscara","🎭","Adereço tradicional que transforma a aparência durante a festa."],
+["Confete","🎊","Pequenos pedaços coloridos de papel lançados para celebrar."],
+["Serpentina","🎉","Tira longa de papel colorido usada como enfeite festivo."],
+["Passista","💃","Dançarino ou dançarina que expressa o samba com ritmo e habilidade."],
+["Trio Elétrico","🚚","Caminhão adaptado com som e músicos que anima blocos de rua."]
+]},
+{id:"junina",name:"Festa Junina",short:"Junina",symbol:"🌽",bg:"linear-gradient(135deg,#8a4c24,#d4a23d)",cards:[
+["Fogueira","🔥","Fogo tradicional das festas juninas, símbolo de encontro e celebração."],
+["Bandeirinhas","🏳️","Enfeites coloridos que decoram ruas, pátios e arraiais."],
+["Milho","🌽","Ingrediente central de pratos típicos como pamonha, curau e canjica."],
+["Quadrilha","🕺","Dança coletiva com passos e comandos inspirados em festas populares."],
+["Balão Junino","🏮","Enfeite tradicional das festas; soltar balões é perigoso e proibido no Brasil."],
+["Sanfonа","🪗","Instrumento de fole muito presente no forró e nas festas juninas."]
+]},
+{id:"virtues",name:"7 Virtudes",short:"Virtudes",symbol:"🕊️",bg:"linear-gradient(135deg,#344d78,#b7a66c)",cards:[
+["Fé","🕊️","Confiança no que se acredita e esperança diante do desconhecido."],
+["Esperança","🌅","Virtude de esperar e trabalhar por um bem futuro."],
+["Caridade","❤️","Amor ao próximo expresso em cuidado, generosidade e ajuda."],
+["Prudência","🦉","Capacidade de refletir e escolher o caminho adequado."],
+["Justiça","⚖️","Dar a cada pessoa o que lhe é devido, com equidade."],
+["Fortaleza","🛡️","Coragem e firmeza para enfrentar dificuldades e fazer o bem."],
+["Temperança","🍃","Moderação que equilibra desejos, prazeres e atitudes."]
+]},
+{id:"sins",name:"7 Pecados Capitais",short:"Pecados",symbol:"⚖️",bg:"linear-gradient(135deg,#4a2030,#9c493f)",cards:[
+["Soberba","👑","Orgulho excessivo que coloca o próprio valor acima dos demais."],
+["Avareza","💰","Desejo exagerado de acumular riquezas e possuir cada vez mais."],
+["Luxúria","🌹","Busca desordenada por prazer sensual, sem considerar limites e consequências."],
+["Inveja","💚","Tristeza ou ressentimento diante do bem ou sucesso de outra pessoa."],
+["Gula","🍗","Excesso no comer e no beber, além das próprias necessidades."],
+["Ira","🌋","Raiva descontrolada que pode levar à agressividade e à injustiça."],
+["Preguiça","🛌","Desânimo ou negligência diante das responsabilidades e do bem a realizar."]
 ]}
 ];
 const rarities=["Comum","Rara","Épica","Lendária","Mítica"];
