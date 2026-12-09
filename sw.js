@@ -1,4 +1,4 @@
-const CACHE_NAME = "gemini-offline-v5";
+const CACHE_NAME = "gemini-offline-v6";
 const FILES = [
   "./",
   "./index.html",
@@ -27,11 +27,11 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
-  // Navegação: prioriza a versão publicada no GitHub Pages para evitar
-  // abrir uma página antiga salva no cache (ex.: PalavraPlay).
+  // Sempre tenta buscar a página publicada sem reutilizar uma resposta HTTP antiga.
   if (event.request.mode === "navigate") {
+    const freshRequest = new Request(event.request, { cache: "no-store" });
     event.respondWith(
-      fetch(event.request)
+      fetch(freshRequest)
         .then(response => {
           if (response && response.ok) {
             const copy = response.clone();
