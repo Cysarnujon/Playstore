@@ -1,4 +1,4 @@
-const CACHE_NAME = "playstore-offline-v24";
+const CACHE_NAME = "playstore-offline-v25";
 const FILES = [
   "./snake-io/",
   "./snake-io/index.html",
