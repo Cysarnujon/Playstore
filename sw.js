@@ -1,9 +1,9 @@
-const CACHE_NAME = "gemini-offline-v6";
+const CACHE_NAME = "gemini-offline-v7";
 const FILES = [
   "./",
   "./index.html",
   "./matematica/",
-  "./matematica/index.html",
+  "./matematica/index.html",\n  "./sudoku/",\n  "./sudoku/index.html",
   "./palavras-cruzadas/",
   "./palavras-cruzadas/index.html"
 ];
