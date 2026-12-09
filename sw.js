@@ -1,4 +1,4 @@
-const CACHE_NAME = "playstore-offline-v13";
+const CACHE_NAME = "playstore-offline-v14";
 const FILES = [
   "./",
   "./index.html",
