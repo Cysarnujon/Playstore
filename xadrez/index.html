@@ -95,7 +95,7 @@ function createEngine(){
    else if(msg==='readyok'){clearTimeout(timeout);$('engineStatus').textContent='Stockfish pronto para jogar.';resolve(worker)}
    else if(msg.startsWith('bestmove ')){
     computerThinking=false;
-    const uci=msg.split(/\\s+/)[1];
+    const uci=msg.split(/\s+/)[1];
     if(uci&&uci!=='(none)'&&isComputerTurn()){
      const result=game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});
      if(result){last={from:result.from,to:result.to};selected=null;$('feedback').textContent='Computador jogou '+result.san+'.';render()}
@@ -110,7 +110,7 @@ async function computerMove(){
  if(!isComputerTurn()||computerThinking)return;
  computerThinking=true;selected=null;$('feedback').textContent='Computador pensando...';$('engineStatus').textContent='Preparando o Stockfish...';render();
  try{const w=await createEngine();if(!isComputerTurn())return;w.postMessage('position fen '+game.fen());w.postMessage('go depth '+depths[difficulty])}
- catch(e){computerThinking=false;$('engineStatus').textContent=e.message;$('feedback').textContent='O adversário não iniciou. Tente novamente ou jogue no modo local.';render()}
+ catch(e){stopEngine();$('engineStatus').textContent=e.message;$('feedback').textContent='O adversário não iniciou. Tente novamente ou jogue no modo local.';render()}
 }
 const glyph={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
 let selected=null,orientation='w',last=null,pending=null;
@@ -130,9 +130,9 @@ function render(){
   b.addEventListener('click',()=>tap(sq));board.append(b);
  }
  const side=game.turn()==='w'?'Brancas':'Pretas';
- $('turn').textContent=game.isGameOver()?'Partida encerrada':side+' jogam';
+ $('turn').textContent=game.isGameOver()?'Partida encerrada':(isComputerTurn()?'Computador joga':side+' jogam');
  $('status').textContent=game.isCheckmate()?'Xeque-mate!':game.isStalemate()?'Empate por afogamento.':game.isThreefoldRepetition()?'Empate por repetição.':game.isInsufficientMaterial()?'Empate por material insuficiente.':game.isDraw()?'Empate.':game.isCheck()?'Xeque!':'Partida em andamento';
- $('moveCount').textContent='Lance '+game.moveNumber();$('player').textContent=side;$('detail').textContent=game.isGameOver()?'Resultado final':game.isCheck()?'Rei em xeque':'Sua vez de jogar';$('undo').disabled=game.history().length===0;renderMoves();
+ $('moveCount').textContent='Lance '+game.moveNumber();$('player').textContent=side;$('detail').textContent=game.isGameOver()?'Resultado final':game.isCheck()?'Rei em xeque':(isComputerTurn()?'Aguardando o computador':'Sua vez de jogar');$('undo').disabled=game.history().length===0;renderMoves();
 }
 function tap(sq){
  if(game.isGameOver()||pending||isComputerTurn()||computerThinking)return;const piece=game.get(sq);
