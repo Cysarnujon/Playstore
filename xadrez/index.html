@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769aa">
+<title>Xadrez — Jogos Gemini</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#273445;background:#f3f5f7;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}header{background:#1769aa;color:#fff;padding:15px max(16px,calc((100% - 1000px)/2));font-size:21px;font-weight:900}
+header a{color:#fff;text-decoration:none}header span{color:#ffdc50}
+main{max-width:1000px;margin:22px auto;padding:0 14px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+h1{font-size:25px;margin:0 0 5px}.sub{color:#718093;font-size:14px;margin:0}.topline a{color:#1769aa;text-decoration:none;font-size:14px;font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:16px;align-items:start}
+.panel{background:#fff;border:1px solid #e1e6eb;border-radius:10px;padding:15px;margin-bottom:14px;min-width:0}
+.board-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.turn{font-size:15px;font-weight:800}.status{font-size:12px;color:#718093;margin-top:3px}
+.board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:3px solid #34485f;border-radius:5px;overflow:hidden;touch-action:manipulation}
+.square{position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0;border:0;border-radius:0;line-height:1;cursor:pointer}
+.square.light{background:#f0e6d2}.square.dark{background:#8aa2b8}.square.selected{box-shadow:inset 0 0 0 4px #f5c84c}.square.last{background:#c4c66e}.square.check{background:#e77c79}
+.piece{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif;font-size:clamp(27px,6.5vw,64px);line-height:1;user-select:none}
+.white-piece{color:#fff;text-shadow:-1px -1px 0 #26364a,1px -1px 0 #26364a,-1px 1px 0 #26364a,1px 1px 0 #26364a}
+.black-piece{color:#172333;text-shadow:0 1px 0 #fff8}
+.coord{position:absolute;left:3px;top:3px;font-size:9px;font-weight:800;opacity:.75;pointer-events:none}.light .coord{color:#40536a}.dark .coord{color:#fff}
+.dot{position:absolute;width:23%;height:23%;border-radius:50%;background:#1b694b70;pointer-events:none}.ring{position:absolute;inset:5%;border:4px solid #1b694b80;border-radius:50%;pointer-events:none}
+button,select{font:inherit}button{border:1px solid #d5dde5;border-radius:7px;padding:10px 12px;background:#fff;color:#29394c;font-weight:700;cursor:pointer}
+button:hover{border-color:#1769aa}button:disabled{opacity:.4;cursor:default}.primary{background:#1769aa;color:#fff;border-color:#1769aa}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.controls button{flex:1;min-width:90px}
+.side-title{font-size:15px;margin:0 0 11px}.info{background:#f3f7fb;border:1px solid #e5edf5;border-radius:8px;padding:11px;margin-bottom:15px}.info strong{display:block;font-size:14px}.info span{font-size:12px;color:#718093}
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;max-height:270px;overflow:auto;background:#f8fafc;border:1px solid #e7ebef;border-radius:7px;padding:9px;min-height:75px}
+.move{display:flex;gap:8px;padding:5px 6px;border-radius:5px;font-size:13px}.move.current{background:#e5f1fb}.move-no{color:#8995a3;min-width:19px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;font-size:12px;padding:9px 7px}
+.note{font-size:12px;line-height:1.5;color:#7b8795;margin:12px 0 0}
+.promotion{display:none;position:fixed;inset:0;background:#18263899;z-index:5;place-items:center;padding:16px}.promotion.show{display:grid}.dialog{width:min(340px,100%);background:white;border-radius:12px;padding:18px;box-shadow:0 12px 40px #0003}.dialog h2{font-size:17px;margin:0 0 12px}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.choices button{font-size:36px;padding:8px 2px;color:#26384d}.dialog p{font-size:12px;color:#718093}
+@media(max-width:760px){main{margin:15px auto}.layout{grid-template-columns:1fr}.panel{padding:12px}.piece{font-size:clamp(26px,10vw,55px)}.moves{max-height:180px}.topline{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><a href="../index.html">JOGOS <span>GEMINI</span></a></header>
+<main>
+<div class="topline"><div><h1>Xadrez</h1><p class="sub">Pense antes de mover. Proteja seu rei e dê xeque-mate!</p></div><a href="../index.html">← Todos os jogos</a></div>
+<div class="layout">
+<section class="panel">
+<div class="board-top"><div><div class="turn" id="turn">Brancas jogam</div><div class="status" id="status">Partida iniciada</div></div><div class="status" id="moveCount">Lance 1</div></div>
+<div class="board" id="board" role="group" aria-label="Tabuleiro de xadrez"></div>
+<div class="controls"><button id="undo">↶ Desfazer</button><button class="primary" id="restart">Nova partida</button><button id="flip">⇅ Girar</button></div>
+<p class="note">Toque em uma peça para selecioná-la. As casas possíveis serão destacadas. Jogo local para duas pessoas no mesmo dispositivo.</p>
+</section>
+<aside class="panel">
+<div class="info"><strong id="player">Brancas</strong><span id="detail">Sua vez de jogar</span></div>
+<h2 class="side-title">Histórico de jogadas</h2>
+<div class="moves" id="moves"><span class="note">As jogadas aparecerão aqui.</span></div>
+<div class="actions"><button id="copyPgn">Copiar PGN</button><button id="copyFen">Copiar FEN</button></div>
+<p class="note" id="feedback" aria-live="polite">Inclui roque, en passant, promoção, xeque, xeque-mate e empate.</p>
+</aside>
+</div>
+</main>
+<div class="promotion" id="promotion" role="dialog" aria-modal="true" aria-labelledby="promotionTitle">
+<div class="dialog"><h2 id="promotionTitle">Escolha a peça para promoção</h2><div class="choices" id="choices"></div><p>Escolha dama, torre, bispo ou cavalo.</p><button id="cancelPromotion">Cancelar</button></div>
+</div>
+<script type="module">
+import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js';
+const game=new Chess(),$=id=>document.getElementById(id),files='abcdefgh';
+const glyph={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
+let selected=null,orientation='w',last=null,pending=null;
+const name=(f,r)=>files[f]+r;
+function checkKing(){if(!game.isCheck())return null;const color=game.turn();for(let r=1;r<=8;r++)for(let f=0;f<8;f++){const s=name(f,r),p=game.get(s);if(p&&p.type==='k'&&p.color===color)return s}return null}
+function legal(){return selected?game.moves({square:selected,verbose:true}):[]}
+function render(){
+ const board=$('board');board.innerHTML='';const ranks=orientation==='w'?[8,7,6,5,4,3,2,1]:[1,2,3,4,5,6,7,8],cols=orientation==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0],moves=legal(),targets=new Set(moves.map(m=>m.to)),king=checkKing();
+ for(const rank of ranks)for(const file of cols){
+  const sq=name(file,rank),piece=game.get(sq),b=document.createElement('button');b.type='button';b.className='square '+((file+rank)%2===0?'light':'dark');
+  if(sq===selected)b.classList.add('selected');if(last&&(sq===last.from||sq===last.to))b.classList.add('last');if(sq===king)b.classList.add('check');
+  b.setAttribute('aria-label',sq+(piece?' peça '+piece.type:' vazio'));
+  if((orientation==='w'&&file===0)||(orientation==='b'&&file===7)){const c=document.createElement('span');c.className='coord';c.textContent=rank;b.append(c)}
+  if((orientation==='w'&&rank===1)||(orientation==='b'&&rank===8)){const c=document.createElement('span');c.className='coord';c.style.cssText='left:auto;right:3px;top:auto;bottom:3px';c.textContent=files[file];b.append(c)}
+  if(piece){const p=document.createElement('span');p.className='piece '+(piece.color==='w'?'white-piece':'black-piece');p.textContent=glyph[piece.color][piece.type];b.append(p)}
+  if(targets.has(sq)){const mark=document.createElement('span');mark.className=piece?'ring':'dot';b.append(mark)}
+  b.addEventListener('click',()=>tap(sq));board.append(b);
+ }
+ const side=game.turn()==='w'?'Brancas':'Pretas';
+ $('turn').textContent=game.isGameOver()?'Partida encerrada':side+' jogam';
+ $('status').textContent=game.isCheckmate()?'Xeque-mate!':game.isStalemate()?'Empate por afogamento.':game.isThreefoldRepetition()?'Empate por repetição.':game.isInsufficientMaterial()?'Empate por material insuficiente.':game.isDraw()?'Empate.':game.isCheck()?'Xeque!':'Partida em andamento';
+ $('moveCount').textContent='Lance '+game.moveNumber();$('player').textContent=side;$('detail').textContent=game.isGameOver()?'Resultado final':game.isCheck()?'Rei em xeque':'Sua vez de jogar';$('undo').disabled=game.history().length===0;renderMoves();
+}
+function tap(sq){
+ if(game.isGameOver()||pending)return;const piece=game.get(sq);
+ if(selected){const choices=legal().filter(m=>m.to===sq);if(choices.length){if(choices.some(m=>m.promotion)){showPromotion(selected,sq);return}move(selected,sq);return}
+  if(piece&&piece.color===game.turn()){selected=sq;render();return}selected=null;render();return}
+ if(piece&&piece.color===game.turn()){selected=sq;render()}
+}
+function move(from,to,promotion='q'){try{const m=game.move({from,to,promotion});last={from:m.from,to:m.to};selected=null;$('feedback').textContent=m.san+' — '+(m.color==='w'?'Brancas':'Pretas');render()}catch(e){$('feedback').textContent='Movimento inválido.'}}
+function showPromotion(from,to){pending={from,to};$('choices').innerHTML='';for(const type of ['q','r','b','n']){const b=document.createElement('button');b.textContent=glyph[game.turn()][type];b.setAttribute('aria-label',({q:'Dama',r:'Torre',b:'Bispo',n:'Cavalo'})[type]);b.onclick=()=>{const p=pending;hidePromotion();move(p.from,p.to,type)};$('choices').append(b)}$('promotion').classList.add('show')}
+function hidePromotion(){pending=null;$('promotion').classList.remove('show')}
+function renderMoves(){const el=$('moves'),h=game.history();el.innerHTML='';if(!h.length){el.innerHTML='<span class="note">As jogadas aparecerão aqui.</span>';return}for(let i=0;i<h.length;i+=2){const row=document.createElement('div');row.className='move'+(i+2>=h.length?' current':'');const n=document.createElement('span');n.className='move-no';n.textContent=(Math.floor(i/2)+1)+'.';const w=document.createElement('span');w.textContent=h[i];const b=document.createElement('span');b.textContent=h[i+1]||'…';row.append(n,w,b);el.append(row)}el.scrollTop=el.scrollHeight}
+$('undo').onclick=()=>{if(game.undo()){last=null;selected=null;$('feedback').textContent='Última jogada desfeita.';render()}};
+$('restart').onclick=()=>{game.reset();selected=null;last=null;hidePromotion();$('feedback').textContent='Nova partida iniciada.';render()};
+$('flip').onclick=()=>{orientation=orientation==='w'?'b':'w';render()};
+$('cancelPromotion').onclick=hidePromotion;
+$('copyPgn').onclick=async()=>{try{await navigator.clipboard.writeText(game.pgn());$('feedback').textContent='PGN copiado.'}catch{$('feedback').textContent='Não foi possível copiar neste navegador.'}};
+$('copyFen').onclick=async()=>{try{await navigator.clipboard.writeText(game.fen());$('feedback').textContent='FEN copiado.'}catch{$('feedback').textContent='Não foi possível copiar neste navegador.'}};
+render();
+</script>
+<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));</script>
+</body>
+</html>
