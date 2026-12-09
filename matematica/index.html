@@ -131,7 +131,7 @@ if ("serviceWorker" in navigator) {
 <script>
 (()=>{const b=document.getElementById('fullscreenToggle');if(!b)return;
 const sync=()=>{const on=!!document.fullscreenElement;b.textContent=on?'⤢ Sair da tela cheia':'⛶ Tela cheia';b.setAttribute('aria-label',on?'Sair da tela cheia':'Ativar tela cheia')};
-b.addEventListener('click',async()=>{try{if(!document.fullscreenElement){const el=document.documentElement;if(el.requestFullscreen)await el.requestFullscreen();else if(document.body.requestFullscreen)await document.body.requestFullscreen();}else await document.exitFullscreen();}catch(e){b.textContent='Tela cheia indisponível';setTimeout(sync,1800)}});
+b.addEventListener('click',async()=>{try{if(!document.fullscreenElement){const el=document.body;if(el.requestFullscreen)await el.requestFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();}else await document.exitFullscreen();}catch(e){b.textContent='Tela cheia indisponível';setTimeout(sync,1800)}});
 document.addEventListener('fullscreenchange',sync);sync();
 })();
 </script>
