@@ -1,9 +1,11 @@
-const CACHE_NAME = "playstore-offline-v22";
+const CACHE_NAME = "playstore-offline-v23";
 const FILES = [
   "./snake-io/",
   "./snake-io/index.html",
   "./rpg/",
-  "./rpg/index.html"
+  "./rpg/index.html",
+  "./cartas/",
+  "./cartas/index.html"
 ];
 
 self.addEventListener("install", event => {
