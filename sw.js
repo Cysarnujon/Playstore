@@ -1,4 +1,4 @@
-const CACHE_NAME = "playstore-offline-v12";
+const CACHE_NAME = "playstore-offline-v13";
 const FILES = [
   "./",
   "./index.html",
@@ -10,7 +10,9 @@ const FILES = [
   "./palavras-cruzadas/index.html",
   "./xadrez/",
   "./xadrez/index.html",
-  "./xadrez/stockfish-worker.js"
+  "./xadrez/stockfish-worker.js",
+  "./snake-io/",
+  "./snake-io/index.html"
 ];
 
 self.addEventListener("install", event => {
