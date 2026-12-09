@@ -1,36 +1,170 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f7fb"><title>Palavras Cruzadas</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fb">
+<title>Palavras cruzadas | Gemini</title>
 <style>
-:root{font-family:Inter,system-ui,Arial,sans-serif;color:#172033;background:#f5f7fb}*{box-sizing:border-box}body{margin:0;min-height:100vh}.app{max-width:900px;margin:auto;padding:28px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;letter-spacing:-.5px;font-size:18px}.pill{background:#e8edff;color:#3c55b5;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:700}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-1.5px;margin:32px 0 8px}.sub{color:#667085;margin:0 0 24px}.layout{display:grid;grid-template-columns:minmax(260px,1.1fr) minmax(250px,.9fr);gap:20px}.panel{background:white;border:1px solid #e6eaf1;border-radius:20px;padding:20px;box-shadow:0 8px 28px #17203308}.board{display:grid;grid-template-columns:repeat(7, minmax(0,1fr));gap:4px;max-width:440px;margin:auto;touch-action:manipulation}.cell{aspect-ratio:1;position:relative;border-radius:6px;background:#202b42}.cell input{width:100%;height:100%;border:0;border-radius:6px;text-align:center;text-transform:uppercase;font-size:clamp(18px,4vw,27px);font-weight:750;color:#172033;background:#fff;outline:none;padding:0}.cell input:focus{background:#eaf0ff;box-shadow:inset 0 0 0 2px #526ee5}.cell input.correct{background:#d9f8e8;color:#12633c}.num{position:absolute;z-index:1;top:3px;left:4px;font-size:9px;color:#667085;pointer-events:none}.cell.black{background:#202b42}.clues h2{font-size:16px;margin:0 0 12px}.clue{padding:12px;border-radius:12px;background:#f7f8fb;margin:8px 0;cursor:pointer;border:1px solid transparent}.clue.active{border-color:#8ea3ff;background:#eef2ff}.clue b{font-size:11px;color:#5368c8;display:block;margin-bottom:4px}.clue span{font-size:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:700;cursor:pointer;background:#526ee5;color:white}.btn.secondary{background:#eef1f6;color:#344054}.status{font-size:13px;color:#667085;margin-top:14px;min-height:20px}.tip{font-size:12px;color:#8a93a5;margin-top:12px;line-height:1.5}.footer{text-align:center;color:#98a2b3;font-size:12px;margin-top:24px}@media(max-width:650px){.layout{grid-template-columns:1fr}.panel{padding:16px}.app{padding:18px 12px 32px}}
-</style></head>
-<body><main class="app">
-<div class="top"><div class="brand">✳ PalavraPlay</div><a href="matematica/index.html" style="display:inline-block;padding:9px 12px;border-radius:10px;background:#e8edff;color:#3457d5;text-decoration:none;font-size:13px;font-weight:750">🧮 Matemática</a><span class="pill">DESAFIO 01 · FÁCIL</span></div>
-<h1>Palavras cruzadas</h1><p class="sub">Descubra as palavras usando as dicas. Toque em uma dica ou letra para começar.</p>
-<div class="layout">
-<section class="panel"><div id="board" class="board" aria-label="Grade de palavras cruzadas"></div><div class="actions"><button class="btn" id="check">Conferir respostas</button><button class="btn secondary" id="reveal">Revelar</button><button class="btn secondary" id="clear">Limpar</button></div><div id="status" class="status" aria-live="polite">Preencha as letras para completar o desafio.</div><p class="tip">Dica: use o teclado do celular. As letras são preenchidas automaticamente nas casas disponíveis.</p></section>
-<aside class="panel clues"><h2>➡️ Horizontais</h2><div class="clue active" data-word="casa"><b>1 · 4 LETRAS</b><span>Lugar onde uma pessoa mora.</span></div><h2 style="margin-top:22px">⬇️ Verticais</h2><div class="clue" data-word="rato"><b>2 · 4 LETRAS</b><span>Pequeno roedor conhecido por gostar de queijo nos desenhos.</span></div></aside>
-</div><div class="footer">Um jogo simples para exercitar a mente.</div>
+:root{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color:#182238;background:#f4f6fb;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh}
+.app{width:min(100%,760px);margin:auto;padding:18px 14px 34px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:16px;font-weight:850;letter-spacing:-.4px}
+.link{font-size:12px;font-weight:750;color:#3656cf;text-decoration:none;background:#e9edff;padding:9px 12px;border-radius:12px}
+h1{font-size:clamp(27px,6vw,38px);letter-spacing:-1.2px;margin:24px 0 5px}
+.sub{color:#68748a;font-size:14px;line-height:1.5;margin:0 0 18px}
+.game{display:grid;gap:14px}
+.panel{background:#fff;border:1px solid #e7ebf2;border-radius:20px;padding:16px;box-shadow:0 8px 28px #17203308}
+.board-wrap{display:flex;justify-content:center;padding:3px 0 10px}
+.board{width:min(100%,390px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;touch-action:manipulation}
+.cell{aspect-ratio:1;min-width:0;border:0;border-radius:9px;background:#26334d;position:relative;padding:0}
+.cell.open{background:#f0f3f9;border:1.5px solid #dce2ed;box-shadow:inset 0 1px 2px #1822380a}
+.cell.active-word{background:#eaf0ff;border-color:#9eafff}
+.cell.selected-target{outline:3px solid #526ee5;outline-offset:1px}
+.cell.filled{background:#fff;border:1.5px solid #b9c6e8;color:#182238}
+.cell.correct{background:#ddf8e9;border-color:#7dd7a5;color:#12633d}
+.cell .letter{font-size:clamp(19px,5vw,27px);font-weight:850;line-height:1}
+.cell .number{position:absolute;top:3px;left:5px;font-size:9px;color:#77839a;font-weight:700}
+.board-note{font-size:12px;color:#8a94a7;text-align:center;margin:0}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:14px;font-weight:800}
+.hint{font-size:11px;color:#8993a5;font-weight:600}
+.bank{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;min-height:48px}
+.tile{width:42px;height:46px;border:1px solid #dce3f0;border-radius:12px;background:#f7f8fc;color:#24314a;font-size:20px;font-weight:850;box-shadow:0 2px 0 #e2e7f0;cursor:pointer}
+.tile.selected{background:#526ee5;color:white;border-color:#526ee5;box-shadow:0 2px 0 #354eb8;transform:translateY(-2px)}
+.tile.used{display:none}
+.instructions{font-size:12px;line-height:1.5;color:#6d7890;text-align:center;margin:10px 0 0}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.clue{border:1px solid #e7ebf2;border-radius:14px;background:#f8f9fc;padding:12px;text-align:left;cursor:pointer;color:#27344d}
+.clue.active{border-color:#9eafff;background:#eef2ff}
+.clue strong{display:block;font-size:11px;color:#5268c7;margin-bottom:4px}
+.clue span{font-size:12px;line-height:1.4;display:block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:12px;padding:12px 15px;font-size:13px;font-weight:800;cursor:pointer;background:#526ee5;color:white;flex:1}
+.btn.secondary{background:#eef1f6;color:#344054}
+.status{min-height:20px;margin:12px 2px 0;font-size:13px;line-height:1.4;color:#667085;text-align:center}
+@media(min-width:620px){.game{grid-template-columns:1fr 1fr;align-items:start}.board-panel{grid-row:span 2}.panel{padding:18px}.clues{grid-template-columns:1fr}}
+@media(max-width:360px){.app{padding:14px 10px 28px}.board{gap:3px}.cell{border-radius:6px}.tile{width:38px;height:43px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="brand">✳ PalavraPlay</div><a class="link" href="matematica/index.html">🧮 Matemática</a></header>
+<h1>Palavras cruzadas</h1>
+<p class="sub">Escolha uma letra na parte de baixo e depois toque na casa onde quer colocá-la. Não precisa abrir o teclado!</p>
+<div class="game">
+<section class="panel board-panel">
+<div class="board-wrap"><div id="board" class="board" aria-label="Tabuleiro de palavras cruzadas"></div></div>
+<p class="board-note">Toque em uma casa preenchida para devolver a letra.</p>
+<div class="actions">
+<button class="btn" id="check">Conferir</button>
+<button class="btn secondary" id="clear">Limpar</button>
+</div>
+<div id="status" class="status" aria-live="polite">Selecione uma letra abaixo para começar.</div>
+</section>
+<section class="panel">
+<h2 class="section-title">Suas letras <span class="hint">Toque para selecionar</span></h2>
+<div id="bank" class="bank"></div>
+<p class="instructions">1. Escolha uma letra. 2. Toque no quadrado desejado. 3. Repita até completar.</p>
+</section>
+<section class="panel">
+<h2 class="section-title">Dicas <span class="hint">Toque para destacar</span></h2>
+<div class="clues">
+<button class="clue active" data-word="casa"><strong>1 · HORIZONTAL</strong><span>Lugar onde uma pessoa mora.</span></button>
+<button class="clue" data-word="rato"><strong>2 · VERTICAL</strong><span>Pequeno roedor conhecido nos desenhos.</span></button>
+</div>
+</section>
+</div>
 </main>
 <script>
-const words={casa:{cells:[[3,1,'C'],[3,2,'A'],[3,3,'S'],[3,4,'A']]},rato:{cells:[[2,2,'R'],[3,2,'A'],[4,2,'T'],[5,2,'O']] }};
-const playable=new Map();Object.entries(words).forEach(([id,w])=>w.cells.forEach(([r,c,a])=>playable.set(r+','+c,{answer:a,words:[...(playable.get(r+','+c)?.words||[]),id]})));
-const board=document.getElementById('board'),status=document.getElementById('status');let active='casa',pos=0;
-for(let r=0;r<7;r++)for(let c=0;c<7;c++){const key=r+','+c,entry=playable.get(key),cell=document.createElement('div');cell.className='cell'+(entry?'':' black');if(entry){const input=document.createElement('input');input.maxLength=1;input.autocomplete='off';input.setAttribute('aria-label','Linha '+(r+1)+', coluna '+(c+1));input.dataset.key=key;input.addEventListener('focus',()=>{const w=entry.words.includes(active)?active:entry.words[0];selectWord(w,key)});input.addEventListener('input',()=>{input.value=input.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/gi,'').slice(-1).toUpperCase();if(input.value)moveNext(key)});input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value){movePrev(key)}});cell.append(input);if((r===3&&c===1)||(r===2&&c===2)){const n=document.createElement('span');n.className='num';n.textContent=r===3?'1':'2';cell.append(n)}}board.append(cell)}
-function selectWord(id,key){active=id;document.querySelectorAll('.clue').forEach(x=>x.classList.toggle('active',x.dataset.word===id));const cells=words[id].cells;pos=Math.max(0,cells.findIndex(x=>x[0]+','+x[1]===key));}
-function moveNext(key){const cells=words[active].cells;let i=cells.findIndex(x=>x[0]+','+x[1]===key);if(i<0)i=pos;for(let j=i+1;j<cells.length;j++){const el=document.querySelector('[data-key="'+cells[j][0]+','+cells[j][1]+'"]');if(el){el.focus();return}}}
-function movePrev(key){const cells=words[active].cells;let i=cells.findIndex(x=>x[0]+','+x[1]===key);if(i>0){const el=document.querySelector('[data-key="'+cells[i-1][0]+','+cells[i-1][1]+'"]');el.focus();el.value=''}}
-document.querySelectorAll('.clue').forEach(el=>el.addEventListener('click',()=>{selectWord(el.dataset.word);const x=words[active].cells[0];document.querySelector('[data-key="'+x[0]+','+x[1]+'"]').focus()}));
-document.getElementById('check').onclick=()=>{let done=true,all=true;Object.values(words).forEach(w=>w.cells.forEach(([r,c,a])=>{const el=document.querySelector('[data-key="'+r+','+c+'"]');const ok=el.value===a;el.classList.toggle('correct',ok&&!!el.value);if(!el.value)all=false;if(!ok)done=false}));status.textContent=done?'🎉 Parabéns! Você completou todas as palavras!':all?'Ainda há letras incorretas. Tente novamente!':'Continue! Algumas letras ainda estão faltando.'};
-document.getElementById('reveal').onclick=()=>{Object.values(words).forEach(w=>w.cells.forEach(([r,c,a])=>document.querySelector('[data-key="'+r+','+c+'"]').value=a));status.textContent='Respostas reveladas. Que tal tentar outro desafio?';};
-document.getElementById('clear').onclick=()=>{document.querySelectorAll('.cell input').forEach(x=>{x.value='';x.classList.remove('correct')});status.textContent='Tabuleiro limpo. Comece novamente!';};
-function moveNext(key){const cells=words[active].cells;let i=cells.findIndex(x=>x[0]+','+x[1]===key);if(i<0)return;for(let j=i+1;j<cells.length;j++){const el=document.querySelector('[data-key="'+cells[j][0]+','+cells[j][1]+'"]');if(el){el.focus();return}}}
+const words={
+ casa:{cells:[[3,1,"C"],[3,2,"A"],[3,3,"S"],[3,4,"A"]]},
+ rato:{cells:[[2,2,"R"],[3,2,"A"],[4,2,"T"],[5,2,"O"]]}
+};
+const board=document.getElementById("board");
+const bank=document.getElementById("bank");
+const status=document.getElementById("status");
+const slots=new Map();
+Object.entries(words).forEach(([word,data])=>data.cells.forEach(([r,c,answer])=>{
+ const key=r+","+c;
+ const old=slots.get(key);
+ slots.set(key,{answer,words:[...(old?.words||[]),word]});
+}));
+const letters=["A","O","C","T","A","R","S"];
+let selected=null,activeWord="casa";
+const pieces=letters.map((letter,index)=>({id:index,letter,usedAt:null}));
+const cells=new Map();
+function renderBoard(){
+ for(let r=0;r<7;r++)for(let c=0;c<7;c++){
+  const key=r+","+c,slot=slots.get(key),button=document.createElement("button");
+  button.type="button";button.className="cell"+(slot?" open":"");button.dataset.key=key;
+  if(slot){
+   const pieceId=slot.pieceId;
+   if((r===3&&c===1)||(r===2&&c===2)){const n=document.createElement("span");n.className="number";n.textContent=r===3?"1":"2";button.append(n)}
+   const letter=document.createElement("span");letter.className="letter";letter.textContent="";
+   button.append(letter);
+   button.addEventListener("click",()=>tapCell(key));
+   cells.set(key,{button,letter,slot,pieceId:null});
+  }
+  board.append(button);
+ }
+}
+function renderBank(){
+ bank.innerHTML="";
+ pieces.forEach(piece=>{
+  if(piece.usedAt!==null)return;
+  const b=document.createElement("button");b.type="button";b.className="tile"+(selected===piece.id?" selected":"");b.textContent=piece.letter;
+  b.setAttribute("aria-label","Selecionar letra "+piece.letter);
+  b.addEventListener("click",()=>{selected=selected===piece.id?null:piece.id;renderBank();highlight();status.textContent=selected===null?"Seleção cancelada.":"Letra "+piece.letter+" selecionada. Agora escolha um quadrado."});
+  bank.append(b);
+ });
+ if(!bank.children.length)bank.innerHTML='<span class="hint">Todas as letras foram usadas.</span>';
+}
+function highlight(){
+ document.querySelectorAll(".cell.open").forEach(el=>{el.classList.remove("active-word","selected-target")});
+ words[activeWord].cells.forEach(([r,c])=>cells.get(r+","+c)?.button.classList.add("active-word"));
+ if(selected!==null)cells.forEach(({button,slot})=>{if(slot.pieceId===null)button.classList.add("selected-target")});
+}
+function tapCell(key){
+ const cell=cells.get(key);if(!cell)return;
+ if(selected===null){
+  if(cell.pieceId!==null){const piece=pieces.find(p=>p.id===cell.pieceId);piece.usedAt=null;cell.pieceId=null;cell.slot.pieceId=null;cell.letter.textContent="";cell.button.classList.remove("filled","correct");renderBank();highlight();status.textContent="Letra devolvida. Escolha outra letra."}
+  else status.textContent="Primeiro escolha uma letra na parte de baixo.";
+  return;
+ }
+ if(cell.pieceId!==null){status.textContent="Esta casa já tem uma letra. Toque nela sem selecionar uma letra para removê-la.";return}
+ const piece=pieces.find(p=>p.id===selected);piece.usedAt=key;cell.pieceId=piece.id;cell.slot.pieceId=piece.id;cell.letter.textContent=piece.letter;cell.button.classList.add("filled");selected=null;renderBank();highlight();status.textContent="Letra colocada! Continue escolhendo as próximas.";
+}
+function check(){
+ let complete=true,correct=true;
+ cells.forEach(({button,slot,pieceId,letter})=>{
+  const piece=pieces.find(p=>p.id===pieceId);
+  const value=piece?.letter||"";
+  if(!value)complete=false;
+  const ok=value===slot.answer;
+  button.classList.toggle("correct",!!value&&ok);
+  if(!ok)correct=false;
+ });
+ status.textContent=correct&&complete?"🎉 Parabéns! Você completou o desafio!":!complete?"Ainda faltam casas. Escolha as letras restantes.":"Algumas letras estão em casas erradas. Você pode tocar nelas para trocar.";
+}
+function clearAll(){
+ pieces.forEach(p=>p.usedAt=null);
+ cells.forEach(({button,letter,slot})=>{slot.pieceId=null;letter.textContent="";button.classList.remove("filled","correct")});
+ selected=null;renderBank();highlight();status.textContent="Tabuleiro limpo. Comece novamente!";
+}
+document.querySelectorAll(".clue").forEach(el=>el.addEventListener("click",()=>{
+ activeWord=el.dataset.word;
+ document.querySelectorAll(".clue").forEach(x=>x.classList.toggle("active",x===el));
+ highlight();
+ status.textContent=activeWord==="casa"?"Dica horizontal selecionada.":"Dica vertical selecionada.";
+}));
+document.getElementById("check").addEventListener("click",check);
+document.getElementById("clear").addEventListener("click",clearAll);
+renderBoard();renderBank();highlight();
 </script>
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
-</body></html>
+</body>
+</html>
