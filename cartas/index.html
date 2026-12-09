@@ -52,7 +52,7 @@
 <div class="app">
 <header class="top">
   <div class="brand"><div class="brand-mark">✦</div><div><h1>ATLAS</h1><small>ÁLBUM DE COLECIONÁVEIS</small></div></div>
-  <div class="wallet" id="totalBadge">✧ 0 / 96</div>
+  <div class="wallet" id="totalBadge">✧ 0 / 219</div>
 </header>
 <main>
 <section id="home">
@@ -60,7 +60,7 @@
   <div class="stats">
     <div class="stat"><strong id="uniqueCount">0</strong><span>Cartas descobertas</span></div>
     <div class="stat"><strong id="percentCount">0%</strong><span>Álbum completo</span></div>
-    <div class="stat"><strong id="availableCount">96</strong><span>Cartas disponíveis</span></div>
+    <div class="stat"><strong id="availableCount">219</strong><span>Cartas disponíveis</span></div>
   </div>
   <div class="section-head"><div><h3>Escolha um baralho</h3><p>Entre em uma coleção para ver suas cartas.</p></div></div>
   <div class="deck-grid" id="deckGrid"></div>
@@ -97,7 +97,22 @@ const deckData = [
 ["Guerreiro","⚔️","Classe de herói especialista em combate corpo a corpo e defesa."],
 ["Mago de Batalha","🔮","Classe de herói que combina magia ofensiva com técnicas de combate."],
 ["Arqueiro","🏹","Classe de herói que ataca à distância com precisão e agilidade."],
-["Assassino","🗡️","Classe de herói furtiva, rápida e especializada em ataques surpresa."]
+["Assassino","🗡️","Classe de herói furtiva, rápida e especializada em ataques surpresa."],
+["Dinossauros","🦖","Grupo de répteis pré-históricos que dominou diversos ecossistemas por milhões de anos."],
+["Centauro","🏹","Criatura da mitologia grega com torso humano unido ao corpo de um cavalo, símbolo de força e destreza."],
+["Sereia","🧜‍♀️","Ser lendário dos mares, com parte superior humana e cauda de peixe, associado ao canto e aos mistérios oceânicos."],
+["Conselheiro","📜","Sábio estrategista que orienta reis e líderes com experiência, conhecimento e prudência."],
+["Palhaço","🤡","Artista extravagante que usa humor, truques e expressões para divertir — ou assustar — quem o encontra."],
+["Bruxo","🪄","Praticante de artes ocultas que domina feitiços, poções e antigos conhecimentos mágicos."],
+["Múmia","⚱️","Corpo preservado por rituais antigos, despertado de seu repouso em tumbas esquecidas."],
+["Lobisomem","🐺","Humano que assume forma lupina, especialmente sob a influência da Lua cheia."],
+["Vampiro","🧛","Criatura noturna lendária que se alimenta de sangue e possui longevidade sobrenatural."],
+["Fantasmas","👻","Espíritos que permanecem entre os vivos, surgindo como presenças misteriosas e etéreas."],
+["Pegasus","🐎","Cavalo alado da mitologia grega, símbolo de liberdade, inspiração e grandeza."],
+["Sacerdote","🕯️","Guardião dos ritos sagrados que conduz cerimônias e preserva tradições espirituais."],
+["Sombra","🌑","Entidade misteriosa que se move entre a luz e a escuridão, ocultando sua verdadeira forma."],
+["Herói","🛡️","Figura corajosa que enfrenta perigos para proteger pessoas e cumprir grandes feitos."],
+["Bárbaro","🪓","Guerreiro indomável, conhecido pela força física, resistência e estilo de combate feroz."]
 ]}
 ,{id:"africa",name:"Animais da África",short:"África",symbol:"🦁",bg:"linear-gradient(135deg,#70431f,#d49b45)",cards:[
 ["Leão","🦁","Grande felino social que vive em grupos chamados alcateias ou bandos."],["Elefante-africano","🐘","Maior animal terrestre, conhecido pelas grandes orelhas e tromba."],["Girafa","🦒","Mamífero alto que alcança folhas nas copas das árvores."],["Zebra","🦓","Equídeo com listras únicas em cada indivíduo."],["Rinoceronte","🦏","Grande herbívoro protegido por um ou dois chifres."],["Hipopótamo","🦛","Mamífero semiaquático que passa boa parte do dia na água."],["Chita","🐆","Felino terrestre famoso por sua velocidade em curtas distâncias."],["Hiena-malhada","🐾","Carnívoro social com vocalizações que lembram risadas."],["Suricato","🦦","Pequeno mamífero que vive em grupos e vigia em pé."],["Avestruz","🪶","Maior ave atual, incapaz de voar e excelente corredora."],["Búfalo-africano","🐃","Grande bovino selvagem que vive em manadas."],["Gorila","🦍","Grande primata herbívoro que vive nas florestas africanas."]
@@ -138,7 +153,7 @@ function saveState(){localStorage.setItem("atlas-cards-v1",JSON.stringify(state)
 function ownedCount(){return Object.keys(state.owned).filter(k=>state.owned[k]>0).length}
 function deckOwned(id){return allCards.filter(c=>c.deckId===id&&state.owned[c.id]>0).length}
 function updateStats(){document.getElementById("uniqueCount").textContent=allCards.length;document.getElementById("percentCount").textContent="100%";document.getElementById("availableCount").textContent=allCards.length;document.getElementById("totalBadge").textContent="✧ "+allCards.length+" / "+allCards.length;document.querySelectorAll("[data-deck-progress]").forEach(el=>{let d=deckData.find(x=>x.id===el.dataset.deckProgress);el.textContent=deckOwned(d.id)+" / "+d.cards.length+" cartas";el.parentElement.querySelector(".progress i").style.width=(deckOwned(d.id)/d.cards.length*100)+"%"})}
-function renderDecks(){document.getElementById("deckGrid").innerHTML=deckData.map(d=>'<button class="deck" data-open-deck="'+d.id+'" style="--deck-bg:'+d.bg+'"><div class="deck-art"><span class="deck-symbol">'+d.symbol+'</span></div><div class="deck-info"><strong>'+d.name+'</strong><span data-deck-progress="'+d.id+'">'+deckOwned(d.id)+' / '+d.cards.length+' cartas</span><div class="progress"><i style="width:'+(deckOwned(d.id)/12*100)+'%"></i></div></div></button>').join("");updateStats()}
+function renderDecks(){document.getElementById("deckGrid").innerHTML=deckData.map(d=>'<button class="deck" data-open-deck="'+d.id+'" style="--deck-bg:'+d.bg+'"><div class="deck-art"><span class="deck-symbol">'+d.symbol+'</span></div><div class="deck-info"><strong>'+d.name+'</strong><span data-deck-progress="'+d.id+'">'+deckOwned(d.id)+' / '+d.cards.length+' cartas</span><div class="progress"><i style="width:'+(deckOwned(d.id)/d.cards.length*100)+'%"></i></div></div></button>').join("");updateStats()}
 function showHome(){currentDeck=null;document.getElementById("home").classList.remove("hidden");document.getElementById("collection").classList.add("hidden")}
 function showDeck(id){currentDeck=deckData.find(d=>d.id===id);if(!currentDeck)return;document.getElementById("home").classList.add("hidden");document.getElementById("collection").classList.remove("hidden");document.getElementById("collectionSymbol").textContent=currentDeck.symbol;document.getElementById("collectionSymbol").style.background=currentDeck.bg;document.getElementById("collectionTitle").textContent=currentDeck.name;renderCards()}
 function renderCards(){let cards=allCards.filter(c=>c.deckId===currentDeck.id);let count=currentDeck.cards.length,pct=100;document.getElementById("collectionProgress").textContent=count+" de "+currentDeck.cards.length+" cartas descobertas · "+pct+"%";document.getElementById("collectionBar").style.width=pct+"%";document.getElementById("cardsGrid").innerHTML=cards.map(c=>cardTile(c)).join("")||'<div class="empty">Nenhuma carta nesta categoria.</div>'}
