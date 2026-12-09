@@ -6,45 +6,45 @@ Repositório de jogos e experiências web.
 
 - **Snake IO** — jogo de cobra.
 - **RPG** — protótipo de RPG medieval 3D.
-- **Jogo de Coleção de Cartas** — ideia registrada para implementação futura.
+- **Atlas — Coleção de Cartas** — jogo web mobile de colecionismo, em primeira versão funcional.
 
 ---
 
-## Projeto futuro: Jogo de Coleção de Cartas
+## Atlas — Coleção de Cartas
 
-**Status:** Planejamento — ainda não implementado.
+**Status:** Primeira versão implementada em `cartas/index.html`.
 
 ### Conceito
 
-Criar um álbum digital de cartas colecionáveis. O jogador escolhe primeiro um baralho/coleção na tela principal e, somente depois, acessa suas cartas em uma galeria de cartas grandes. O foco inicial é colecionar e completar as coleções; não haverá batalhas na primeira versão.
+Álbum digital de cartas colecionáveis. O jogador escolhe primeiro um baralho na tela inicial e, somente depois, acessa suas cartas em uma galeria de cartas grandes. O foco é descobrir e completar coleções; não há batalhas.
 
-### Baralhos planejados
+### Baralhos implementados
 
-1. **Signos do Zodíaco** — 12 cartas, uma para cada signo: Áries, Touro, Gêmeos, Câncer, Leão, Virgem, Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes.
-2. **Deuses Gregos** — coleção de divindades da mitologia grega.
-3. **Deuses Egípcios** — coleção de divindades da mitologia egípcia.
-4. **Deuses Nórdicos** — coleção de divindades da mitologia nórdica.
-5. **Orixás** — coleção dedicada aos orixás, com representação respeitosa das tradições e de suas diferentes vertentes.
-6. **Anjos e Demônios** — um baralho com cartas organizadas nas categorias Anjos e Demônios.
-7. **Feras** — criaturas lendárias e fantásticas, como dragões, fênix e grifos.
+1. **Signos do Zodíaco** — 12 cartas, uma para cada signo.
+2. **Deuses Gregos** — 12 divindades.
+3. **Deuses Egípcios** — 12 divindades.
+4. **Deuses Nórdicos** — 12 divindades.
+5. **Orixás** — 12 cartas, com descrições introdutórias e representação respeitosa.
+6. **Anjos e Demônios** — 12 cartas divididas entre as categorias Anjos e Demônios.
+7. **Feras Lendárias** — 12 criaturas fantásticas.
 
-### Quantidade inicial
+**Total inicial: 84 cartas.**
 
-- Planejamento inicial: **12 cartas por baralho**, totalizando **84 cartas** na primeira versão.
-- A quantidade de cartas de cada coleção poderá crescer futuramente.
-- A lista definitiva de personagens e criaturas será definida durante a produção.
+### Funcionalidades da primeira versão
 
-### Sistema de pacotes
+- Tela inicial com sete baralhos ilustrados e indicadores de progresso.
+- Acesso às cartas somente depois de selecionar um baralho.
+- Cartas grandes em grade, com visual adaptado para celulares.
+- Cartas não descobertas aparecem bloqueadas.
+- Visualização ampliada com descrição, numeração, categoria e raridade.
+- Pacotes surpresa com cinco cartas aleatórias.
+- Cartas repetidas são permitidas e têm contador de quantidade.
+- Progresso individual por baralho e progresso geral.
+- Salvamento automático no armazenamento local do navegador.
+- Filtros para todas as cartas, descobertas e faltantes.
+- Funciona sem bibliotecas externas; a interface e as cartas são geradas localmente.
 
-- As cartas serão obtidas por meio de **pacotes surpresa**, com seleção aleatória.
-- Prever pacotes gratuitos e possibilidade de ganhar novos pacotes durante o uso do jogo.
-- Ao abrir um pacote, apresentar uma animação de revelação das cartas.
-- Permitir cartas repetidas.
-- Registrar automaticamente as cartas obtidas na coleção correspondente.
-- Exibir as cartas ainda não encontradas como silhuetas ou espaços bloqueados.
-- Mostrar o progresso de cada baralho e o progresso geral da coleção.
-
-### Raridades planejadas
+### Raridades
 
 - Comum
 - Rara
@@ -52,40 +52,36 @@ Criar um álbum digital de cartas colecionáveis. O jogador escolhe primeiro um 
 - Lendária
 - Mítica
 
-As probabilidades de obtenção e as regras de distribuição das raridades ainda serão definidas.
+A distribuição atual é demonstrativa e deverá ser balanceada em uma etapa futura.
 
-### Conteúdo de cada carta
+### Regras e limites atuais
 
-- Ilustração grande, como elemento visual principal.
-- Nome e título.
-- Texto descritivo ou contexto histórico/mitológico.
-- Poderes ou características informativas, sem sistema de batalha na primeira versão.
-- Raridade.
-- Numeração dentro do respectivo baralho.
+- Os pacotes podem ser abertos livremente nesta versão de protótipo; não há moedas, compras ou limite de abertura.
+- Cada pacote contém cinco cartas aleatórias de qualquer baralho.
+- As cartas repetidas aumentam a quantidade daquela carta.
+- O progresso fica salvo no dispositivo e navegador atuais; ainda não há sincronização em nuvem ou conta de jogador.
+- Os símbolos e gradientes atuais são ilustrações provisórias. Uma etapa futura poderá substituir por artes originais individuais.
+- Não há batalhas, trocas entre jogadores ou mercado.
 
-### Fluxo de telas
+### Próximas melhorias sugeridas
 
-1. **Tela inicial:** mostrar os sete baralhos em capas ilustradas e grandes.
-2. **Tela do baralho:** abrir a coleção escolhida e exibir as cartas em uma grade.
-3. **Detalhe da carta:** ampliar a carta para visualizar ilustração e informações.
-4. **Abrir pacotes:** apresentar os pacotes disponíveis e a animação de revelação.
-5. **Progresso:** mostrar cartas obtidas, repetidas e faltantes, além da porcentagem de conclusão.
+- Criar artes originais exclusivas para cada uma das 84 cartas.
+- Refinar textos e referências históricas/culturais, especialmente nas coleções religiosas e mitológicas.
+- Definir economia de pacotes, recompensas e probabilidades de raridade.
+- Adicionar backup/exportação e sincronização opcional.
+- Adicionar animações de abertura e efeitos especiais por raridade.
 
-### Requisitos importantes
+### Acesso
 
-- Interface visual moderna, com cartas grandes e ilustrações de alta qualidade.
-- Navegação simples, pensada também para celulares.
-- Separação clara entre os sete baralhos.
-- Salvamento automático e persistente da coleção do jogador.
-- Não implementar batalhas na primeira versão.
-- Não iniciar a implementação até que o usuário solicite.
+Abra `cartas/index.html` no navegador ou use a publicação do GitHub Pages quando estiver configurada.
 
-### Decisões ainda pendentes
+---
 
-- Quantidade de cartas por pacote (3 ou 5 foi levantado como opção; ainda não decidido).
-- Probabilidades de cada raridade.
-- Como o jogador ganhará pacotes gratuitos.
-- Como tratar troca, conversão ou descarte de cartas repetidas.
-- Direção artística e identidade visual de cada baralho.
+## Outros jogos
 
-**Regra de escopo:** esta seção registra a ideia para desenvolvimento futuro. Não altera nem substitui os jogos já existentes no repositório.
+- **Snake IO:** `snake-io/index.html`
+- **RPG:** `rpg/index.html`
+
+## Service worker
+
+O arquivo `sw.js` inclui o jogo de cartas no cache offline com a versão `playstore-offline-v23`.
