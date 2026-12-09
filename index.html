@@ -1,41 +1,55 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f6fb">
-<title>Jogos Gemini</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b55">
+<title>Jogos Gemini — Jogos online grátis</title>
 <style>
-:root{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color:#182238;background:#f4f6fb;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;min-height:100vh}.wrap{width:min(100%,900px);margin:auto;padding:26px 16px 44px}
-.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:15px;font-weight:850;letter-spacing:-.3px}.tag{font-size:11px;font-weight:800;color:#5268c7;background:#e9edff;padding:8px 11px;border-radius:20px}
-.hero{padding:42px 4px 28px}h1{font-size:clamp(32px,7vw,48px);letter-spacing:-1.8px;line-height:1.08;margin:0 0 12px}.intro{color:#68748a;font-size:15px;line-height:1.6;max-width:570px;margin:0}
-.section{font-size:13px;font-weight:850;letter-spacing:.5px;color:#69758c;margin:8px 2px 13px;text-transform:uppercase}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.game{display:flex;flex-direction:column;min-height:220px;padding:19px;text-decoration:none;color:inherit;background:#fff;border:1px solid #e5e9f1;border-radius:20px;box-shadow:0 8px 26px #17203308;transition:transform .15s,border-color .15s}
-.game:active{transform:scale(.985)}.icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:27px;margin-bottom:18px;background:#edf1ff}
-.game.math .icon{background:#eaf8f0}.game h2{font-size:19px;margin:0 0 7px;letter-spacing:-.4px}.game p{font-size:13px;color:#707b90;line-height:1.5;margin:0 0 18px}.open{margin-top:auto;color:#4b63d5;font-size:13px;font-weight:850}
-.game.math .open{color:#238454}.foot{font-size:12px;color:#929bad;text-align:center;margin-top:28px}
-@media(max-width:520px){.wrap{padding:20px 14px 34px}.hero{padding:38px 2px 25px}.games{grid-template-columns:1fr;gap:11px}.game{min-height:178px;padding:17px}.icon{margin-bottom:13px;width:48px;height:48px}}
+:root{font-family:Arial,Helvetica,sans-serif;color:#202a3b;background:#f2f4f8;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}.top{background:#172b55;color:#fff;box-shadow:0 2px 8px #101d3826}
+.topin{max-width:1180px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:22px}
+.logo{font-size:22px;font-weight:900;white-space:nowrap;letter-spacing:-.7px}.logo span{color:#ffc94a}
+.search{flex:1;display:flex;max-width:520px}.search input{width:100%;border:0;border-radius:7px 0 0 7px;padding:12px 14px;font-size:14px;outline:0}.search button{border:0;background:#ffc94a;color:#172b55;padding:0 17px;border-radius:0 7px 7px 0;font-weight:900}
+.nav{background:#fff;border-bottom:1px solid #dfe4ec}.navin{max-width:1180px;margin:auto;padding:0 18px;display:flex;gap:5px;overflow:auto}.nav a{color:#34425b;text-decoration:none;padding:13px 12px;font-size:13px;font-weight:700;white-space:nowrap}.nav a:hover,.nav a.active{color:#1e58b7;border-bottom:3px solid #2d70d6}
+.layout{max-width:1180px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:205px minmax(0,1fr);gap:22px}
+aside{background:#fff;border:1px solid #e1e6ee;border-radius:9px;padding:15px;height:max-content;position:sticky;top:12px}
+.asideTitle{font-size:13px;text-transform:uppercase;color:#7b8799;font-weight:900;margin:2px 8px 10px}
+.cat{display:flex;align-items:center;gap:10px;padding:10px 9px;border-radius:6px;color:#34425b;text-decoration:none;font-size:14px;font-weight:700}.cat:hover{background:#edf3ff;color:#1e58b7}.cat b{font-size:18px;width:24px;text-align:center}
+main{min-width:0}.welcome{background:linear-gradient(110deg,#234d91,#3378cf);border-radius:10px;color:white;padding:22px 24px;margin-bottom:20px}.welcome h1{font-size:25px;margin:0 0 7px}.welcome p{font-size:14px;margin:0;color:#e5efff;line-height:1.5}
+.section{margin:0 0 23px;scroll-margin-top:15px}.sectHead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce2eb;padding:0 2px 9px;margin-bottom:13px}.sectHead h2{font-size:18px;margin:0;color:#25344d}.count{font-size:12px;color:#8792a4}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.game{display:block;min-width:0;background:#fff;border:1px solid #dfe4ec;border-radius:8px;overflow:hidden;text-decoration:none;color:#25334a;box-shadow:0 2px 5px #15294a0a;transition:transform .15s,box-shadow .15s}
+.game:hover{transform:translateY(-2px);box-shadow:0 7px 18px #15294a18}
+.thumb{height:118px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#dce9ff,#a9c9f8)}
+.thumb .emoji{font-size:55px;filter:drop-shadow(0 4px 3px #172b5526)}
+.thumb.math{background:linear-gradient(135deg,#d9f5e6,#8ed9b0)}.thumb .mini{position:absolute;right:10px;bottom:8px;font-size:10px;background:#ffffffd9;padding:5px 7px;border-radius:4px;color:#42516a;font-weight:900}
+.info{padding:11px 12px 13px}.info h3{font-size:15px;margin:0 0 5px}.info p{font-size:12px;line-height:1.45;color:#748095;margin:0}.play{display:inline-block;margin-top:9px;color:#2365bd;font-size:12px;font-weight:900}
+.empty{display:none;background:#fff;border:1px dashed #cbd3df;padding:22px;border-radius:8px;color:#6f7b8d;text-align:center}
+footer{text-align:center;color:#929bad;font-size:12px;padding:8px 15px 28px}
+@media(max-width:760px){.topin{flex-wrap:wrap;gap:12px}.search{order:3;flex-basis:100%;max-width:none}.layout{grid-template-columns:1fr;margin-top:14px;gap:13px}.layout aside{position:static;padding:10px}.asideTitle{margin:2px 6px 7px}.sidecats{display:flex;overflow:auto;gap:3px}.cat{white-space:nowrap;padding:9px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome{padding:19px}.welcome h1{font-size:22px}}
+@media(max-width:390px){.cards{gap:9px}.thumb{height:100px}.info{padding:10px}.info h3{font-size:14px}}
 </style>
 </head>
 <body>
-<main class="wrap">
-<header class="top"><div class="brand">✳ JOGOS GEMINI</div><span class="tag">APRENDA JOGANDO</span></header>
-<section class="hero"><h1>O que vamos<br>jogar hoje?</h1><p class="intro">Escolha um jogo e comece. Aprenda, pratique e desafie seus conhecimentos no seu ritmo.</p></section>
-<div class="section">Escolha seu jogo</div>
-<nav class="games" aria-label="Lista de jogos">
-<a class="game" href="palavras-cruzadas/index.html">
-<div class="icon" aria-hidden="true">🔤</div><h2>Palavras cruzadas</h2><p>Use as letras disponíveis para completar as palavras e descobrir as respostas.</p><span class="open">Jogar agora →</span>
-</a>
-<a class="game math" href="matematica/index.html">
-<div class="icon" aria-hidden="true">🧮</div><h2>Matemática</h2><p>Resolva contas, frações, porcentagens e desafios do cotidiano.</p><span class="open">Começar a aprender →</span>
-</a>
-</nav>
-<p class="foot">Mais jogos poderão ser adicionados aqui.</p>
-</main>
+<header class="top"><div class="topin"><div class="logo">JOGOS <span>GEMINI</span></div><form class="search" id="searchForm"><input id="search" type="search" placeholder="Buscar um jogo..." aria-label="Buscar um jogo"><button type="submit">BUSCAR</button></form></div></header>
+<nav class="nav"><div class="navin"><a class="active" href="#inicio">Página inicial</a><a href="#destaques">Meus jogos</a><a href="#raciocinio">Raciocínio</a><a href="#educacao">Educação</a></div></nav>
+<div class="layout">
+<aside><div class="asideTitle">Categorias</div><div class="sidecats"><a class="cat" href="#destaques"><b>🎮</b> Todos os jogos</a><a class="cat" href="#raciocinio"><b>🧩</b> Raciocínio</a><a class="cat" href="#educacao"><b>📚</b> Educação</a></div></aside>
+<main id="inicio">
+<section class="welcome"><h1>Bem-vindo aos Jogos Gemini!</h1><p>Escolha uma categoria, encontre seu jogo e divirta-se. Jogos simples, gratuitos e direto no navegador.</p></section>
+<section class="section" id="destaques"><div class="sectHead"><h2>⭐ Meus jogos</h2><span class="count">2 jogos</span></div><div class="cards">
+<a class="game" data-category="raciocinio" data-search="palavras cruzadas letras palavras raciocinio puzzle" href="palavras-cruzadas/index.html"><div class="thumb"><span class="emoji">🔤</span><span class="mini">RACIOCÍNIO</span></div><div class="info"><h3>Palavras cruzadas</h3><p>Complete as palavras usando as letras disponíveis.</p><span class="play">Jogar agora →</span></div></a>
+<a class="game" data-category="educacao" data-search="matematica contas numeros fracoes porcentagem educacao" href="matematica/index.html"><div class="thumb math"><span class="emoji">🧮</span><span class="mini">EDUCAÇÃO</span></div><div class="info"><h3>Matemática</h3><p>Pratique operações, frações, porcentagens e desafios.</p><span class="play">Jogar agora →</span></div></a>
+</div></section>
+<section class="section" id="raciocinio"><div class="sectHead"><h2>🧩 Jogos de raciocínio</h2><span class="count">1 jogo</span></div><div class="cards"><a class="game" data-category="raciocinio" data-search="palavras cruzadas letras palavras raciocinio puzzle" href="palavras-cruzadas/index.html"><div class="thumb"><span class="emoji">🔠</span><span class="mini">PUZZLE</span></div><div class="info"><h3>Palavras cruzadas</h3><p>Use a lógica para encaixar cada letra no lugar certo.</p><span class="play">Jogar agora →</span></div></a></div></section>
+<section class="section" id="educacao"><div class="sectHead"><h2>📚 Jogos educativos</h2><span class="count">1 jogo</span></div><div class="cards"><a class="game" data-category="educacao" data-search="matematica contas numeros fracoes porcentagem educacao" href="matematica/index.html"><div class="thumb math"><span class="emoji">➗</span><span class="mini">MATEMÁTICA</span></div><div class="info"><h3>Matemática</h3><p>Aprenda e teste seus conhecimentos com exercícios.</p><span class="play">Jogar agora →</span></div></a></div></section>
+<div class="empty" id="empty">Nenhum jogo encontrado. Tente outra palavra.</div>
+</main></div>
+<footer>Jogos Gemini · Seus jogos em um só lugar</footer>
 <script>
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+const input=document.getElementById("search"),cards=[...document.querySelectorAll(".game")],sections=[...document.querySelectorAll("main .section")],empty=document.getElementById("empty");
+function filter(){const q=input.value.trim().toLocaleLowerCase("pt-BR");cards.forEach(c=>c.style.display=(!q||c.dataset.search.includes(q)||c.innerText.toLocaleLowerCase("pt-BR").includes(q))?"":"none");sections.forEach(s=>{const visible=[...s.querySelectorAll(".game")].some(c=>c.style.display!=="none");s.style.display=visible?"":"none"});empty.style.display=cards.some(c=>c.style.display!=="none")?"none":"block"}
+input.addEventListener("input",filter);document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();filter()});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 </script>
-</body>
-</html>
+</body></html>
