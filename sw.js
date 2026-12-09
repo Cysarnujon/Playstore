@@ -1,9 +1,11 @@
-const CACHE_NAME = "gemini-offline-v2";
+const CACHE_NAME = "gemini-offline-v3";
 const FILES = [
   "./",
   "./index.html",
   "./matematica/",
-  "./matematica/index.html"
+  "./matematica/index.html",
+  "./palavras-cruzadas/",
+  "./palavras-cruzadas/index.html"
 ];
 
 self.addEventListener("install", event => {
