@@ -1,4 +1,4 @@
-const CACHE_NAME = "gemini-offline-v8";
+const CACHE_NAME = "playstore-offline-v9";
 const FILES = [
   "./",
   "./index.html",
