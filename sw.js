@@ -1,4 +1,4 @@
-const CACHE_NAME = "gemini-offline-v1";
+const CACHE_NAME = "gemini-offline-v2";
 const FILES = [
   "./",
   "./index.html",
