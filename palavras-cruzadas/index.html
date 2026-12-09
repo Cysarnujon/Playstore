@@ -44,7 +44,7 @@ h1{font-size:clamp(27px,6vw,38px);letter-spacing:-1.2px;margin:24px 0 5px}
 .btn{border:0;border-radius:12px;padding:12px 15px;font-size:13px;font-weight:800;cursor:pointer;background:#526ee5;color:white;flex:1}
 .btn.secondary{background:#eef1f6;color:#344054}
 .status{min-height:20px;margin:12px 2px 0;font-size:13px;line-height:1.4;color:#667085;text-align:center}
-@media(min-width:620px){.game{grid-template-columns:1fr 1fr;align-items:start}.board-panel{grid-row:span 2}.panel{padding:18px}.clues{grid-template-columns:1fr}}
+@media(min-width:620px){.panel{padding:18px}.clues{grid-template-columns:1fr 1fr}}
 @media(max-width:360px){.app{padding:14px 10px 28px}.board{gap:3px}.cell{border-radius:6px}.tile{width:38px;height:43px}}
 </style>
 </head>
@@ -56,17 +56,6 @@ h1{font-size:clamp(27px,6vw,38px);letter-spacing:-1.2px;margin:24px 0 5px}
 <div class="game">
 <section class="panel board-panel">
 <div class="board-wrap"><div id="board" class="board" aria-label="Tabuleiro de palavras cruzadas"></div></div>
-<p class="board-note">Toque em uma casa preenchida para devolver a letra.</p>
-<div class="actions">
-<button class="btn" id="check">Conferir</button>
-<button class="btn secondary" id="clear">Limpar</button>
-</div>
-<div id="status" class="status" aria-live="polite">Selecione uma letra abaixo para começar.</div>
-</section>
-<section class="panel">
-<h2 class="section-title">Suas letras <span class="hint">Toque para selecionar</span></h2>
-<div id="bank" class="bank"></div>
-<p class="instructions">1. Escolha uma letra. 2. Toque no quadrado desejado. 3. Repita até completar.</p>
 </section>
 <section class="panel">
 <h2 class="section-title">Dicas <span class="hint">Toque para destacar</span></h2>
@@ -75,7 +64,19 @@ h1{font-size:clamp(27px,6vw,38px);letter-spacing:-1.2px;margin:24px 0 5px}
 <button class="clue" data-word="rato"><strong>2 · VERTICAL</strong><span>Pequeno roedor conhecido nos desenhos.</span></button>
 </div>
 </section>
+<section class="panel">
+<h2 class="section-title">Suas letras <span class="hint">Toque para selecionar</span></h2>
+<div id="bank" class="bank"></div>
+<p class="instructions">1. Escolha uma letra. 2. Toque no quadrado desejado. 3. Repita até completar.</p>
+</section>
+<section class="panel controls-panel">
+<p class="board-note">Toque em uma casa preenchida para devolver a letra.</p>
+<div class="actions">
+<button class="btn" id="check">Conferir</button>
+<button class="btn secondary" id="clear">Limpar</button>
 </div>
+<div id="status" class="status" aria-live="polite">Selecione uma letra abaixo para começar.</div>
+</section>v>
 </main>
 <script>
 const words={
