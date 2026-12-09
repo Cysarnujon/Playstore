@@ -87,7 +87,7 @@ function createEngine(){
  if(engineReady)return engineReady;
  const worker=new Worker('./stockfish-worker.js');engine=worker;
  engineReady=new Promise((resolve,reject)=>{
-  const timeout=setTimeout(()=>reject(new Error('Tempo esgotado ao carregar o Stockfish.')),30000);
+  const timeout=setTimeout(()=>reject(new Error('Tempo esgotado ao carregar o Stockfish.')),8000);
   worker.onerror=e=>{clearTimeout(timeout);reject(new Error('Falha ao carregar Stockfish: '+(e.message||'erro de rede ou arquivo bloqueado.')))};
   worker.onmessage=e=>{
    const lines=String(e.data||'').split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
@@ -109,11 +109,52 @@ function createEngine(){
  });
  return engineReady;
 }
+const pieceValue={p:100,n:320,b:335,r:500,q:900,k:20000};
+function evaluatePosition(position){
+ let score=0;
+ for(const row of position.board())for(const p of row)if(p)score+=(p.color==='w'?1:-1)*pieceValue[p.type];
+ return score;
+}
+function searchPosition(position,depth,alpha,beta){
+ if(depth===0||position.isGameOver())return evaluatePosition(position);
+ const moves=position.moves({verbose:true});
+ const maximizing=position.turn()==='w';
+ let best=maximizing?-Infinity:Infinity;
+ for(const move of moves){
+  position.move(move);
+  const score=searchPosition(position,depth-1,alpha,beta);
+  position.undo();
+  if(maximizing){best=Math.max(best,score);alpha=Math.max(alpha,best)}
+  else{best=Math.min(best,score);beta=Math.min(beta,best)}
+  if(beta<=alpha)break;
+ }
+ return best;
+}
+function fallbackComputerMove(){
+ if(!isComputerTurn())return;
+ const depth={easy:1,medium:2,hard:2,expert:3}[difficulty]||2;
+ const moves=game.moves({verbose:true});
+ if(!moves.length)return;
+ let best=-Infinity,choices=[];
+ for(const move of moves){
+  const position=new Chess(game.fen());
+  position.move(move);
+  const score=searchPosition(position,depth-1,-Infinity,Infinity);
+  const adjusted=game.turn()==='w'?score:-score;
+  if(adjusted>best){best=adjusted;choices=[move]}
+  else if(adjusted===best)choices.push(move);
+ }
+ const chosen=choices[Math.floor(Math.random()*choices.length)];
+ if(chosen){
+  const result=game.move({from:chosen.from,to:chosen.to,promotion:chosen.promotion||'q'});
+  if(result){last={from:result.from,to:result.to};selected=null;$('engineStatus').textContent='Adversário automático integrado ativo.';$('feedback').textContent='Computador jogou '+result.san+'.';render()}
+ }
+}
 async function computerMove(){
  if(!isComputerTurn()||computerThinking)return;
  computerThinking=true;selected=null;$('feedback').textContent='Computador pensando...';$('engineStatus').textContent='Preparando o Stockfish...';render();
  try{const w=await createEngine();if(!isComputerTurn())return;w.postMessage('position fen '+game.fen());w.postMessage('go depth '+depths[difficulty])}
- catch(e){stopEngine();$('engineStatus').textContent=e.message;$('feedback').textContent='O adversário não iniciou. Tente novamente ou jogue no modo local.';render()}
+ catch(e){stopEngine();$('engineStatus').textContent='Stockfish indisponível; usando adversário integrado.';$('feedback').textContent='O motor externo não carregou. Ativando o computador integrado...';render();setTimeout(fallbackComputerMove,150)}
 }
 const glyph={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
 let selected=null,orientation='w',last=null,pending=null;
