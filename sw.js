@@ -1,18 +1,9 @@
-const CACHE_NAME = "playstore-offline-v21";
+const CACHE_NAME = "playstore-offline-v22";
 const FILES = [
-  "./",
-  "./index.html",
-  "./matematica/",
-  "./matematica/index.html",
-  "./sudoku/",
-  "./sudoku/index.html",
-  "./palavras-cruzadas/",
-  "./palavras-cruzadas/index.html",
-  "./xadrez/",
-  "./xadrez/index.html",
-  "./xadrez/stockfish-worker.js",
   "./snake-io/",
-  "./snake-io/index.html"
+  "./snake-io/index.html",
+  "./rpg/",
+  "./rpg/index.html"
 ];
 
 self.addEventListener("install", event => {
@@ -34,7 +25,6 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
-  // Sempre tenta buscar a página publicada sem reutilizar uma resposta HTTP antiga.
   if (event.request.mode === "navigate") {
     const freshRequest = new Request(event.request, { cache: "no-store" });
     event.respondWith(
@@ -46,7 +36,7 @@ self.addEventListener("fetch", event => {
           }
           return response;
         })
-        .catch(() => caches.match(event.request).then(cached => cached || caches.match("./index.html")))
+        .catch(() => caches.match(event.request).then(cached => cached || caches.match("./snake-io/index.html")))
     );
     return;
   }
@@ -60,7 +50,7 @@ self.addEventListener("fetch", event => {
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
         }
         return response;
-      }).catch(() => caches.match("./index.html"));
+      }).catch(() => caches.match("./snake-io/index.html"));
     })
   );
 });
