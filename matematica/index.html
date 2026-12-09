@@ -104,4 +104,10 @@ function next(){if(index<questions.length-1){index++;render();}else finish();}
 function finish(){show('result');$('finalScore').textContent=hits+'/'+questions.length;let pct=hits/questions.length;$('message').textContent=pct===1?'Você acertou tudo! Excelente trabalho.':pct>=.7?'Muito bom! Continue praticando para melhorar ainda mais.':pct>=.4?'Bom esforço! Reveja as explicações e tente novamente.':'A prática leva à melhora. Tente outra rodada e leia as explicações.';}
 $('start').onclick=start;$('check').onclick=check;$('next').onclick=next;$('backHome').onclick=()=>show('home');$('again').onclick=start;$('homeBtn').onclick=()=>show('home');
 </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("../sw.js").catch(() => {}));
+}
+</script>
 </body></html>
