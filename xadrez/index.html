@@ -34,6 +34,7 @@ button:hover{border-color:#1769aa}button:disabled{opacity:.4;cursor:default}.pri
 @media(max-width:760px){main{margin:15px auto}.layout{grid-template-columns:1fr}.panel{padding:12px}.piece{font-size:clamp(26px,10vw,55px)}.moves{max-height:180px}.topline{align-items:flex-start}}
 
 /* Experiência imersiva e adaptável para celular */
+body:fullscreen .layout{grid-template-columns:minmax(0,min(68dvh,68vw,700px)) minmax(240px,1fr)}body:fullscreen .board{max-width:min(100%,68dvh);margin-inline:auto}
 html{min-height:100%;background:#f4f6fb}
 body{min-height:100dvh;min-height:100svh}
 .fullscreen-toggle{flex:0 0 auto!important;min-width:0!important;padding:9px 12px!important;border:1px solid #d5dde5!important;border-radius:10px!important;background:#fff!important;color:#26384b!important;font-size:12px!important;font-weight:800!important;white-space:nowrap}
@@ -122,7 +123,7 @@ render();
 <script>
 (()=>{const b=document.getElementById('fullscreenToggle');if(!b)return;
 const sync=()=>{const on=!!document.fullscreenElement;b.textContent=on?'⤢ Sair da tela cheia':'⛶ Tela cheia';b.setAttribute('aria-label',on?'Sair da tela cheia':'Ativar tela cheia')};
-b.addEventListener('click',async()=>{try{if(!document.fullscreenElement){const el=document.documentElement;if(el.requestFullscreen)await el.requestFullscreen();else if(document.body.requestFullscreen)await document.body.requestFullscreen();}else await document.exitFullscreen();}catch(e){b.textContent='Tela cheia indisponível';setTimeout(sync,1800)}});
+b.addEventListener('click',async()=>{try{if(!document.fullscreenElement){const el=document.body;if(el.requestFullscreen)await el.requestFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();}else await document.exitFullscreen();}catch(e){b.textContent='Tela cheia indisponível';setTimeout(sync,1800)}});
 document.addEventListener('fullscreenchange',sync);sync();
 })();
 </script>
