@@ -27,4 +27,10 @@ document.getElementById('check').onclick=()=>{let done=true,all=true;Object.valu
 document.getElementById('reveal').onclick=()=>{Object.values(words).forEach(w=>w.cells.forEach(([r,c,a])=>document.querySelector('[data-key="'+r+','+c+'"]').value=a));status.textContent='Respostas reveladas. Que tal tentar outro desafio?';};
 document.getElementById('clear').onclick=()=>{document.querySelectorAll('.cell input').forEach(x=>{x.value='';x.classList.remove('correct')});status.textContent='Tabuleiro limpo. Comece novamente!';};
 function moveNext(key){const cells=words[active].cells;let i=cells.findIndex(x=>x[0]+','+x[1]===key);if(i<0)return;for(let j=i+1;j<cells.length;j++){const el=document.querySelector('[data-key="'+cells[j][0]+','+cells[j][1]+'"]');if(el){el.focus();return}}}
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+</body></html>
