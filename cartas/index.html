@@ -54,9 +54,9 @@ const deckData = [
 const rarities=["Comum","Rara","Épica","Lendária","Mítica"];
 const rarityFor=(i)=>i===11?"Mítica":i===9?"Lendária":i===7?"Épica":i===4?"Rara":"Comum";
 const allCards=deckData.flatMap(d=>d.cards.map((c,i)=>({id:d.id+"-"+i,deckId:d.id,index:i+1,name:c[0],symbol:c[1],description:c[2],kind:c[3]||"",rarity:rarityFor(i)})));
+let state=loadState(),currentDeck=null;
 allCards.forEach(c=>{state.owned[c.id]=Math.max(1,state.owned[c.id]||0)});
 const palettes={zodiac:["#282b65","#7753a0"],greek:["#6a482d","#b8874c"],egypt:["#68431c","#bd8b34"],norse:["#1e4058","#5c8795"],orixas:["#205348","#a18a45"],celestial:["#292c50","#854b68"],beasts:["#512b35","#aa5c37"]};
-let state=loadState(),currentDeck=null;
 function loadState(){try{return JSON.parse(localStorage.getItem("atlas-cards-v1"))||{owned:{},packs:0}}catch(e){return{owned:{},packs:0}}}
 function saveState(){localStorage.setItem("atlas-cards-v1",JSON.stringify(state));updateStats()}
 function ownedCount(){return Object.keys(state.owned).filter(k=>state.owned[k]>0).length}
