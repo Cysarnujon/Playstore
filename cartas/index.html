@@ -52,15 +52,15 @@
 <div class="app">
 <header class="top">
   <div class="brand"><div class="brand-mark">✦</div><div><h1>ATLAS</h1><small>ÁLBUM DE COLECIONÁVEIS</small></div></div>
-  <div class="wallet" id="totalBadge">✧ 0 / 274</div>
+  <div class="wallet" id="totalBadge">✧ 0 / 317</div>
 </header>
 <main>
 <section id="home">
-  <div class="hero"><div class="eyebrow">Sua jornada começa aqui</div><h2>Um universo<br>para descobrir.</h2><p>Explore 25 coleções de mitologias, criaturas lendárias, natureza e festas culturais. Todas as cartas estão disponíveis desde o início. Cada carta descoberta passa a fazer parte do seu álbum.</p></div>
+  <div class="hero"><div class="eyebrow">Sua jornada começa aqui</div><h2>Um universo<br>para descobrir.</h2><p>Explore 31 coleções de criaturas, mitologias, natureza, festas e símbolos. Todas as cartas estão disponíveis desde o início. Cada carta descoberta passa a fazer parte do seu álbum.</p></div>
   <div class="stats">
     <div class="stat"><strong id="uniqueCount">0</strong><span>Cartas descobertas</span></div>
     <div class="stat"><strong id="percentCount">0%</strong><span>Álbum completo</span></div>
-    <div class="stat"><strong id="availableCount">274</strong><span>Cartas disponíveis</span></div>
+    <div class="stat"><strong id="availableCount">317</strong><span>Cartas disponíveis</span></div>
   </div>
   <div class="section-head"><div><h3>Escolha um baralho</h3><p>Entre em uma coleção para ver suas cartas.</p></div></div>
   <div class="deck-grid" id="deckGrid"></div>
@@ -211,6 +211,59 @@ const deckData = [
 ["Gula","🍗","Excesso no comer e no beber, além das próprias necessidades."],
 ["Ira","🌋","Raiva descontrolada que pode levar à agressividade e à injustiça."],
 ["Preguiça","🛌","Desânimo ou negligência diante das responsabilidades e do bem a realizar."]
+]},
+{id:"monsters",name:"Monstros",short:"Monstros",symbol:"👹",bg:"linear-gradient(135deg,#3b263e,#9b4852)",cards:[
+["Dragão","🐉","Criatura colossal lendária, capaz de voar e, em muitas histórias, cuspir fogo."],
+["Minotauro","🐂","Ser da mitologia grega com corpo humano e cabeça de touro."],
+["Hidra","🐍","Monstro de muitas cabeças que, segundo a lenda, fazia nascer outras quando uma era cortada."],
+["Quimera","🦁","Criatura fantástica formada por partes de diferentes animais."],
+["Ciclope","👁️","Gigante da mitologia grega que possui um único olho no centro da testa."],
+["Górgona","🐍","Criatura mitológica de cabelos de serpentes cujo olhar podia petrificar."],
+["Grifo","🦅","Ser lendário com corpo de leão e cabeça e asas de águia."],
+["Troll","🪨","Criatura forte do folclore nórdico, frequentemente ligada a cavernas e montanhas."],
+["Ogro","👹","Gigante de contos populares, conhecido pela força e aparência assustadora."],
+["Kraken","🦑","Monstro marinho lendário descrito como um polvo ou lula gigantesca."],
+["Banshee","🌫️","Espírito do folclore irlandês cujo lamento anuncia uma morte na família."],
+["Golem","🗿","Ser artificial de barro ou pedra animado por magia em antigas lendas."]
+]},
+{id:"aliens",name:"Alienígenas",short:"Alienígenas",symbol:"👽",bg:"linear-gradient(135deg,#123c50,#527b8c)",cards:[
+["Greys","👽","Tipo de extraterrestre popular na ficção, geralmente retratado com pele cinza e olhos grandes."],
+["Reptilianos","🦎","Seres humanoides reptilianos presentes em histórias e universos de ficção científica."],
+["Marciano","🔴","Habitante fictício de Marte, planeta que inspirou muitas histórias sobre vida extraterrestre."],
+["Andromedano","🌌","Visitante imaginário associado à galáxia de Andrômeda em narrativas espaciais."],
+["Insectoide","🪲","Alienígena fictício com aparência inspirada em insetos."],
+["Ciborgue Espacial","🤖","Ser que combina organismo vivo e tecnologia avançada."],
+["Explorador Estelar","🚀","Viajante extraterrestre que percorre sistemas e planetas distantes."],
+["Guerreiro Galáctico","🛸","Combatente de uma civilização fictícia que protege seu mundo ou império."],
+["Mente Coletiva","🧠","Consciência compartilhada por muitos indivíduos de uma espécie alienígena."],
+["Metamorfo","🫥","Ser extraterrestre fictício capaz de alterar sua aparência."],
+["Aquático","🪼","Habitante alienígena adaptado à vida em oceanos de outros planetas."],
+["Colosso Cósmico","🌠","Entidade gigantesca imaginada em histórias sobre o espaço profundo."]
+]},
+{id:"halloween",name:"Halloween",short:"Halloween",symbol:"🎃",bg:"linear-gradient(135deg,#4b2b54,#c56b26)",cards:[
+["Abóbora iluminada","🎃","Abóbora esculpida com uma luz dentro, símbolo tradicional do Halloween."],
+["Bruxa","🧙‍♀️","Figura mágica dos contos populares, associada a feitiços e poções."],
+["Fantasma","👻","Espírito que aparece em histórias assustadoras e lendas de assombração."],
+["Morcego","🦇","Animal noturno que se tornou um dos símbolos visuais do Halloween."],
+["Gato preto","🐈‍⬛","Animal associado a superstições e histórias de bruxaria."],
+["Esqueleto","💀","Representação de ossos humanos usada em fantasias e decorações."],
+["Zumbi","🧟","Figura fictícia de morto-vivo muito presente em histórias de terror."],
+["Vassoura mágica","🧹","Objeto lendário usado por bruxas para voar em contos e fantasias."],
+["Casa assombrada","🏚️","Construção misteriosa que, nas histórias, é habitada por aparições."],
+["Caldeirão","🍲","Grande panela associada a poções e encantamentos."],
+["Doçuras ou travessuras","🍬","Tradição em que crianças fantasiadas pedem doces de porta em porta."],
+["Lua sombria","🌕","Lua cheia que cria o cenário clássico de muitas histórias de terror."]
+]},
+{id:"temperaments",name:"Temperamentos",short:"Temperamentos",symbol:"🎭",bg:"linear-gradient(135deg,#37516a,#987e9c)",cards:[
+["Sanguíneo","☀️","Na teoria clássica dos temperamentos, representa sociabilidade, entusiasmo e espontaneidade."],
+["Colérico","🔥","Na teoria clássica, representa energia, iniciativa e tendência à ação."],
+["Melancólico","🌧️","Na teoria clássica, representa reflexão, sensibilidade e atenção aos detalhes."],
+["Fleumático","🌊","Na teoria clássica, representa tranquilidade, paciência e constância."]
+]},
+{id:"archetypes",name:"Arquétipos",short:"Arquétipos",symbol:"🗝️",bg:"linear-gradient(135deg,#342b59,#a18cba)",cards:[
+["Louco","🃏","Arquétipo do viajante que parte para o desconhecido, aberto a possibilidades e novos começos."],
+["Sábio","📚","Arquétipo da busca pelo conhecimento, pela compreensão e pela verdade."],
+["Espírito de Luz","✨","Arquétipo simbólico de clareza, inspiração, compaixão e orientação."]
 ]}
 ];
 const rarities=["Comum","Rara","Épica","Lendária","Mítica"];
