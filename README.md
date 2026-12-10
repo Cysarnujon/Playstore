@@ -57,22 +57,18 @@ Os pilares deverão funcionar conectados, formando um ciclo de vida e sociedade:
 
 Nesse marco, os cinco pilares foram registrados e a visão de simular uma sociedade inteira foi confirmada. O trabalho realizado foi documental: nenhum dos cinco pilares foi implementado no código do jogo.
 
-**Etapa atual:** detalhar o modelo de personalidade e comportamento humano. Em seguida, detalhar memória e como ela se conecta à personalidade.
+**Etapa atual:** especificação funcional integrada registrada na seção 25 do documento principal. Próxima atividade documental: validar as decisões de produto da Fase 0 e converter a especificação em arquitetura técnica antes de qualquer implementação.
 
 ## Próximos passos — ordem de trabalho
 
 A continuidade deve seguir esta sequência, atualizando este README e o documento de planejamento ao concluir cada etapa:
 
-- [ ] **1. Personalidade:** definir dimensões, atributos, escalas, formação, influência da genética/criação/cultura/ambiente e mudanças ao longo da vida. Evitar personalidades rígidas ou deterministas.
-- [ ] **2. Comportamento e decisões:** definir como personalidade, idade, necessidades e contexto influenciam reações, escolhas, hábitos e relacionamentos.
-- [ ] **3. Memória:** definir quais eventos são lembrados, intensidade/relevância, lembranças compartilhadas, recuperação e influência sobre decisões futuras.
-- [ ] **4. Biblioteca de acontecimentos reais:** definir categorias, formato dos registros, fontes confiáveis, critérios de validação, privacidade e limites para temas sensíveis.
-- [ ] **5. Motor de eventos e consequências:** transformar situações em eventos com condições, participantes, resultados possíveis e efeitos persistentes.
-- [ ] **6. Sociedade e simulação independente:** projetar população, rotinas, famílias, instituições, economia, gerações, continuidade temporal e simulação quando o jogador estiver offline.
-- [ ] **7. Integração dos cinco pilares:** conectar personalidade, memória, biblioteca, sociedade e consequências em um ciclo coerente.
-- [ ] **8. Arquitetura técnica:** definir modelo de dados, módulos, persistência, desempenho, testes e estratégia de implementação.
-- [ ] **9. Protótipo vertical:** implementar uma pequena experiência completa e testável antes de ampliar a população e o mundo.
-- [ ] **10. Expansão gradual:** acrescentar os módulos de vida, conteúdo e sistemas conforme os testes e a capacidade técnica.
+- [ ] **1. Validação de produto:** confirmar tempo, controle, cenário inicial, dificuldade, legado, plataforma e limites de conteúdo.
+- [ ] **2. Arquitetura técnica:** transformar os módulos e contratos da seção 25 em modelo de dados, componentes, persistência e plano de testes.
+- [ ] **3. Protótipo vertical:** planejar uma vida completa em escala pequena, com nascimento, cuidados, eventos, memória, crescimento e salvamento.
+- [ ] **4. Testes de aceitação:** transformar os dez cenários da seção 25.25 em testes verificáveis.
+- [ ] **5. Autorização de implementação:** apresentar escopo, riscos e alterações previstas para aprovação específica do usuário.
+- [ ] **6. Construção por fases:** implementar e validar uma fase de cada vez, preservando o ATLAS — Coleção de Cartas.
 
 ## Backlog — coisas que vamos colocar ou decidir depois
 
@@ -148,73 +144,49 @@ Não assumir nenhuma destas opções sem discutir e registrar a decisão:
 
 **Regra de escopo atual:** a autorização desta etapa é para atualizar a documentação de continuidade. A implementação do simulador deverá começar somente após planejamento técnico e autorização específica.
 
-## Auditoria de lacunas — sistemas que ainda precisam ser detalhados
+## Especificação integrada — lacunas convertidas em regras de projeto
 
-Esta seção registra a auditoria de planejamento. As lacunas abaixo são trabalho futuro; não representam funcionalidades implementadas nem decisões finais.
+A auditoria anterior foi aprofundada no documento principal, seção 25. Os grupos abaixo agora possuem finalidade, entradas, regras, saídas, dependências, critérios de aceitação e fase de entrega. Os detalhes numéricos e escolhas de produto continuam sujeitos a validação; isso é diferente de deixar um sistema sem planejamento.
 
-### 1. Lacunas prioritárias
+### Sistemas especificados
 
-- [ ] **Progressão do personagem:** definir como ganhar XP, níveis, evolução, árvore de habilidades, requisitos para atividades e influência da idade, experiência e aprendizado.
-- [ ] **Construção:** definir terrenos, propriedade, compra, construção por peças/projetos, materiais, ferramentas, mão de obra, reformas, ampliações, decoração e imóveis comerciais.
-- [ ] **Economia completa:** definir entrada e saída de dinheiro, preços, oferta e procura, inflação, crises, impostos, contas, dívidas, empréstimos e equilíbrio das recompensas.
-- [ ] **Missões:** projetar missões principais, secundárias, diárias e de longo prazo; trabalhos, contratos, objetivos gerados pela sociedade, recompensas em dinheiro/XP/itens e consequências.
-- [ ] **Negócios:** detalhar produção, estoque, fornecedores, funcionários, clientes, concorrência, vendas, despesas, lucro e expansão.
-- [ ] **Marketplace:** definir anúncios, pagamentos, entregas/transferências, negociação, avaliações, taxas, segurança, prevenção de fraudes e integração multiplayer.
-- [ ] **Produção e recursos:** projetar coleta, extração, cultivo, criação, fabricação, transformação, armazenamento e comercialização de recursos.
+1. **Personagem e vida:** identidade, desenvolvimento físico/cognitivo/emocional/social, necessidades, saúde e cuidados.
+2. **Psicologia:** personalidade gradual, emoções temporárias, objetivos, hábitos, memória e comportamento contextual.
+3. **Família e relações:** parentesco biológico, adoção, guarda, vínculos, gravidez, nascimento, proteção e responsabilidades.
+4. **Tempo e mundo:** calendário central, mapa hierárquico, clima, época, localização, serviços e simulação offline.
+5. **Eventos e missões:** biblioteca de situações reais, gatilhos, participantes, opções, resultados, consequências e recompensas com origem.
+6. **Progressão:** XP geral, habilidades específicas, estudo, prática, requisitos, limites e proteção contra repetição abusiva.
+7. **Inventário e produção:** itens rastreáveis, capacidade, desgaste, coleta, recursos, receitas, fabricação e armazenamento.
+8. **Construção e moradia:** terrenos, propriedade, permissões, orçamento, materiais, mão de obra, etapas de obra, manutenção e imóveis.
+9. **Economia:** contas, lançamentos, salários, custos, preços, oferta/demanda, inflação, impostos, dívidas e auditoria de transações.
+10. **Trabalho e negócios:** educação, profissões, emprego, empresas, fornecedores, estoque, funcionários, clientes, vendas e lucro/prejuízo.
+11. **Comércio:** lojas e NPCs funcionais no modo individual; marketplace entre jogadores somente em fase posterior.
+12. **Instituições e leis:** contratos, licenças, propriedade, impostos, proteção e justiça contextualizados por época e região.
+13. **Interface:** telas de vida, mapa, inventário, agenda, missões, relações, negócios e histórico, com explicação de requisitos e consequências.
+14. **Persistência e segurança:** salvamento versionado, recuperação, sincronização, integridade, prevenção de duplicação e proteção de menores.
 
-### 2. Outros sistemas a projetar
+### Integração obrigatória
 
-- [ ] **Mapa e exploração:** mundo navegável, cidades, bairros, ruas, terrenos, pontos de interesse e deslocamento.
-- [ ] **Inventário:** objetos, roupas, ferramentas, materiais, equipamentos e capacidade de armazenamento.
-- [ ] **Fabricação:** receitas, matérias-primas, estações de trabalho, máquinas e requisitos de habilidade.
-- [ ] **Educação:** escolas, cursos, formação, certificados e aprendizagem prática.
-- [ ] **Profissões:** requisitos, especializações, carreira, promoções, desemprego e transição profissional.
-- [ ] **Moradia:** aluguel, compra, contas, manutenção, mudanças e condições dos imóveis.
-- [ ] **Transporte:** veículos, transporte público, combustível, manutenção e viagens.
-- [ ] **Comércio com NPCs:** lojas, fornecedores, clientes, concorrência e preços dinâmicos.
-- [ ] **Justiça e leis:** propriedade, contratos, impostos, licenças, infrações e instituições.
-- [ ] **Interface:** telas, menus, mapa, inventário, construção, gestão de negócios e apresentação das informações.
-- [ ] **Salvamento e sincronização:** persistência, recuperação de dados, sincronização e funcionamento offline.
-- [ ] **Multiplayer:** contas, identidade dos personagens, interação, comércio, segurança e regras de convivência.
+Exemplo: estudo e prática desenvolvem habilidades; habilidades permitem trabalhos; trabalho gera renda; renda paga moradia e alimentação; coleta e fabricação fornecem materiais; construção consome dinheiro, tempo e recursos; negócios contratam personagens, compram insumos e vendem produtos; eventos econômicos e familiares alteram necessidades, relações, memórias e oportunidades.
 
-### 3. Integração obrigatória entre os sistemas
+Nenhum módulo poderá criar dinheiro, itens, XP ou propriedades sem uma origem registrada. Todos usam o mesmo relógio, personagem e estado persistente.
 
-Os sistemas não devem funcionar como minijogos isolados. O objetivo é compartilhar recursos, regras e consequências.
+### Ordem de entrega proposta
 
-Exemplo de cadeia integrada:
-1. O personagem coleta recursos e materiais.
-2. Ganha XP e desenvolve habilidades.
-3. Produz materiais e ferramentas.
-4. Constrói uma casa ou estabelecimento.
-5. Abre um negócio e contrata funcionários.
-6. Produz ou oferece serviços.
-7. Vende para NPCs e, futuramente, para outros jogadores.
-8. Reinveste o dinheiro e expande seu patrimônio.
+- **Fase 0:** validar decisões de produto e critérios técnicos.
+- **Fase 1:** núcleo de uma vida, necessidades, cuidados por NPC, personalidade, eventos, memória e salvamento.
+- **Fase 2:** família, relações, escola, habilidades, trabalho e missões.
+- **Fase 3:** mapa limitado, inventário, recursos, fabricação, comércio com NPCs e moradia.
+- **Fase 4:** construção e negócios completos.
+- **Fase 5:** sociedade persistente, NPCs autônomos e simulação offline.
+- **Fase 6:** envelhecimento, morte, gerações, legado e biblioteca ampliada.
+- **Fase 7:** multiplayer e marketplace, depois de o modo individual estar estável e seguro.
 
-A mesma economia deverá conectar jogadores e NPCs. O modo individual precisa funcionar sem depender de outros jogadores; o marketplace entre jogadores será uma expansão online futura.
+### Critério de conclusão de cada módulo
 
-### 4. Organização proposta dos grupos de desenvolvimento
+Objetivo definido; dados e regras especificados; dependências mapeadas; entradas e saídas identificadas; critérios de aceitação escritos; testes de regras, persistência, integração, regressão e desempenho aprovados.
 
-Esta é uma proposta de organização para orientar o planejamento, não uma ordem técnica definitiva nem autorização de implementação.
-
-1. **Vida e personagem:** nascimento, personalidade, memória, necessidades e relações.
-2. **Progressão:** XP, níveis, habilidades e aprendizado.
-3. **Mundo:** mapa, cidades, NPCs, tempo e sociedade.
-4. **Atividades:** missões, trabalho, coleta e produção.
-5. **Construção:** terrenos, casas, imóveis e estruturas.
-6. **Economia:** dinheiro, negócios, comércio e mercado com NPCs.
-7. **Multiplayer:** jogadores, marketplace e interação.
-8. **Legado:** família, gerações, patrimônio e história pessoal.
-
-### 5. Pontos de continuidade e controle do projeto
-
-- [ ] Manter uma lista central de decisões pendentes, dependências e prioridades.
-- [ ] Separar claramente ideias propostas, decisões confirmadas, planejamento concluído e funcionalidades implementadas.
-- [ ] Atualizar o marco de continuidade a cada avanço, identificando separadamente o último marco conceitual, a última alteração documental e a última implementação testada.
-- [ ] Registrar em cada etapa o que foi decidido, o que foi feito, como foi testado, o que falta e o commit correspondente.
-- [ ] Não declarar qualquer sistema funcional sem código e testes que comprovem seu funcionamento.
-
-**Estado desta auditoria:** lacunas identificadas e registradas para planejamento. Ainda não há implementação desses sistemas no simulador.
+**Estado:** planejamento funcional ampliado. Nada nesta seção significa que o simulador foi implementado. O documento principal contém a especificação detalhada e os cenários de aceitação.
 
 ---
 
