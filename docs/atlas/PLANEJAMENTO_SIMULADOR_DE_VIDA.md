@@ -1144,3 +1144,19 @@ Também foram delimitados os itens fora do protótipo: multiplayer, nuvem, simul
 O documento inclui critérios de aceitação, etapas propostas e decisões pendentes: escala e variação das necessidades, taxa de tempo real/simulado, subconjunto de necessidades, regras e duração dos cuidados, grade versus posicionamento livre, cenário inicial e calendário.
 
 **Estado:** escopo consolidado como proposta documental, não como autorização de código. A próxima ação é revisar as decisões pendentes e obter aprovação explícita do escopo. A coleção de cartas atual permanece independente e protegida.
+
+## 33. Decisões funcionais fechadas para o primeiro protótipo
+
+Em 10/12/2026, foram aprovadas as sete configurações padrão que estavam pendentes no escopo:
+
+1. **Escala das necessidades:** 0–100; 100 = plenamente satisfeita e 0 = crítica.
+2. **Velocidade automática:** 1 minuto real = 10 minutos simulados, enquanto o jogo estiver aberto e o relógio ativo.
+3. **Necessidades iniciais:** fome, sede, sono e higiene.
+4. **Cuidados iniciais:** alimentar, oferecer água, dar banho, colocar para dormir e confortar. Durações, efeitos numéricos e condições serão detalhados como parâmetros testáveis na implementação.
+5. **Mapa:** grade 2D top-down.
+6. **Cenário técnico:** bebê e responsável NPC, sem impor infância como início obrigatório de partidas futuras.
+7. **Calendário:** Dia 1 às 08:00.
+
+As decisões anteriores de relógio híbrido, pausa ao fechar, controles equivalentes por cartas e mundo visual e independência de `cartas/index.html` permanecem válidas. A aparência artística detalhada segue aberta.
+
+**Estado:** decisões funcionais do primeiro protótipo fechadas. Os itens acima substituem as pendências correspondentes registradas nas seções anteriores. A aprovação destas configurações não equivale à autorização para implementar; o portão de implementação continua exigindo autorização explícita do usuário.
