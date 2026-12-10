@@ -1093,3 +1093,43 @@ O documento especifica:
 **Princípio de validação:** para o mesmo estado inicial, comando e semente, iniciar uma ação pela carta ou pelo mundo deverá produzir o mesmo estado final. A coleção existente em `cartas/index.html` continua preservada e não será acoplada automaticamente.
 
 **Estado:** modelo de dados e casos de uso documentados. Nenhum código do simulador foi criado. Próxima etapa documental: fechar as decisões de produto que afetam relógio, controle e representação visual; depois apresentar escopo final do protótipo para autorização específica de implementação.
+
+
+## 31. Decisões de produto confirmadas — relógio, controles e mundo visual
+
+**Confirmação do usuário (10/12/2026):** foram aprovadas as quatro decisões abaixo para o primeiro protótipo do ATLAS.
+
+### 31.1. Relógio híbrido e controlável
+
+- O tempo do mundo poderá avançar automaticamente enquanto o jogo estiver aberto.
+- O jogador poderá pausar e retomar a simulação.
+- O jogador também poderá avançar manualmente intervalos predefinidos de 1 hora, 6 horas ou 1 dia.
+- O relógio do mundo permanece centralizado e determinístico; necessidades, rotinas e eventos usam o tempo simulado, não chamadas diretas ao relógio do dispositivo.
+- A interface deverá deixar claro se o mundo está pausado ou em andamento e qual é a data/hora simulada.
+
+### 31.2. Pausa ao fechar o jogo
+
+No primeiro protótipo, fechar ou sair do aplicativo interrompe a progressão do mundo. Ao reabrir, o mundo retoma do último estado salvo, sem calcular avanço offline e sem aplicar consequências referentes ao período em que esteve fechado.
+
+Simulação offline fica para uma fase posterior, condicionada a regras próprias, limites de ausência, processamento de eventos e testes de invariantes. A intenção de construir uma sociedade persistente no longo prazo permanece no projeto, mas não altera a regra do primeiro protótipo.
+
+### 31.3. Controles equivalentes: cartas e mundo visual
+
+Cartas interativas e mundo visual serão formas complementares de consultar e controlar a mesma simulação. Ambos chamam os mesmos casos de uso e atualizam a mesma fonte de verdade. Uma ação iniciada por carta deverá refletir no cenário; uma ação iniciada no cenário deverá refletir nas cartas.
+
+### 31.4. Representação visual 2D top-down
+
+O primeiro mundo visual será 2D visto de cima (top-down), com foco em desempenho, leitura espacial e interação por toque em celulares. A decisão define a perspectiva, não um estilo artístico específico: pixel art, ilustração ou outro acabamento visual poderá ser escolhido durante o design visual, sem alterar as regras do domínio.
+
+### 31.5. Implicações para o escopo e testes
+
+- Implementar controles de pausar, continuar e avançar 1h/6h/1 dia.
+- O avanço automático só ocorre enquanto a sessão do jogo estiver ativa.
+- Fechar e reabrir deve preservar o último estado, sem simulação retroativa do tempo offline.
+- As duas apresentações devem executar ações equivalentes e permanecer sincronizadas.
+- O primeiro cenário espacial deverá ser pequeno, 2D top-down e adequado a telas móveis.
+- Testes deverão cobrir pausa, retomada, avanço manual, fechamento/reabertura e consistência das cartas com o cenário.
+
+**Estado:** decisões de produto confirmadas e registradas. Elas orientam o planejamento e a arquitetura; não significam que relógio, controles ou mundo visual já estejam implementados.
+
+**Próxima etapa:** consolidar o escopo final e os critérios de aceitação do protótipo vertical para apresentar ao usuário antes de qualquer implementação. A autorização atual continua limitada à documentação.
