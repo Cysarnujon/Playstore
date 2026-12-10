@@ -118,7 +118,7 @@ function createActivityButtons() {
     const button = document.createElement("button");
     button.className = "action-button";
     button.type = "button";
-    button.textContent = option.label + " · " + option.duration + " min";
+    button.textContent = option.label + " · " + option.duration + " min" + (option.id === "play" && !option.enabled ? " · aproxime-se" : "");
     button.disabled = !option.enabled;
     button.addEventListener("click", () => runActivity(option.id));
     container.append(button);
