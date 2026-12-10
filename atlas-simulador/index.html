@@ -103,19 +103,19 @@
       
       <section id="cityPanel" class="tab-panel" hidden>
         <div class="section-heading">
-          <div><p class="eyebrow">MAPA GEOGRÁFICO REAL</p><h2>Joaçaba e Herval d’Oeste</h2></div>
+          <div><p class="eyebrow">CARTOGRAFIA ORIGINAL DO ATLAS</p><h2>Região do Meio-Oeste</h2></div>
           <span class="small-muted">Mapa navegável</span>
         </div>
-        <p class="city-intro">Explore o mapa geográfico e toque nos marcadores para abrir locais e serviços simulados do ATLAS. Os marcadores representam a cidade fictícia Vale do Sol sobre o mapa de referência.</p>
+        <p class="city-intro">Explore o mapa regional criado pelo ATLAS. O desenho é vetorial, funciona sem serviços de mapas externos e apresenta as quatro cidades em uma visão própria.</p>
         <div class="atlas-map-toolbar">
           <button id="atlasMapCenter" class="button button-small button-secondary" type="button">Recentrar mapa</button>
           
           <button id="atlasMap3d" class="button button-small button-secondary" type="button"></button>
         </div>
-        <div id="atlasRealMap" class="atlas-real-map" role="region" aria-label="Mapa geográfico interativo de Joaçaba e Herval d’Oeste"></div>
-        <p id="atlasMapStatus" class="atlas-map-status" role="status">O mapa interativo será carregado ao abrir esta área.</p>
-        <button id="atlasMapRetry" class="button button-secondary" type="button" hidden>Tentar carregar o mapa novamente</button>
-        <p class="atlas-map-credit">Marcadores e estabelecimentos são elementos fictícios do ATLAS, posicionados apenas para exploração do jogo. Dados cartográficos © OpenStreetMap contributors.</p>
+        <div id="atlasRealMap" class="atlas-real-map" role="region" aria-label="Mapa vetorial original de Joaçaba, Herval d’Oeste, Luzerna e Erval Velho"></div>
+        <p id="atlasMapStatus" class="atlas-map-status" role="status">Mapa vetorial próprio do ATLAS. Arraste para mover e use os controles para aproximar.</p>
+        
+        <p class="atlas-map-credit">Cartografia esquemática original do ATLAS. As posições regionais são aproximadas; ruas locais serão detalhadas e verificadas em etapas próprias. Nenhum mapa externo é carregado.</p>
         <div class="section-heading">
           <div><p class="eyebrow">CENÁRIO ORIGINAL DO JOGO</p><h2>Vale do Sol</h2></div>
           <span class="small-muted">Cidade fictícia preservada</span>
@@ -185,6 +185,6 @@
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   </main>
   
-  <script type="module" src="./src/main.js?v=13"></script>
+  <script type="module" src="./src/main.js?v=14"></script>
 </body>
 </html>
