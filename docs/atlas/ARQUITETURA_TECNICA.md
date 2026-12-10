@@ -229,15 +229,16 @@ O relógio do mundo será uma dependência central. Sistemas não devem chamar `
 Separar:
 - **Tempo real:** relógio do dispositivo, usado para calcular quanto tempo real passou.
 - **Tempo do mundo:** calendário simulado, usado por necessidades, rotinas, trabalhos e eventos.
-- **Política de avanço:** define quando e quanto o mundo progride (pausado, por etapas, contínuo ou híbrido). A escolha final permanece pendente.
+- **Política de avanço confirmada para o primeiro protótipo:** relógio híbrido e controlável; o mundo pode correr enquanto a sessão estiver aberta, pode ser pausado/retomado e pode avançar manualmente em intervalos de 1h, 6h ou 1 dia. Ao fechar o jogo, a simulação pausa; não há avanço offline nesta fase.
 
 O motor deverá oferecer comandos como:
-- avançar intervalo simulado;
-- pausar/retomar;
-- processar eventos vencidos;
+- avançar intervalo simulado de 1h, 6h ou 1 dia;
+- pausar/retomar o avanço automático durante a sessão;
+- processar eventos vencidos dentro do intervalo simulado;
 - atualizar um personagem;
-- atualizar um grupo de NPCs;
-- calcular o período transcorrido offline.
+- atualizar um grupo de NPCs.
+
+O cálculo de período transcorrido offline não faz parte do primeiro protótipo, pois o mundo permanece pausado quando o jogo é fechado.
 
 Para testes, o relógio será injetável e controlável, sem depender do relógio real do computador.
 
@@ -262,18 +263,11 @@ Cada mundo terá uma semente aleatória persistida. O gerador será injetado nos
 
 Não usar `Math.random()` espalhado pelas regras do domínio.
 
-### 9.3. Simulação offline
+### 9.3. Política ao fechar o jogo e evolução offline
 
-Ao abrir um mundo:
-1. Ler o último instante processado.
-2. Calcular o intervalo de tempo real desde o último acesso.
-3. Aplicar a política de avanço escolhida.
-4. Processar eventos essenciais em ordem.
-5. Agrupar atualizações de personagens distantes.
-6. Validar invariantes (cuidados infantis, saldo, estoque, compromissos).
-7. Salvar o novo estado e produzir um resumo do período.
+**Decisão confirmada para o primeiro protótipo:** ao fechar o jogo, o mundo pausa. Ao reabrir, o aplicativo restaura o último estado salvo e continua a partir dele, sem calcular tempo transcorrido offline e sem processar eventos retroativos.
 
-O limite de avanço offline e quais acontecimentos podem ocorrer sem o jogador ainda são decisões de produto. A implementação deverá oferecer limites configuráveis e nunca aplicar punições irreversíveis sem regras explícitas.
+Uma fase futura poderá introduzir simulação offline. Isso exigirá decisão própria sobre limite de ausência, quais NPCs e sistemas continuam ativos, ordem dos eventos, resumo do período, cuidados infantis, compromissos e proteção contra consequências irreversíveis inesperadas. Não implementar avanço offline por inferência do relógio do dispositivo nesta primeira fase.
 
 ## 10. NPCs e escala de população
 
@@ -409,7 +403,7 @@ O primeiro protótipo deve comprovar uma única experiência completa, sem tenta
 - Criar um bebê e pelo menos um responsável NPC.
 - Registrar necessidades essenciais.
 - Permitir que o responsável cuide do bebê por regras simples.
-- Avançar o relógio de forma controlada para testes.
+- Avançar o relógio de forma controlada: avanço automático enquanto o jogo estiver aberto, pausar/retomar e comandos manuais de 1h, 6h ou 1 dia. Ao fechar o jogo, pausar sem avanço offline.
 - Gerar eventos relevantes e memórias iniciais.
 - Exibir resumo da vida e histórico.
 - Salvar, fechar, reabrir e recuperar o mundo.
@@ -463,10 +457,10 @@ O primeiro protótipo deve comprovar uma única experiência completa, sem tenta
 
 ### Ainda precisam de validação
 
-- Política definitiva de passagem do tempo.
 - País, região e período inicial do primeiro mundo.
-- Interface final: menus, movimentação ou combinação.
-- Regras de avanço offline e limites de ausência.
+- Dificuldade e parâmetros de equilíbrio.
+- Limites de população e desempenho por dispositivo.
+- Política de simulação offline para uma fase posterior, se desejada.
 - Escala-alvo de personagens por dispositivo.
 - Necessidade futura de backend e sincronização entre dispositivos.
 - Identidade visual e fluxo completo de navegação.
@@ -475,11 +469,10 @@ Essas escolhas não impedem preparar a estrutura técnica, mas devem ser aprovad
 
 ## 20. Próxima etapa
 
-1. Revisar e aprovar ou ajustar as propostas tecnológicas.
-2. Fechar as decisões de produto mínimas da Fase 0.
-3. Especificar o modelo de dados do protótipo em detalhes (campos, tipos, relações e invariantes).
-4. Escrever os casos de uso e os testes de aceitação do cenário do bebê.
-5. Apresentar o escopo exato de implementação para autorização específica.
+1. Consolidar o escopo final do protótipo com as decisões de produto já confirmadas.
+2. Revisar os critérios de aceitação e os casos de teste do cenário do bebê.
+3. Verificar consistência entre planejamento, arquitetura e modelo de dados.
+4. Apresentar o escopo exato de implementação para autorização específica.
 
 **Regra:** este documento orienta a implementação futura, mas não autoriza criar código, alterar a coleção de cartas ou publicar o simulador. 
 
@@ -542,3 +535,34 @@ A arquitetura adota as seguintes regras:
 - O primeiro cenário é um bebê, um responsável NPC, um local inicial, necessidades essenciais, cuidados, relógio controlado, eventos, memórias e persistência.
 
 **Regra de implementação:** consultar o documento de modelo de dados antes de criar entidades ou telas. Se a implementação divergir, atualizar primeiro a especificação e preservar a regra de fonte única de verdade.
+
+
+## 23. Decisões de produto confirmadas — relógio, controles e mundo 2D top-down
+
+**Confirmação do usuário (10/12/2026):**
+
+- **Relógio:** híbrido e controlável. Enquanto o jogo estiver aberto, o mundo poderá avançar automaticamente; o jogador poderá pausar, retomar e avançar manualmente 1 hora, 6 horas ou 1 dia.
+- **Fechamento:** ao fechar o jogo, a simulação pausa. Na reabertura, restaura-se o último estado salvo, sem calcular nem processar tempo offline no primeiro protótipo.
+- **Controle:** cartas interativas e mundo visual são portas equivalentes para os mesmos casos de uso e para a mesma fonte de verdade.
+- **Visual:** mundo 2D visto de cima (top-down), com recorte espacial pequeno e leve, priorizando celulares. A perspectiva está definida; o estilo artístico ainda não.
+
+### 23.1. Requisitos arquiteturais decorrentes
+
+1. O relógio do mundo deve expor estado de execução (em andamento/pausado) e comandos explícitos para pausar, retomar e avançar intervalos permitidos.
+2. O avanço automático deve estar vinculado à sessão ativa do jogo e ser interrompido no encerramento da sessão.
+3. O salvamento deve registrar o último instante simulado processado. A reabertura restaura esse estado sem aplicar delta de tempo real.
+4. O relógio deve continuar injetável em testes; nenhum módulo de domínio calcula consequências diretamente com o relógio do dispositivo.
+5. Cartas e mundo 2D enviam os mesmos comandos à camada de aplicação e recebem projeções atualizadas do estado central.
+6. O cenário top-down é uma projeção espacial do domínio; posições visuais não criam personagens ou locais duplicados.
+7. O primeiro cenário deverá ser pequeno, com seleção por toque e elementos essenciais, sem exigir mapa amplo ou animações complexas.
+
+### 23.2. Testes obrigatórios do relógio e das apresentações
+
+- Pausar impede avanço automático e processamento de eventos futuros.
+- Retomar permite que o relógio volte a avançar enquanto a sessão estiver ativa.
+- Avançar 1h, 6h ou 1 dia processa os eventos na ordem definida e atualiza necessidades.
+- Fechar e reabrir restaura exatamente o último estado salvo, sem progresso offline.
+- A mesma ação iniciada por carta ou pelo cenário produz o mesmo resultado para estado e semente idênticos.
+- O cenário 2D top-down e as cartas exibem o mesmo estado de personagem, local e relações.
+
+**Estado:** decisões confirmadas e incorporadas à arquitetura. Não há implementação de código nesta etapa. Simulação offline permanece explicitamente fora do primeiro protótipo.
