@@ -57,7 +57,7 @@ Os pilares deverão funcionar conectados, formando um ciclo de vida e sociedade:
 
 Nesse marco, os cinco pilares foram registrados e a visão de simular uma sociedade inteira foi confirmada. O trabalho realizado foi documental: nenhum dos cinco pilares foi implementado no código do jogo.
 
-**Etapa atual:** visão híbrida, especificação funcional, arquitetura técnica, modelo de dados e casos de uso documentados. As decisões de produto sobre relógio, controle, visualização e pausa ao fechar o jogo foram confirmadas e registradas nos três documentos. Próxima atividade: consolidar o escopo final do protótipo e apresentá-lo para autorização específica de implementação.
+**Etapa atual:** visão híbrida, especificação funcional, arquitetura técnica, modelo de dados, casos de uso e proposta consolidada de escopo do primeiro protótipo documentados. Próxima atividade: revisar as decisões ainda abertas e aprovar explicitamente o escopo antes de qualquer implementação.
 
 ## Próximos passos — ordem de trabalho
 
@@ -208,6 +208,10 @@ Em 10/12/2026, o usuário confirmou as decisões para o primeiro protótipo:
 
 Essas escolhas definem a experiência inicial, sem declarar funcionalidades implementadas. O modelo de dados, o relógio e os testes deverão respeitar essa política; a coleção existente em `cartas/index.html` permanece independente.
 
+## Escopo consolidado do primeiro protótipo
+
+Foi preparado `docs/atlas/ESCOPO_DO_PRIMEIRO_PROTOTIPO.md`, uma proposta para revisão e autorização. O documento delimita o cenário mínimo, as funcionalidades incluídas e excluídas, telas, arquitetura, critérios de aceitação e sete decisões ainda abertas. A proposta não autoriza implementação; a coleção `cartas/index.html` permanece protegida.
+
 ## Modelo de dados e casos de uso do protótipo
 
 O modelo inicial define uma única fonte de verdade para o mundo. Cartas e mundo visual são projeções sincronizadas; as duas interfaces usam os mesmos casos de uso. O primeiro fluxo validará um bebê, um responsável NPC, necessidades, cuidados, relógio, eventos, memórias e salvamento. O documento também define IDs estáveis, invariantes, comandos idempotentes, casos de uso e testes de aceitação. Nenhum código foi implementado nesta etapa.
@@ -218,6 +222,8 @@ Documento: [Modelo de Dados e Casos de Uso](docs/atlas/MODELO_DE_DADOS_E_CASOS_D
 
 - [`docs/atlas/PLANEJAMENTO_SIMULADOR_DE_VIDA.md`](docs/atlas/PLANEJAMENTO_SIMULADOR_DE_VIDA.md) — visão, regras funcionais, integração dos sistemas, testes de aceitação e fases de entrega.
 - [`docs/atlas/ARQUITETURA_TECNICA.md`](docs/atlas/ARQUITETURA_TECNICA.md) — tecnologias recomendadas, estrutura de pastas, módulos, modelo de dados, persistência, motor de simulação, testes, segurança e plano técnico.
+- [`docs/atlas/MODELO_DE_DADOS_E_CASOS_DE_USO.md`](docs/atlas/MODELO_DE_DADOS_E_CASOS_DE_USO.md) — entidades, invariantes, comandos, consultas e casos de uso.
+- [`docs/atlas/ESCOPO_DO_PRIMEIRO_PROTOTIPO.md`](docs/atlas/ESCOPO_DO_PRIMEIRO_PROTOTIPO.md) — escopo proposto, telas, funcionalidades, exclusões, critérios de aceitação e decisões pendentes antes da autorização.
 
 ---
 
