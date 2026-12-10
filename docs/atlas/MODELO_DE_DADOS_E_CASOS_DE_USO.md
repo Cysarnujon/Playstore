@@ -474,23 +474,33 @@ O protótipo só será considerado aprovado quando:
 8. Implementar relógio, eventos e memórias do protótipo.
 9. Validar backup/restauração e regressão da coleção.
 
-## 13. Decisões ainda pendentes
+## 13. Decisões já confirmadas e pontos ainda pendentes
 
-Estas decisões precisam ser confirmadas antes da implementação do protótipo:
-- Escala final das necessidades e velocidade de variação.
-- Unidade e velocidade do relógio do mundo; pausa e avanço manual.
-- Se o jogador começa sempre como bebê ou poderá escolher outra fase em modo futuro.
-- Aparência visual do mundo: 2D em grade, 2D livre ou outra solução leve.
-- Nível de controle do jogador: ações por menus/cartas, interação direta no cenário ou combinação.
-- Regras iniciais de cuidado, duração e disponibilidade do responsável.
-- Política de simulação quando o aplicativo estiver fechado.
+### Confirmadas para o primeiro protótipo
 
-As decisões não devem bloquear a documentação de contratos, mas precisam ser fechadas antes de codificar comportamentos que dependam delas.
+- Relógio híbrido e controlável: avanço automático enquanto o jogo estiver aberto, pausa/continuação e avanço manual de 1h, 6h ou 1 dia.
+- Fechar o jogo pausa a simulação; reabrir restaura o último estado sem avanço offline.
+- Cartas e mundo visual são controles equivalentes da mesma simulação.
+- Perspectiva 2D top-down.
+- Bebê e responsável NPC são o cenário técnico mínimo proposto, não uma regra para todas as partidas futuras.
+
+### Ainda precisam de confirmação antes de codificar os comportamentos dependentes
+
+- Escala das necessidades (proposta: 0–100, 100 = satisfeita e 0 = crítica) e velocidade de variação.
+- Taxa de conversão entre tempo real e tempo simulado durante o avanço automático.
+- Quais necessidades entram na primeira versão.
+- Ações de cuidado, duração, efeitos e disponibilidade do responsável.
+- Representação espacial do cenário: grade ou posicionamento livre.
+- Data inicial e escala do calendário do mundo.
+- Aparência artística detalhada, sem alterar a perspectiva top-down já aprovada.
+
+A política de pausa ao fechar o aplicativo e a interação por cartas + mundo visual não são mais decisões pendentes. Não reabrir essas escolhas sem solicitação do usuário.
 
 ## 14. Relação com os demais documentos
 
 - Visão e regras de produto: `docs/atlas/PLANEJAMENTO_SIMULADOR_DE_VIDA.md`.
 - Arquitetura e tecnologias: `docs/atlas/ARQUITETURA_TECNICA.md`.
+- Escopo e critérios de aceitação: `docs/atlas/ESCOPO_DO_PRIMEIRO_PROTOTIPO.md`.
 - Este documento detalha entidades, invariantes, comandos, consultas, casos de uso e testes do primeiro protótipo híbrido.
 
 **Estado final:** especificação documental do primeiro protótipo preparada. Nenhum código foi criado e a coleção de cartas existente não foi alterada.
