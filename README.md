@@ -313,3 +313,10 @@ Em 10/12/2026, o usuário aprovou os sete padrões propostos para fechar as deci
 - Calendário começa no Dia 1 às 08:00; dias e horários avançam pelo relógio simulado.
 
 Essas decisões substituem as pendências correspondentes listadas anteriormente nos documentos. A aparência artística detalhada continua aberta. A aprovação das configurações não autoriza, por si só, começar a programar: a implementação do simulador ainda depende de autorização explícita específica. A coleção `cartas/index.html` permanece independente e fora das alterações.
+
+
+## ATLAS — estado atualizado em 10/12/2026
+
+O protótipo executável está em `atlas-simulador/` e já inclui criação/restauração de mundo, casa top-down, personagens, necessidades, cuidados, relógio, linha do tempo e persistência local. A etapa mais recente adiciona movimentação por passos, atividades básicas do responsável e cuidado autônomo inicial do NPC quando uma necessidade do bebê fica crítica. A coleção `cartas/index.html` continua independente.
+
+**Próxima etapa:** validar os novos comportamentos no GitHub Actions e no navegador; depois evoluir para rotinas por horário, destinos e interesses. A implementação ainda não representa uma simulação completa de personalidade ou agenda diária.
