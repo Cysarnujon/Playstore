@@ -53,6 +53,7 @@
 
       <nav class="tabs" aria-label="Áreas do jogo">
         <button class="tab-button active" data-tab="worldPanel">Mundo</button>
+        <button class="tab-button" data-tab="cityPanel">Cidade</button>
         <button class="tab-button" data-tab="characterPanel">Carta</button>
         <button class="tab-button" data-tab="timelinePanel">Linha do tempo</button>
       </nav>
@@ -96,6 +97,28 @@
           </div>
           <div id="worldActions" class="action-grid"></div>
         </div>
+      </section>
+
+      
+      <section id="cityPanel" class="tab-panel" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow">PRIMEIRA CIDADE</p><h2>Vale do Sol</h2></div>
+          <span class="small-muted">Mapa urbano</span>
+        </div>
+        <p class="city-intro">Uma cidade brasileira de porte médio, com bairros conectados por ruas, ponte e rio. Selecione os edifícios para conhecer cada espaço.</p>
+        <div id="cityGrid" class="city-grid" aria-label="Mapa da cidade Vale do Sol"></div>
+        <p id="cityLegend" class="city-legend"></p>
+        <article class="city-place-card">
+          <p class="eyebrow">LOCAL SELECIONADO</p>
+          <h3 id="cityPlaceName">Prefeitura Municipal</h3>
+          <p id="cityPlaceMeta" class="small-muted"></p>
+          <p id="cityPlaceDescription" class="city-description"></p>
+          <button id="cityInteriorButton" class="button button-secondary">Ver interior</button>
+          <div id="cityInterior" class="city-interior"></div>
+        </article>
+        <div class="section-heading"><div><p class="eyebrow">ORGANIZAÇÃO URBANA</p><h3>Bairros da cidade</h3></div></div>
+        <div id="neighborhoodList" class="neighborhood-list"></div>
+        <p class="helper-text">Esta primeira versão apresenta o mapa e os ambientes internos como pontos de exploração visual. Deslocamento entre bairros, entrada física dos personagens, serviços e atividades locais serão integrados às rotinas inteligentes nas próximas fases.</p>
       </section>
 
       <section id="characterPanel" class="tab-panel" hidden>
