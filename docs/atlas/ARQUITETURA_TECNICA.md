@@ -566,3 +566,21 @@ A arquitetura adota as seguintes regras:
 - O cenário 2D top-down e as cartas exibem o mesmo estado de personagem, local e relações.
 
 **Estado:** decisões confirmadas e incorporadas à arquitetura. Não há implementação de código nesta etapa. Simulação offline permanece explicitamente fora do primeiro protótipo.
+
+
+## 24. Escopo consolidado do primeiro protótipo
+
+A referência funcional de escopo é `docs/atlas/ESCOPO_DO_PRIMEIRO_PROTOTIPO.md`. Ela consolida o recorte mínimo, as telas, os itens dentro/fora do escopo e os critérios de aceitação.
+
+Requisitos arquiteturais centrais:
+
+- uma simulação local e uma fonte de verdade;
+- camada de aplicação compartilhada por carta e cena 2D top-down;
+- IDs persistentes para personagem, responsável e local;
+- relógio híbrido com pausa ao fechar o jogo e sem processamento offline nesta fase;
+- persistência local íntegra e restauração sem avanço retroativo;
+- testes de equivalência entre interfaces, relógio, cuidados, persistência e regressão da coleção de cartas.
+
+A taxa de avanço automático, as regras detalhadas de necessidades/cuidados, a escala de necessidades, o calendário inicial e a representação espacial (grade ou livre) continuam como decisões de produto a fechar antes de implementar os comportamentos correspondentes.
+
+**Estado:** escopo documentado para aprovação. Nenhum código foi implementado ou autorizado por esta atualização.
