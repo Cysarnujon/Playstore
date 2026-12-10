@@ -1090,7 +1090,7 @@ O documento especifica:
 
 **Princípio de validação:** para o mesmo estado inicial, comando e semente, iniciar uma ação pela carta ou pelo mundo deverá produzir o mesmo estado final. A coleção existente em `cartas/index.html` continua preservada e não será acoplada automaticamente.
 
-**Estado:** modelo de dados e casos de uso documentados. Nenhum código do simulador foi criado. Próxima etapa documental: fechar as decisões de produto que afetam relógio, controle e representação visual; depois apresentar escopo final do protótipo para autorização específica de implementação.
+**Estado:** modelo de dados, casos de uso e escopo do primeiro protótipo documentados. Nenhum código do simulador foi criado. Próxima etapa: revisar as decisões ainda abertas no documento de escopo e obter aprovação explícita antes de qualquer implementação.
 
 
 ## 31. Decisões de produto confirmadas — relógio, controles e mundo visual
@@ -1130,7 +1130,7 @@ O primeiro mundo visual será 2D visto de cima (top-down), com foco em desempenh
 
 **Estado:** decisões de produto confirmadas e registradas. Elas orientam o planejamento e a arquitetura; não significam que relógio, controles ou mundo visual já estejam implementados.
 
-**Próxima etapa:** consolidar o escopo final e os critérios de aceitação do protótipo vertical para apresentar ao usuário antes de qualquer implementação. A autorização atual continua limitada à documentação.
+**Próxima etapa:** revisar as decisões ainda abertas e obter aprovação explícita do documento `docs/atlas/ESCOPO_DO_PRIMEIRO_PROTOTIPO.md`. A autorização atual continua limitada à documentação.
 
 
 ## 32. Escopo consolidado do primeiro protótipo — aguardando autorização
