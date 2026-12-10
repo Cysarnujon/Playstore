@@ -4,7 +4,7 @@ import {
 } from "./domain.js";
 import { hasSavedWorld, loadWorld, saveWorld } from "./persistence.js";
 import { CITY, cityTileAt, getCityPlace } from "./city.js";
-import { initializeAtlasMap } from "./geographic-map.js?v=6";
+import { initializeAtlasMap } from "./geographic-map.js?v=7";
 
 const byId = (id) => document.getElementById(id);
 const state = { world: null, selectedId: null, activeTab: "worldPanel", lastTickAt: 0, lastSaveAt: 0, toastTimer: null, selectedCityPlaceId: "prefeitura", cityInteriorOpen: false };
