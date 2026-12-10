@@ -4,7 +4,7 @@ import {
 } from "./domain.js";
 import { hasSavedWorld, loadWorld, saveWorld } from "./persistence.js";
 import { CITY, cityTileAt, getCityPlace } from "./city.js";
-import { focusAtlasPlace, initializeAtlasMap, updateAtlasMapPlaces } from "./geographic-map.js?v=11";
+import { focusAtlasPlace, initializeAtlasMap, updateAtlasMapCharacters, updateAtlasMapPlaces } from "./geographic-map.js?v=12";
 
 const byId = (id) => document.getElementById(id);
 const state = { world: null, selectedId: null, activeTab: "worldPanel", lastTickAt: 0, lastSaveAt: 0, toastTimer: null, selectedCityPlaceId: "prefeitura", cityInteriorOpen: false };
@@ -54,7 +54,7 @@ function activateTab(tabId) {
     panel.hidden = !active;
     panel.classList.toggle("active", active);
   });
-  if (tabId === "cityPanel") requestAnimationFrame(() => initializeAtlasMap(CITY.places, state.selectedCityPlaceId, selectCityPlace));
+  if (tabId === "cityPanel") requestAnimationFrame(() => initializeAtlasMap(CITY.places, state.selectedCityPlaceId, selectCityPlace, state.world?.characters || [], state.world?.simMinutes || 0));
 }
 
 function createActionButtons(container, source) {
@@ -224,12 +224,12 @@ function renderCityMap() {
   updateAtlasMapPlaces(CITY.places, state.selectedCityPlaceId, selectCityPlace);
 }
 
-function renderCityPlace() {
+function startCityTravel() {\n  const character = selectedCharacter();\n  const destination = getCityPlace(state.selectedCityPlaceId);\n  if (!character || !destination) return;\n  if (character.cityTravel) { notify(character.displayName + " já está em deslocamento."); return; }\n  const originId = character.currentCityPlaceId || "casas";\n  if (originId === destination.id) { notify(character.displayName + " já está neste local."); return; }\n  const origin = getCityPlace(originId) || getCityPlace("casas");\n  const distance = Math.abs(origin.x - destination.x) + Math.abs(origin.y - destination.y);\n  character.cityTravel = { fromPlaceId: origin.id, toPlaceId: destination.id, startedAtSimMinutes: state.world.simMinutes, durationSimMinutes: Math.max(5, Math.round(distance * 1.4)) };\n  character.status = "indo para " + destination.name;\n  updateAtlasMapCharacters(state.world.characters, state.world.simMinutes);\n  persist();\n  renderCityPlace();\n  notify(character.displayName + " começou a caminhar até " + destination.name + ".");\n}\n\nfunction advanceCityTravel() {\n  let changed = false;\n  state.world.characters.forEach((character) => {\n    const travel = character.cityTravel;\n    if (!travel) return;\n    if (state.world.simMinutes >= travel.startedAtSimMinutes + travel.durationSimMinutes) {\n      character.currentCityPlaceId = travel.toPlaceId;\n      character.status = "em " + (getCityPlace(travel.toPlaceId)?.name || "um local da cidade");\n      delete character.cityTravel;\n      changed = true;\n      notify(character.displayName + " chegou ao destino.");\n    }\n  });\n  updateAtlasMapCharacters(state.world.characters, state.world.simMinutes);\n  if (changed && state.activeTab === "cityPanel") renderCityPlace();\n}\n\nfunction renderCityPlace() {
   const place = getCityPlace(state.selectedCityPlaceId) || CITY.places[0];
   byId("cityPlaceName").textContent = place.name;
   byId("cityPlaceMeta").textContent = place.kind + " · " + place.neighborhood;
   byId("cityPlaceDescription").textContent = place.description;
-  byId("cityInteriorButton").textContent = state.cityInteriorOpen ? "Voltar ao mapa" : "Ver interior";
+  byId("cityInteriorButton").textContent = state.cityInteriorOpen ? "Voltar ao mapa" : "Ver interior";\n  const traveler = selectedCharacter();\n  const travelButton = byId("cityTravelButton");\n  if (travelButton) {\n    travelButton.textContent = traveler.cityTravel ? "Em deslocamento…" : "Enviar " + traveler.displayName + " para este local";\n    travelButton.disabled = Boolean(traveler.cityTravel) || traveler.currentCityPlaceId === place.id;\n  }
   const panel = byId("cityInterior");
   panel.replaceChildren();
   if (!state.cityInteriorOpen) {
@@ -451,7 +451,7 @@ function tick() {
   state.lastTickAt = now;
   const simulatedMinutes = realMillisecondsToSimMinutes(elapsed, state.world.clock.realToSim);
   if (simulatedMinutes > 0) {
-    state.world = advanceWorld(state.world, simulatedMinutes);
+    state.world = advanceWorld(state.world, simulatedMinutes);\n    advanceCityTravel();
     renderClock();
     if (selectedCharacter().characterKind === "player") renderNeeds(getBaby(state.world));
     if (now - state.lastSaveAt > 5000) {
@@ -461,7 +461,7 @@ function tick() {
   }
 }
 
-byId("cityInteriorButton").addEventListener("click", () => { state.cityInteriorOpen = !state.cityInteriorOpen; renderCityPlace(); });
+byId("cityInteriorButton").addEventListener("click", () => { state.cityInteriorOpen = !state.cityInteriorOpen; renderCityPlace(); });\nbyId("cityTravelButton").addEventListener("click", startCityTravel);
 byId("cityFocusButton").addEventListener("click", () => {
   activateTab("cityPanel");
   requestAnimationFrame(() => {
