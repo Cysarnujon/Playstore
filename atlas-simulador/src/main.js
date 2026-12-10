@@ -224,7 +224,7 @@ function listCaregiverCard(character) {
   byId("needsList").replaceChildren();
   const note = document.createElement("p");
   note.className = "helper-text";
-  note.textContent = "Este personagem é o responsável pelos cuidados de Lia. No protótipo, ele está " + (character.available ? "disponível." : "indisponível.");
+  note.textContent = "Responsável por Lia · " + (character.available ? "disponível" : "indisponível") + " · Energia: " + Math.round(character.energy ?? 70) + "% · Alimentos preparados: " + (state.world.resources?.foodServings ?? 0) + " · Limpeza da casa: " + Math.round(state.world.location.cleanliness ?? 80) + "%.";
   byId("needsList").append(note);
   byId("calmValue").textContent = "—";
   byId("calmBar").style.width = "0%";
@@ -251,7 +251,8 @@ function renderTimeline() {
     const content = document.createElement("div");
     const clock = formatWorldClock(event.occurredAt);
     const title = document.createElement("strong");
-    title.textContent = event.type === "world_created" ? "Início do mundo" : event.type === "care_completed" ? "Cuidado realizado" : "Necessidade em estado crítico";
+    const eventTitles = { world_created: "Início do mundo", care_completed: "Cuidado realizado", need_critical: "Necessidade crítica", character_moved: "Movimentação", activity_completed: "Atividade concluída", npc_care: "Cuidado autônomo" };
+    title.textContent = eventTitles[event.type] || "Acontecimento";
     const description = document.createElement("p");
     description.textContent = "Dia " + clock.day + " · " + clock.time + " — " + event.summary;
     content.append(title, description);
