@@ -48,13 +48,13 @@ function selectCharacter(characterId) {
 
 function activateTab(tabId) {
   state.activeTab = tabId;
-  if (tabId === "cityPanel") initializeAtlasMap();
   document.querySelectorAll(".tab-button").forEach((button) => button.classList.toggle("active", button.dataset.tab === tabId));
   document.querySelectorAll(".tab-panel").forEach((panel) => {
     const active = panel.id === tabId;
     panel.hidden = !active;
     panel.classList.toggle("active", active);
   });
+  if (tabId === "cityPanel") requestAnimationFrame(() => initializeAtlasMap());
 }
 
 function createActionButtons(container, source) {
