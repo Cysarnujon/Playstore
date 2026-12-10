@@ -1160,3 +1160,14 @@ Em 10/12/2026, foram aprovadas as sete configurações padrão que estavam pende
 As decisões anteriores de relógio híbrido, pausa ao fechar, controles equivalentes por cartas e mundo visual e independência de `cartas/index.html` permanecem válidas. A aparência artística detalhada segue aberta.
 
 **Estado:** decisões funcionais do primeiro protótipo fechadas. Os itens acima substituem as pendências correspondentes registradas nas seções anteriores. A aprovação destas configurações não equivale à autorização para implementar; o portão de implementação continua exigindo autorização explícita do usuário.
+
+
+## 34. Início da implementação do primeiro protótipo
+
+Em 10/12/2026, o usuário autorizou a implementação do primeiro protótipo conforme o documento de escopo. A primeira fatia executável foi criada em atlas-simulador/.
+
+A implementação já contempla a cena residencial top-down em grade, personagens, seleção e ficha, quatro necessidades, cinco ações de cuidado, relógio híbrido, avanço manual, eventos/timeline e persistência local IndexedDB. A coleção de cartas existente continua independente.
+
+**Validação automatizada do commit 627174e:** build-check estático aprovado e 9 testes de domínio aprovados. Isso não representa aprovação completa do protótipo: falta testar a aplicação no navegador, especialmente IndexedDB, fechamento/reabertura, seleção e sincronização das duas apresentações em dispositivo móvel.
+
+**Próxima etapa técnica:** executar validação de navegador e persistência; corrigir os problemas encontrados; acrescentar testes de integração/e2e e verificar o GitHub Pages. Não ampliar o escopo funcional antes de estabilizar essa primeira fatia.

@@ -527,3 +527,41 @@ Configurações aprovadas em 10/12/2026:
 6. O cenário bebê + responsável é fixture de teste/protótipo, não uma restrição permanente do modelo Character.
 
 A aparência artística detalhada continua aberta. Estes parâmetros substituem as pendências equivalentes da seção 13. A implementação segue não autorizada até aprovação explícita separada.
+
+
+## 16. Contrato executável da primeira fatia
+
+O código inicial em atlas-simulador/src/domain.js implementa o seguinte recorte:
+
+- World: ID, nome, versão do esquema, instante simulado, estado do relógio, local, personagens, relações de cuidado, eventos e IDs de comandos processados.
+- Character: ID estável, nome, tipo (personagem principal/NPC), fase de vida, local, coordenadas em grade e estado.
+- NeedState: no protótipo é representado pelo mapa de necessidades do personagem: fome, sede, sono e higiene, cada valor limitado a 0–100.
+- CareRelationship: relação explícita entre responsável e dependente.
+- WorldLocation: casa com grade 8×6 e pontos visuais de cozinha, berço, banheiro e sala.
+- WorldEvent: criação do mundo, cuidado concluído e necessidade que atravessa o limite crítico.
+- processedCommandIds: proteção contra repetição do mesmo comando de cuidado.
+
+### Regras iniciais executadas
+
+| Necessidade | Variação por hora simulada |
+|---|---:|
+| Fome | -3 |
+| Sede | -4 |
+| Sono | -2 |
+| Higiene | -1,5 |
+
+| Cuidado | Duração | Efeito |
+|---|---:|---|
+| Alimentar | 20 min | +35 fome, +3 tranquilidade |
+| Oferecer água | 5 min | +40 sede, +2 tranquilidade |
+| Dar banho | 15 min | +45 higiene, +3 tranquilidade |
+| Colocar para dormir | 60 min | +48 sono |
+| Confortar | 10 min | +25 tranquilidade |
+
+A tranquilidade é um indicador complementar de estado, não uma quinta necessidade no conjunto inicial. O domínio valida relação de cuidado, identidade do responsável, local compartilhado, disponibilidade e se a necessidade ainda comporta o cuidado.
+
+### Persistência
+
+IndexedDB mantém um registro de mundo e metadado do mundo ativo. A gravação do objeto de mundo e do ponteiro ativo ocorre em uma única transação readwrite. Ao restaurar, o aplicativo força o relógio a pausado e não calcula tempo offline.
+
+**Cobertura automatizada:** nove testes de domínio passaram no workflow ATLAS validation. Persistência real e fluxos de navegador ainda exigem testes de integração/e2e.

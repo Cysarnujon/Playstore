@@ -225,6 +225,18 @@ Documento: [Modelo de Dados e Casos de Uso](docs/atlas/MODELO_DE_DADOS_E_CASOS_D
 - [`docs/atlas/MODELO_DE_DADOS_E_CASOS_DE_USO.md`](docs/atlas/MODELO_DE_DADOS_E_CASOS_DE_USO.md) — entidades, invariantes, comandos, consultas e casos de uso.
 - [`docs/atlas/ESCOPO_DO_PRIMEIRO_PROTOTIPO.md`](docs/atlas/ESCOPO_DO_PRIMEIRO_PROTOTIPO.md) — escopo proposto, telas, funcionalidades, exclusões, critérios de aceitação e decisões pendentes antes da autorização.
 
+## ATLAS — Simulador de Vida (primeiro protótipo)
+
+**Estado:** primeira fatia de implementação criada; validação funcional automatizada aprovada. A experiência continua em desenvolvimento.
+
+- [Abrir o simulador no GitHub Pages](https://cysarnujon.github.io/Playstore/atlas-simulador/)
+- [Ver os arquivos do simulador](atlas-simulador/)
+- [Instruções para executar e testar](atlas-simulador/README.md)
+
+A versão inicial inclui mundo residencial 2D em grade, personagens selecionáveis, ficha/cartas sincronizadas com a cena, quatro necessidades, cinco cuidados, relógio híbrido, avanço manual, linha do tempo e salvamento local por IndexedDB. Ações da carta e do mundo usam a mesma função de domínio.
+
+A validação automatizada do primeiro recorte passou com 9 testes de domínio. Ainda faltam testes reais no navegador/celular, verificação manual do IndexedDB e revisão de experiência visual. A coleção de cartas existente permanece separada e não foi alterada.
+
 ---
 
 # ATLAS — Coleção de Cartas

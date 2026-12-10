@@ -1,6 +1,6 @@
 # ATLAS — Escopo do Primeiro Protótipo Híbrido
 
-> **Estado:** proposta consolidada para revisão e autorização do usuário.  
+> **Estado:** primeira fatia implementada; validação de navegador e persistência ainda pendente.  
 > **Repositório:** `Cysarnujon/Playstore`, branch `main`.  
 > **Regra:** este documento não autoriza implementação. Nenhum código do simulador foi criado nesta etapa.
 
@@ -178,21 +178,59 @@ As sete decisões abaixo foram aprovadas pelo usuário em 10/12/2026 e não deve
 
 A aparência artística detalhada permanece aberta e não bloqueia a definição funcional deste protótipo.
 
-## 10. Etapas de implementação propostas — ainda não autorizadas
+## 10. Implementação iniciada — primeira fatia entregue
 
-1. **Fundação:** estrutura do projeto, domínio, IDs, relógio injetável e testes.
-2. **Mundo e persistência:** criar/carregar mundo, local, personagens e salvamento íntegro.
-3. **Primeira interface:** cena top-down mínima e seleção por ID.
-4. **Cartas:** ficha de personagem conectada aos mesmos casos de uso.
-5. **Simulação:** necessidades, cuidados, relógio, eventos e linha do tempo.
-6. **Validação:** testes de equivalência, persistência, fechamento/reabertura, regressão e build.
+A autorização para começar a implementação foi recebida em 10/12/2026. A primeira fatia de código foi criada em atlas-simulador/, separada da coleção existente.
 
-Cada etapa deve preservar o que já funciona. Não criar uma segunda implementação da coleção de cartas nem alterar `cartas/index.html`.
+### Implementado no primeiro recorte
 
-## 11. Portão de autorização
+- Entrada para criar um mundo ou continuar o salvamento local.
+- Cena residencial 2D top-down em grade, com cozinha, berço, banheiro e sala.
+- Seleção de personagens por toque e ficha de personagem.
+- Necessidades de fome, sede, sono e higiene em escala 0–100.
+- Cuidados: alimentar, oferecer água, dar banho, colocar para dormir e confortar.
+- Relógio híbrido: 1 minuto real = 10 minutos simulados, com pausa, retomada e avanço manual.
+- Linha do tempo com criação do mundo, cuidados e alertas de necessidade crítica.
+- Persistência local em IndexedDB, com gravação transacional de mundo e referência do mundo ativo.
+- Um único caso de uso de domínio para ações iniciadas pela carta ou pelo mundo.
+- Workflow próprio do GitHub Actions para verificação estática e testes de domínio.
 
-**Estado atual: escopo funcional aprovado; implementação ainda não autorizada.**
+### Parâmetros iniciais de simulação
 
-O usuário aprovou explicitamente as sete configurações funcionais da seção 9. Essa aprovação fecha as decisões de produto, mas não deve ser interpretada como autorização para criar ou modificar código.
+| Regra | Parâmetro inicial |
+|---|---:|
+| Fome | diminui 3 pontos por hora simulada |
+| Sede | diminui 4 pontos por hora simulada |
+| Sono | diminui 2 pontos por hora simulada |
+| Higiene | diminui 1,5 ponto por hora simulada |
+| Alimentar | 20 min; +35 fome; +3 tranquilidade |
+| Oferecer água | 5 min; +40 sede; +2 tranquilidade |
+| Dar banho | 15 min; +45 higiene; +3 tranquilidade |
+| Colocar para dormir | 60 min; +48 sono |
+| Confortar | 10 min; +25 tranquilidade |
 
-O início da implementação exige uma autorização específica e inequívoca para começar a programar o ATLAS. Até lá, o trabalho permanece documental. Nenhuma publicação, integração automática com a coleção atual ou alteração destrutiva está autorizada.
+Os efeitos são valores iniciais de balanceamento, não verdades biológicas; deverão ser ajustados com testes de experiência e simulação.
+
+### Validação já realizada
+
+- Build-check estático: aprovado.
+- Testes automatizados de domínio: 9 aprovados, 0 falhas.
+- Equivalência de resultado entre ação pela carta e pelo mundo: coberta por teste de domínio.
+- A coleção de cartas existente foi preservada, sem alteração neste conjunto de commits.
+
+### Ainda pendente antes de considerar o protótipo concluído
+
+- Testar a interface real em navegador e em tela de celular.
+- Confirmar criação, gravação, fechamento e restauração via IndexedDB.
+- Validar que fechar/ocultar a página pausa o relógio em todos os navegadores-alvo.
+- Testar os fluxos completos de criação, continuidade, seleção e cuidados manualmente ou com automação de navegador.
+- Revisar acessibilidade, estados vazios, mensagens e equilíbrio dos valores.
+- Confirmar publicação e abertura pelo GitHub Pages.
+
+## 11. Estado da autorização e limites
+
+**Autorização recebida:** em 10/12/2026, o usuário confirmou o início da implementação do primeiro protótipo do ATLAS.
+
+O trabalho está autorizado dentro do escopo deste documento. Permanecem fora da autorização: alterar ou integrar automaticamente a coleção de cartas existente, adicionar multiplayer, nuvem, simulação offline, economia completa, IA generativa autônoma, publicar uma versão de lançamento ou fazer mudanças destrutivas nos demais jogos.
+
+A implementação deve continuar na branch main, preservando os projetos existentes. O protótipo só poderá ser declarado concluído depois de validar os fluxos de navegador, persistência, regressão e automação.

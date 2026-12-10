@@ -1,0 +1,39 @@
+# ATLAS — Simulador de Vida
+
+Primeiro protótipo do simulador, separado da coleção de cartas em ../cartas/.
+
+## Abrir
+
+- GitHub Pages: https://cysarnujon.github.io/Playstore/atlas-simulador/
+- Código: https://github.com/Cysarnujon/Playstore/tree/main/atlas-simulador
+
+Se a publicação ainda estiver sendo atualizada, aguarde o workflow pages build and deployment terminar.
+
+## Executar localmente
+
+É necessário servir os arquivos por HTTP (não abrir index.html diretamente como file://, pois a aplicação usa ES Modules e IndexedDB).
+
+Na raiz do repositório, execute:
+
+    python -m http.server 8080
+
+Depois abra http://localhost:8080/atlas-simulador/
+
+## Testes
+
+Requer Node.js 22 ou compatível. Dentro desta pasta:
+
+    npm run check
+
+O comando executa a verificação estática e os testes automatizados do domínio. Não instala dependências externas.
+
+## Regras iniciais
+
+- Dia 1 às 08:00.
+- 1 minuto real = 10 minutos simulados enquanto a sessão está aberta e o relógio está ativo.
+- Necessidades: fome, sede, sono e higiene (0–100; 100 = satisfeita).
+- Cuidados: alimentar, oferecer água, dar banho, colocar para dormir e confortar.
+- Ao ocultar/fechar a página, o relógio pausa. Ao restaurar, o mundo abre pausado.
+- O salvamento é local ao navegador/dispositivo via IndexedDB; não há nuvem ou sincronização entre aparelhos.
+
+Os efeitos e taxas são parâmetros iniciais de protótipo e poderão ser balanceados após testes.

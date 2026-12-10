@@ -598,3 +598,28 @@ Os seguintes parâmetros foram aprovados em 10/12/2026 e passam a orientar os co
 - **Calendário:** mundo inicia no Dia 1 às 08:00; calendário e horários são simulados, não vinculados à data real do dispositivo.
 
 A aparência artística detalhada permanece decisão de design visual. Estes parâmetros substituem as pendências correspondentes da seção 24 e do restante da arquitetura. A confirmação não autoriza implementação: é necessária autorização explícita separada.
+
+
+## 26. Arquitetura executável da primeira fatia
+
+A primeira implementação foi criada em atlas-simulador/, sem mover nem importar código dos jogos existentes.
+
+### Escolha de implementação inicial
+
+A proposta original recomendava TypeScript + Vite. Para a primeira fatia, foi adotado JavaScript moderno com ES Modules nativos, HTML e CSS estáticos, sem dependências de runtime ou bundler. Essa decisão reduz instalação, dependências e etapas de build no repositório estático e permite hospedar a pasta diretamente no GitHub Pages. A migração para TypeScript/Vite poderá ocorrer quando o tamanho do domínio ou a necessidade de empacotamento justificar o custo.
+
+### Módulos criados
+
+- src/domain.js: criação do mundo, entidades iniciais, necessidades, relógio simulado, conversão de tempo, cuidados, validações, idempotência e linha do tempo.
+- src/persistence.js: IndexedDB com stores worlds e metadata; gravação do mundo e do ID ativo na mesma transação.
+- src/main.js: composição da aplicação, seleção, navegação, renderização da cena, ficha, ações e relógio de sessão.
+- styles.css e index.html: interface mobile-first.
+- tests/domain.test.js: testes automatizados das regras centrais.
+- scripts/build-check.js: validação de arquivos, referências da entrada e sintaxe JavaScript.
+- .github/workflows/atlas-validation.yml: execução do build-check e dos testes em alterações da pasta do simulador.
+
+### Limites conhecidos da primeira fatia
+
+O teste automatizado atual cobre o domínio, não substitui teste real de navegador. A gravação IndexedDB, o ciclo de visibilidade/fechamento e o layout em dispositivos físicos ainda precisam de validação integrada. O build atual é uma verificação estática, não um bundle Vite.
+
+**Estado:** código inicial criado e testes de domínio aprovados; validação ponta a ponta continua em andamento.
