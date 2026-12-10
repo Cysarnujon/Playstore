@@ -37,8 +37,8 @@ export const CITY = {
 };
 
 export function cityTileAt(x, y) {
-  if ((y === 5 || y === 10) || (x === 0 || x === 17) || (x === 4 || x === 11)) return "road";
   if (y === 7 || y === 8) return (x === 4 || x === 11) ? "bridge" : "river";
+  if ((y === 5 || y === 10) || x === 0 || x === 17 || x === 4 || x === 11) return "road";
   if ((x >= 7 && x <= 9 && y >= 5 && y <= 7) || (x >= 12 && x <= 16 && y >= 5 && y <= 8)) return "park";
   if ((x + y * 3) % 13 === 0 || (x * 5 + y) % 19 === 0) return "tree";
   return "ground";
