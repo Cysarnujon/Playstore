@@ -3,6 +3,10 @@ const MAP_ZOOM = 13;
 const MAPLIBRE_VERSION = "4.7.1";
 let mapInstance = null;
 let loadingPromise = null;
+let gamePlaces = [];
+let selectedPlaceId = null;
+let onPlaceSelect = () => {};
+const placeMarkers = new Map();
 
 function loadMapLibre() {
   if (window.maplibregl) return Promise.resolve(window.maplibregl);
@@ -17,7 +21,6 @@ function loadMapLibre() {
       link.dataset.atlasMaplibre = "true";
       document.head.append(link);
     }
-
     const script = document.createElement("script");
     script.src = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.js`;
     script.async = true;
@@ -30,15 +33,66 @@ function loadMapLibre() {
     loadingPromise = null;
     throw error;
   });
-
   return loadingPromise;
 }
 
-export async function initializeAtlasMap() {
+// Os pontos são marcadores de jogo distribuídos em torno da região exibida.
+// Eles representam Vale do Sol no mapa de referência, não estabelecimentos reais.
+function gamePlaceCoordinates(place) {
+  const xSpan = 0.030;
+  const ySpan = 0.022;
+  return [
+    MAP_CENTER[0] + ((place.x / 17) - 0.5) * xSpan,
+    MAP_CENTER[1] + (0.5 - (place.y / 11)) * ySpan
+  ];
+}
+
+function renderGamePlaceMarkers(maplibregl) {
+  if (!mapInstance) return;
+  gamePlaces.forEach((place) => {
+    let marker = placeMarkers.get(place.id);
+    if (!marker) {
+      const element = document.createElement("button");
+      element.type = "button";
+      element.className = "atlas-game-marker";
+      element.textContent = place.icon;
+      element.title = place.name + " · " + place.neighborhood + " (local fictício do ATLAS)";
+      element.setAttribute("aria-label", "Selecionar " + place.name + ", " + place.neighborhood);
+      element.addEventListener("click", () => onPlaceSelect(place.id));
+      marker = new maplibregl.Marker({ element, anchor: "bottom" })
+        .setLngLat(gamePlaceCoordinates(place))
+        .addTo(mapInstance);
+      placeMarkers.set(place.id, marker);
+    }
+    marker.getElement().classList.toggle("selected", place.id === selectedPlaceId);
+  });
+  for (const [id, marker] of placeMarkers) {
+    if (!gamePlaces.some((place) => place.id === id)) {
+      marker.remove();
+      placeMarkers.delete(id);
+    }
+  }
+}
+
+export function updateAtlasMapPlaces(places, selectedId, selectCallback) {
+  gamePlaces = Array.isArray(places) ? places : [];
+  selectedPlaceId = selectedId || null;
+  if (typeof selectCallback === "function") onPlaceSelect = selectCallback;
+  if (mapInstance && window.maplibregl) renderGamePlaceMarkers(window.maplibregl);
+}
+
+export function focusAtlasPlace(placeId) {
+  const place = gamePlaces.find((item) => item.id === placeId);
+  if (!place || !mapInstance) return false;
+  mapInstance.flyTo({ center: gamePlaceCoordinates(place), zoom: Math.max(mapInstance.getZoom(), 15), duration: 650 });
+  return true;
+}
+
+export async function initializeAtlasMap(places = gamePlaces, selectedId = selectedPlaceId, selectCallback = onPlaceSelect) {
+  updateAtlasMapPlaces(places, selectedId, selectCallback);
   const container = document.getElementById("atlasRealMap");
   const status = document.getElementById("atlasMapStatus");
   const reload = document.getElementById("atlasMapCenter");
-  const threeD = document.getElementById("atlasMap3d");
   if (!container) return;
 
   if (reload && !reload.dataset.bound) {
@@ -48,23 +102,25 @@ export async function initializeAtlasMap() {
       if (mapInstance) {
         mapInstance.resize();
         mapInstance.flyTo({ center: MAP_CENTER, zoom: MAP_ZOOM });
-        if (status) status.textContent = "Mapa recentralizado em Joaçaba e Herval d’Oeste.";
+        if (status) status.textContent = "Mapa recentralizado. Toque nos marcadores para explorar os locais do ATLAS.";
       }
     });
   }
-  if (threeD) threeD.hidden = true;
 
   if (mapInstance) {
-    requestAnimationFrame(() => mapInstance && mapInstance.resize());
+    requestAnimationFrame(() => {
+      if (mapInstance) {
+        mapInstance.resize();
+        renderGamePlaceMarkers(window.maplibregl);
+      }
+    });
     return;
   }
 
   if (status) status.textContent = "Carregando mapa interativo…";
   try {
     const maplibregl = await loadMapLibre();
-    if (!document.getElementById("atlasRealMap")) return;
-    if (mapInstance) return;
-
+    if (!document.getElementById("atlasRealMap") || mapInstance) return;
     mapInstance = new maplibregl.Map({
       container,
       center: MAP_CENTER,
@@ -86,14 +142,14 @@ export async function initializeAtlasMap() {
         layers: [{ id: "openstreetmap", type: "raster", source: "openstreetmap" }]
       }
     });
-
     mapInstance.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
     mapInstance.on("load", () => {
       mapInstance.resize();
-      if (status) status.textContent = "Mapa interativo pronto. Arraste para mover e use os botões ou dois dedos para aproximar.";
+      renderGamePlaceMarkers(maplibregl);
+      if (status) status.textContent = "Mapa pronto. Toque nos marcadores coloridos para abrir locais do ATLAS; arraste e use o zoom para explorar.";
     });
     mapInstance.on("error", (event) => {
-      if (event?.error && status) status.textContent = "O mapa foi iniciado, mas houve uma falha ao carregar parte dos mapas. Verifique a conexão.";
+      if (event?.error && status) status.textContent = "O mapa foi iniciado, mas houve falha ao carregar parte dos mapas. Verifique a conexão.";
     });
     requestAnimationFrame(() => mapInstance && mapInstance.resize());
   } catch (error) {
