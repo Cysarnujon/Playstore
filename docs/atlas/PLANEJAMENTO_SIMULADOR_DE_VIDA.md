@@ -279,3 +279,31 @@ Somente depois de concluir o planejamento e receber autorização para implement
 - Não confundir o simulador de vida com as funcionalidades já implementadas no ATLAS — Coleção de Cartas.
 - **Não alterar o jogo, seu código, interface ou dados enquanto o usuário estiver apenas reunindo ideias e definindo o projeto.**
 - Quando o usuário autorizar a implementação, primeiro auditar o estado atual do repositório e planejar a integração, preservando o jogo e seus recursos existentes.
+
+## 20. Integração futura entre jogadores e nascimento como filho de outro personagem
+
+**Nova ideia apresentada pelo usuário — recurso futuro, ainda sem jogadores ativos.**
+
+A visão futura é que novos jogadores possam entrar no mundo do ATLAS por meio de personagens que já existem. Em vez de criar um personagem isolado, o novo personagem poderá nascer como filho de um personagem pertencente a um jogador que já está no jogo.
+
+Como ainda não há jogadores ativos, essa funcionalidade não faz parte da primeira etapa. Por enquanto, o jogo deve permitir construir e testar vidas sem depender de uma comunidade ou de outros jogadores.
+
+### Funcionamento imaginado para o futuro
+
+- Jogadores existentes terão seus próprios personagens e famílias.
+- Quando uma nova pessoa entrar no jogo, poderá ser integrada à família de um personagem já existente como filho.
+- O novo personagem começará como bebê e passará pelas regras normais de nascimento, necessidades, cuidados, crescimento e escolhas.
+- Os pais poderão ser personagens controlados por outros jogadores; a criança será controlada pelo novo jogador.
+- A relação familiar deverá fazer parte do sistema de parentesco, histórico e álbum Minha Vida.
+- O nascimento deverá respeitar a época, localização, situação familiar e linha do tempo do mundo em que os pais vivem.
+
+### Questões ainda não definidas
+
+- Como escolher ou encontrar os pais.
+- Se o nascimento será solicitado, combinado ou gerado por regras do mundo.
+- Como lidar com a diferença entre o tempo de jogo dos pais e do novo jogador.
+- Como representar consentimento, privacidade e limites de interação entre jogadores.
+- O que acontece se o jogador responsável pelo pai ou pela mãe ficar inativo ou sair do jogo.
+- Se irmãos e outros parentes poderão ser controlados por jogadores diferentes ou por personagens simulados.
+
+**Regra de planejamento:** não exigir outros jogadores para iniciar ou aproveitar o ATLAS na primeira versão. A integração familiar entre jogadores é uma expansão futura e deverá ser projetada sem comprometer o modo de vida individual.
