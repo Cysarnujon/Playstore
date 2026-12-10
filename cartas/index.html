@@ -265,13 +265,63 @@ const deckData = [
 ["Sábio","📚","Arquétipo da busca pelo conhecimento, pela compreensão e pela verdade."],
 ["Espírito de Luz","✨","Arquétipo simbólico de clareza, inspiração, compaixão e orientação."]
 ]}
+,{id:"ancient",name:"Civilizações Antigas",short:"Civilizações",symbol:"🏛️",bg:"linear-gradient(135deg,#55402c,#b68b52)",cards:[
+["Faraó","👑","Governante do Egito antigo, associado ao poder e à proteção divina."],
+["Gladiador","⚔️","Combatente das arenas romanas, símbolo de coragem e resistência."],
+["Imperador Romano","🏛️","Figura de autoridade que representa a expansão e a organização de Roma."]
+]},
+{id:"warriors",name:"Guerreiros",short:"Guerreiros",symbol:"⚔️",bg:"linear-gradient(135deg,#3d3444,#98745b)",cards:[
+["Samurai","🗡️","Guerreiro do Japão feudal, ligado à disciplina e ao código de honra."],
+["Ninja","🥷","Agente especializado em discrição, estratégia e infiltração no Japão histórico."],
+["Espartano","🛡️","Guerreiro da antiga Esparta, associado à resistência e ao treinamento."]
+]},
+{id:"professions",name:"Profissões",short:"Profissões",symbol:"🧑‍🔬",bg:"linear-gradient(135deg,#254b5b,#548d91)",cards:[
+["Médico","🩺","Profissional dedicado ao cuidado da saúde e ao tratamento de doenças."],
+["Cientista","🔬","Pesquisador que investiga fenômenos e amplia o conhecimento por meio de métodos científicos."],
+["Engenheiro","⚙️","Profissional que aplica ciência e matemática para projetar soluções e sistemas."]
+]},
+{id:"mystic",name:"Elementos Místicos",short:"Místicos",symbol:"🔮",bg:"linear-gradient(135deg,#382b61,#8865a8)",cards:[
+["Cristal","💎","Símbolo místico associado à clareza, à contemplação e à energia nas tradições esotéricas."],
+["Portal","🌀","Passagem imaginária entre mundos, dimensões ou realidades."],
+["Oráculo","🔮","Figura ou instrumento simbólico ligado à busca por respostas e orientação."]
+]},
+{id:"brazilmyth",name:"Mitologia Brasileira",short:"Mitologia BR",symbol:"🌿",bg:"linear-gradient(135deg,#174b38,#7b9a50)",cards:[
+["Anhangá","🦌","Espírito protetor da natureza em narrativas de povos indígenas do Brasil."],
+["Jurupari","🌳","Figura mítica presente em tradições indígenas de diferentes regiões amazônicas."],
+["Ipupiara","🌊","Ser aquático das narrativas coloniais e do folclore brasileiro."]
+]},
+{id:"seamyth",name:"Criaturas Marinhas Míticas",short:"Marinhas Míticas",symbol:"🌊",bg:"linear-gradient(135deg,#123c59,#268caa)",cards:[
+["Leviatã","🐉","Monstro marinho colossal de antigas tradições, associado às profundezas."],
+["Ceto","🐋","Figura monstruosa marinha da mitologia grega, ligada aos perigos do oceano."],
+["Serpente Marinha","🐍","Criatura lendária descrita em relatos e mapas antigos dos mares."]
+]},
+{id:"robots",name:"Robôs e Androides",short:"Robôs",symbol:"🤖",bg:"linear-gradient(135deg,#303d50,#64899b)",cards:[
+["Androide","🤖","Robô com aparência humana, criado para interagir de forma semelhante às pessoas."],
+["Autômato","⚙️","Máquina capaz de executar movimentos ou tarefas automaticamente."],
+["Ciborgue","🦾","Ser fictício que combina partes biológicas com componentes tecnológicos."]
+]},
+{id:"space",name:"Espaço e Astronomia",short:"Astronomia",symbol:"🌌",bg:"linear-gradient(135deg,#171e49,#555e9a)",cards:[
+["Cometa","☄️","Corpo celeste de gelo e poeira que pode formar uma cauda ao se aproximar do Sol."],
+["Nebulosa","🌌","Nuvem interestelar de gás e poeira onde estrelas podem nascer ou deixar seus materiais."],
+["Buraco Negro","🕳️","Região do espaço cuja gravidade é tão intensa que nem a luz consegue escapar."]
+]},
+{id:"emotions",name:"Emoções",short:"Emoções",symbol:"❤️",bg:"linear-gradient(135deg,#65364e,#c47b79)",cards:[
+["Alegria","😊","Emoção ligada ao prazer, à satisfação e às experiências positivas."],
+["Medo","😨","Resposta emocional de alerta diante de perigo ou ameaça percebida."],
+["Coragem","🦁","Disposição para agir apesar do medo ou das dificuldades."]
+]},
+{id:"instruments",name:"Instrumentos Musicais",short:"Instrumentos",symbol:"🎵",bg:"linear-gradient(135deg,#4c315e,#a16a85)",cards:[
+["Violino","🎻","Instrumento de cordas friccionadas, conhecido por seu som expressivo."],
+["Piano","🎹","Instrumento de teclas que produz som por meio de martelos que atingem cordas."],
+["Bateria","🥁","Conjunto de instrumentos de percussão usado para criar ritmos e marcações."]
+]}
 ];
 const rarities=["Comum","Rara","Épica","Lendária","Mítica"];
 const rarityFor=(i)=>i===11?"Mítica":i===9?"Lendária":i===7?"Épica":i===4?"Rara":"Comum";
 const allCards=deckData.flatMap(d=>d.cards.map((c,i)=>({id:d.id+"-"+i,deckId:d.id,index:i+1,name:c[0],symbol:c[1],description:c[2],kind:c[3]||"",rarity:rarityFor(i)})));
 let state=loadState(),currentDeck=null;
 allCards.forEach(c=>{state.owned[c.id]=Math.max(1,state.owned[c.id]||0)});
-const palettes={zodiac:["#282b65","#7753a0"],greek:["#6a482d","#b8874c"],egypt:["#68431c","#bd8b34"],norse:["#1e4058","#5c8795"],orixas:["#205348","#a18a45"],celestial:["#292c50","#854b68"],beasts:["#512b35","#aa5c37"],others:["#34445c","#9872a8"],africa:["#70431f","#d49b45"],amazon:["#124b3b","#4b9562"],pets:["#70445e","#c58a9e"],biomes:["#42523a","#a58a52"],sea:["#123e66","#2c9ab0"],snow:["#344e70","#a9c9dc"],felines:["#5a3430","#bd8050"],birds:["#315b55","#8ab18b"],fish:["#174c68","#40a5ad"]};
+const palettes={zodiac:["#282b65","#7753a0"],greek:["#6a482d","#b8874c"],egypt:["#68431c","#bd8b34"],norse:["#1e4058","#5c8795"],orixas:["#205348","#a18a45"],celestial:["#292c50","#854b68"],beasts:["#512b35","#aa5c37"],others:["#34445c","#9872a8"],africa:["#70431f","#d49b45"],amazon:["#124b3b","#4b9562"],pets:["#70445e","#c58a9e"],biomes:["#42523a","#a58a52"],sea:["#123e66","#2c9ab0"],snow:["#344e70","#a9c9dc"],felines:["#5a3430","#bd8050"],birds:["#315b55","#8ab18b"],fish:["#174c68","#40a5ad"],ancient:["#55402c","#b68b52"],warriors:["#3d3444","#98745b"],professions:["#254b5b","#548d91"],mystic:["#382b61","#8865a8"],brazilmyth:["#174b38","#7b9a50"],seamyth:["#123c59","#268caa"],robots:["#303d50","#64899b"],space:["#171e49","#555e9a"],emotions:["#65364e","#c47b79"],instruments:["#4c315e","#a16a85"]};
 function loadState(){try{return JSON.parse(localStorage.getItem("atlas-cards-v1"))||{owned:{},packs:0}}catch(e){return{owned:{},packs:0}}}
 function saveState(){localStorage.setItem("atlas-cards-v1",JSON.stringify(state));updateStats()}
 function ownedCount(){return Object.keys(state.owned).filter(k=>state.owned[k]>0).length}
