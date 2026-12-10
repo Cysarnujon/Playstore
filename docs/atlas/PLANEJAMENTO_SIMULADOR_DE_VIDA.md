@@ -639,3 +639,327 @@ Os sistemas deverão compartilhar regras e dados. Exemplo: o jogador aprende con
 - Em qual etapa o multiplayer e as transações entre jogadores poderão ser introduzidos.
 
 **Estado:** visão e intenção dos sistemas registradas; regras, escopo inicial, arquitetura e implementação continuam pendentes.
+
+
+## 25. Especificação funcional integrada — versão-base de planejamento
+
+**Objetivo desta seção:** transformar a auditoria de lacunas em uma especificação inicial utilizável. Cada sistema passa a ter finalidade, dados de entrada, regras de funcionamento, resultados e dependências. Os parâmetros numéricos e escolhas de produto ainda serão calibrados; isso não impede definir o comportamento esperado.
+
+**Status:** especificação documental proposta. Não é implementação, não é teste de software e não transforma opções ainda não confirmadas pelo usuário em decisões definitivas. Quando houver conflito, prevalecem as decisões explícitas do usuário.
+
+### 25.1. Regras gerais que todos os sistemas devem obedecer
+
+1. **Uma única fonte de verdade:** cada personagem, item, imóvel, empresa, relação e transação possui identidade única e estado persistente.
+2. **Tempo compartilhado:** todos os sistemas consultam o mesmo relógio e calendário do mundo. Nenhum módulo avança o tempo por conta própria.
+3. **Causalidade:** ações consomem recursos e tempo, verificam requisitos e geram resultados rastreáveis.
+4. **Contexto obrigatório:** idade, saúde, capacidades, localização, época, cultura, leis, recursos e relações são considerados antes de permitir uma ação.
+5. **Sem criação gratuita:** dinheiro, itens, materiais, XP e propriedades só entram no mundo por fontes registradas; recompensas e produção possuem origem.
+6. **NPCs têm autonomia:** personagens não jogadores podem iniciar ações e eventos segundo objetivos, necessidades, recursos e contexto.
+7. **Consequências persistentes:** decisões relevantes podem alterar estados, relações, reputação, memória, economia e oportunidades futuras.
+8. **Modo individual completo:** todos os ciclos essenciais funcionam com NPCs; nenhum recurso básico depende de jogadores online.
+9. **Simulação proporcional:** personagens próximos e relevantes recebem simulação detalhada; população distante pode usar atualização resumida, sem perder continuidade lógica.
+10. **Dados recuperáveis:** operações importantes são registradas e precisam sobreviver a reinicializações, falhas e carregamentos.
+11. **Acessibilidade e clareza:** o jogador deve entender custo, risco, requisito, consequência provável e resultado de uma ação.
+12. **Realismo responsável:** situações inspiradas em fatos são contextualizadas, sem copiar dados privados ou transformar sofrimento real em recompensa simplista.
+
+### 25.2. Modelo comum de personagem
+
+Todo personagem, jogador ou NPC, deverá compartilhar a mesma estrutura básica:
+
+- Identidade: ID, nome, nascimento, idade calculada, origem, idioma e localização.
+- Corpo e condição: estágio de desenvolvimento, saúde, limitações, energia e necessidades.
+- Psicologia: traços graduais, estado emocional, valores, interesses, objetivos e hábitos.
+- Conhecimento: habilidades, escolaridade, experiência, certificados e profissão.
+- Vida social: parentesco, vínculos, confiança, conflitos, responsabilidades e reputação.
+- Recursos: dinheiro, inventário, moradia, propriedade e compromissos financeiros.
+- Histórico: eventos vividos, memórias, decisões e registros do álbum Minha Vida.
+- Estado de simulação: rotina, atividade atual, disponibilidade, controle por jogador ou IA e data da última atualização.
+
+**Regra de parentesco:** filiação biológica, adoção, guarda, responsabilidade legal dentro da ficção e vínculo afetivo são relações distintas. Uma não apaga automaticamente a outra.
+
+### 25.3. Personalidade, emoções e comportamento
+
+A personalidade será representada por dimensões graduais, nunca por classes rígidas. Modelo inicial proposto:
+
+- Sociabilidade; cooperação; organização; curiosidade; estabilidade emocional.
+- Assertividade; empatia; cautela; persistência; abertura a experiências.
+- Preferências, aversões, interesses, valores e limites pessoais.
+- Medos, aspirações e objetivos de curto, médio e longo prazo.
+
+Cada dimensão terá intensidade, origem provável e grau de estabilidade. Genética, criação, cultura, experiências, idade e ambiente podem influenciar tendências, mas nenhum fator determina sozinho o comportamento.
+
+**Separação necessária:**
+- Personalidade = tendências relativamente duradouras.
+- Emoção = estado temporário, alterado por acontecimentos e necessidades.
+- Necessidade = condição fisiológica ou social que exige cuidado.
+- Objetivo = resultado que o personagem tenta alcançar.
+- Hábito = comportamento aprendido e repetido.
+- Habilidade = capacidade adquirida por prática, estudo ou experiência.
+
+**Cálculo de decisão proposto:** o personagem avalia opções possíveis conforme necessidades, objetivos, emoções, personalidade, memórias, relações, recursos, riscos e normas sociais. A escolha não deve ser sempre a opção matematicamente ótima; devem existir preferências, erros, incerteza e conflito de objetivos.
+
+### 25.4. Memória e história pessoal
+
+Uma lembrança será criada quando um evento tiver relevância suficiente para o personagem. Cada memória deverá registrar:
+
+- Evento de origem e data; participantes; local; contexto.
+- Importância pessoal e intensidade emocional.
+- Interpretação do personagem e grau de certeza.
+- Pessoas relacionadas e se a lembrança é compartilhada.
+- Efeitos possíveis: confiança, medo, preferência, vínculo, objetivo ou comportamento.
+- Estado da lembrança: recente, recorrente, consolidada ou pouco acessível.
+
+Memórias não são cópias perfeitas de fatos. Podem ser incompletas, perder intensidade ou ser reinterpretadas. O registro factual do mundo permanece separado da lembrança subjetiva. O álbum Minha Vida registra marcos selecionados; não substitui a memória psicológica.
+
+### 25.5. Necessidades, saúde e desenvolvimento
+
+Necessidades comuns: fome, sede, sono, higiene, saúde, bem-estar emocional, socialização e energia. Cada uma terá valor, tendência de variação, fatores modificadores, sinais observáveis e consequências graduais.
+
+O desenvolvimento será dividido em dimensões física, cognitiva, emocional e social. Idade não libera automaticamente todas as capacidades: maturidade, saúde, aprendizado, apoio, cultura e contexto também contam.
+
+**Fluxo de cuidado:** detectar necessidade → avaliar gravidade e contexto → apresentar opções compatíveis com idade e recursos → executar cuidado → atualizar estado → registrar consequências e memória quando relevante.
+
+Saúde inclui prevenção, sintomas, doenças, acidentes, acesso a atendimento, recuperação e limitações. Diagnósticos e tratamentos devem ser modelados com respeito à época e à disponibilidade de serviços; conteúdo médico real deverá ser pesquisado e validado, sem apresentar o jogo como orientação médica.
+
+### 25.6. Tempo, calendário e simulação offline
+
+O mundo terá um relógio central, calendário, estações e duração configurável das atividades. A passagem do tempo poderá ser pausada, acelerada ou avançada por etapas conforme o modo de jogo que vier a ser escolhido.
+
+Cada ação declara duração e condições. Eventos agendados são processados na ordem temporal correta. Ao retornar ao jogo, o sistema calcula o período transcorrido usando registros e regras determinísticas; não deve executar milhares de atualizações individuais desnecessárias.
+
+A simulação offline deverá:
+1. Salvar o último instante processado.
+2. Calcular o intervalo decorrido.
+3. Atualizar eventos essenciais, necessidades, rotinas, produção e compromissos em lotes.
+4. Resolver conflitos e dependências por ordem temporal.
+5. Persistir o novo estado e um resumo do que ocorreu.
+
+Limites de tempo offline, eventos que podem ocorrer sem o jogador e velocidade do mundo serão configuráveis e testados para evitar mortes ou perdas arbitrárias durante ausência.
+
+### 25.7. Motor de eventos e biblioteca de situações reais
+
+Todo evento terá: identificador, categoria, fonte ou referência, contexto histórico/geográfico, faixa etária, condições de entrada, participantes, gatilhos, opções, probabilidades ou critérios de resultado, efeitos imediatos, efeitos futuros e critérios de encerramento.
+
+**Pipeline:** observar o mundo → identificar condições → selecionar evento compatível → verificar elegibilidade e consentimento quando necessário → apresentar ou resolver conforme autonomia do NPC → aplicar efeitos → criar memória/registro → agendar consequências.
+
+A biblioteca distinguirá:
+- Fato histórico documentado.
+- Padrão social sustentado por pesquisa.
+- Cenário composto inspirado em múltiplas fontes.
+- Hipótese ou ficção especulativa.
+
+Cada registro terá fonte, data de consulta, região, período, limitações e revisão. Dados pessoais identificáveis não serão usados. Eventos sensíveis exigirão tratamento contextualizado, opções de proteção e limites de representação.
+
+### 25.8. Progressão, XP e habilidades
+
+**Modelo-base proposto:** XP geral representa experiência de vida; habilidades específicas representam capacidade prática. Ganhar XP não substitui ferramentas, formação, idade, saúde, licença ou recursos necessários.
+
+Cada habilidade terá nível, progresso, usos recentes, conhecimentos relacionados e requisitos. Aprendizado ocorre por prática adequada, estudo, orientação e experiência; repetição mecânica sem desafio ou resultado útil reduz o ganho para impedir exploração.
+
+Ações complexas verificam:
+- Habilidade mínima ou chance de sucesso compatível.
+- Ferramentas, materiais e equipamentos.
+- Tempo, energia e condição de saúde.
+- Formação, licença ou autorização quando aplicável.
+- Apoio de outras pessoas, se necessário.
+
+A progressão não deve permitir que um personagem sem condições físicas ou recursos execute tarefas impossíveis apenas por possuir nível alto. Habilidades podem se manter, evoluir ou perder eficiência com desuso, sem apagar arbitrariamente conhecimentos importantes.
+
+### 25.9. Missões, trabalhos e contratos
+
+Missões serão objetivos derivados da vida e do mundo, não tarefas desconectadas. Categorias: pessoais, familiares, comunitárias, profissionais, educacionais, emergenciais, contratos e projetos de longo prazo.
+
+Cada missão contém origem, objetivo verificável, participantes, requisitos, prazo opcional, etapas, custos, riscos, recompensas, consequências e condição de falha/cancelamento. NPCs também podem oferecer, aceitar e concluir tarefas.
+
+Recompensas possíveis: dinheiro de uma fonte identificada, itens existentes, XP pertinente, reputação, conhecimento, acesso ou mudança de relação. A recompensa deve corresponder ao esforço e à economia local. Missões repetíveis terão limites e variação contextual para evitar geração infinita de dinheiro ou XP.
+
+### 25.10. Mapa, localização e exploração
+
+O mundo será organizado hierarquicamente: país → região → cidade → bairro/localidade → lote/edificação → ambiente interno. Cada local possui identidade, coordenadas ou conexões, características ambientais, serviços, regras, capacidade e acessibilidade.
+
+Deslocamentos consomem tempo e, conforme o meio, dinheiro, energia, combustível ou outros recursos. Rotas consideram distância, infraestrutura, clima, segurança, época e transporte disponível. Viagens podem gerar encontros e acontecimentos plausíveis.
+
+O mapa deve mostrar localização atual, destinos conhecidos, serviços, imóveis, rotas e informações relevantes sem revelar automaticamente locais desconhecidos.
+
+### 25.11. Inventário, itens e equipamentos
+
+Todo item possui ID, categoria, origem, quantidade ou durabilidade, peso/volume quando relevante, estado, valor de referência, proprietário e restrições de uso.
+
+Categorias iniciais: alimentos, roupas, higiene, saúde, ferramentas, materiais, móveis, documentos, equipamentos, produtos comerciais e objetos pessoais.
+
+Regras:
+- Itens consumíveis diminuem ao usar; equipamentos sofrem desgaste.
+- Capacidade depende de recipiente, armazenamento, veículo e condições do personagem.
+- Itens podem ser guardados em casa, depósito, empresa ou inventário.
+- Transferências e vendas registram origem e destino.
+- Itens únicos e documentos importantes não podem ser duplicados por erro de interface.
+
+### 25.12. Coleta, recursos, fabricação e produção
+
+Recursos terão origem, disponibilidade, renovação ou esgotamento, qualidade, localização e custo de extração. Categorias: agricultura, criação, pesca, coleta, mineração, madeira, água, energia e matérias-primas industriais, conforme região e época.
+
+A produção seguirá receitas ou processos: entradas + ferramenta/equipamento + habilidade + local + tempo + energia/mão de obra → produto, subproduto, perda e custo. Estoques e limites físicos precisam ser respeitados.
+
+A produção poderá ser individual, doméstica, artesanal, agrícola ou industrial. Oferta, procura, clima, infraestrutura e tecnologia afetam quantidade, qualidade e preço.
+
+### 25.13. Construção, terrenos e imóveis
+
+Um terreno possui localização, tamanho, proprietário, zoneamento/regra local, acesso a serviços, valor e restrições. A aquisição poderá ocorrer por compra, aluguel, herança ou concessão, conforme leis e época.
+
+Uma obra passa por etapas: escolher terreno → verificar permissões → projeto → orçamento → obter materiais e mão de obra → construir por etapas → inspeção/regularização quando aplicável → ocupar ou explorar comercialmente.
+
+Construções possuem cômodos/áreas, estrutura, materiais, qualidade, estado de conservação, capacidade, instalações e custo de manutenção. Reformas e ampliações exigem tempo, recursos e compatibilidade estrutural. Construção decorativa não poderá criar recursos econômicos sem custos.
+
+### 25.14. Economia, dinheiro e contabilidade
+
+Cada personagem e empresa terá uma conta/caixa com lançamentos de entrada e saída. Toda transação terá origem, destino, valor, moeda, data, motivo e referência ao evento que a autorizou.
+
+Fontes de dinheiro: salário, prestação de serviço, vendas, produção, lucros, benefícios ou recompensas financiadas por uma fonte do mundo. Saídas: consumo, moradia, transporte, educação, saúde, impostos, salários, manutenção, materiais e taxas.
+
+Preços dependem de custo, oferta, demanda, qualidade, localização, época, concorrência e poder de compra. Inflação e crises surgem de mudanças agregadas da economia, não de multiplicadores aleatórios sem causa.
+
+**Proteções econômicas:** nenhuma recompensa sem fonte; nenhuma venda sem item/serviço; nenhuma transferência duplicada; saldo não pode ficar inconsistente; empréstimos geram dívida e calendário de pagamento; impostos e taxas precisam ter destinatário e regra explícitos.
+
+### 25.15. Negócios, emprego e mercado com NPCs
+
+Emprego define cargo, empregador, remuneração, horário, requisitos, contrato, desempenho e condições de desligamento. Carreira considera formação, experiência, vagas, reputação e contexto econômico.
+
+Uma empresa possui proprietário(s), ramo, instalações, licenças, funcionários, fornecedores, estoque, catálogo, preços, clientes, receitas, despesas, dívidas, reputação e resultado financeiro.
+
+Ciclo empresarial: planejar → financiar → registrar/autorizar → adquirir espaço e equipamento → contratar/produzir → anunciar/oferecer → vender/atender → pagar custos → apurar resultado → reinvestir, ajustar ou encerrar.
+
+Lojas e NPCs compram e vendem com orçamento e estoque limitados. Clientes têm preferências e poder de compra. Concorrência e demanda afetam vendas. Funcionários são personagens com horários, necessidades, direitos e remuneração; não são apenas bônus abstratos.
+
+### 25.16. Educação, profissões e aprendizagem
+
+Instituições de ensino terão localização, capacidade, custo, currículo, duração, requisitos e reconhecimento conforme região e época. Aprendizagem pode ocorrer em escola, curso, trabalho, prática, leitura e mentoria.
+
+Profissões terão atividades, conhecimentos, habilidades, requisitos físicos ou legais, formação, experiência, riscos, remuneração, jornada e progressão. O personagem pode mudar de carreira, ficar desempregado ou empreender; transições exigem tempo e podem envolver custos e perda temporária de renda.
+
+### 25.17. Moradia, transporte e serviços
+
+Moradia registra propriedade ou contrato, moradores, condições, capacidade, contas, manutenção, segurança e acesso a serviços. Atrasos podem gerar multas, dívidas, renegociação ou perda de contrato conforme as regras locais.
+
+Transporte inclui caminhada, bicicleta, veículos, transporte público, embarcações ou meios históricos pertinentes. Cada opção tem custo, tempo, capacidade, acessibilidade, manutenção e disponibilidade.
+
+Serviços públicos e privados — água, energia, saneamento, saúde, educação, comunicação e segurança — variam conforme local, época e condição socioeconômica.
+
+### 25.18. Leis, instituições e justiça
+
+As regras legais são contextualizadas por país, região e período. Podem abranger propriedade, contratos, trabalho, impostos, licenças, família, adoção, proteção infantil e responsabilidade civil ou criminal.
+
+Uma infração precisa de regra aplicável, evidência, autoridade competente, processo e consequência proporcional. O sistema deve permitir contestação, defesa, reparação e variação institucional. Não usar leis atuais como padrão universal para épocas passadas.
+
+### 25.19. Relações, família, gravidez, adoção e proteção
+
+Relações terão tipo, intensidade, confiança, histórico, limites, convivência, responsabilidades e evolução. Conflitos e reconciliações dependem de contexto e das ações de cada pessoa.
+
+Gravidez e nascimento são acontecimentos da vida dos personagens, nunca resultado automático da entrada de um jogador. O sistema deve considerar saúde, contexto, consentimento e acompanhamento adequado à época. Filiação biológica, adoção, guarda e cuidado cotidiano permanecem registrados separadamente.
+
+Crianças sempre terão um responsável ou uma instituição de proteção simulada; ausência de jogador não pode deixá-las sem cuidados. Adoção exige processo e elegibilidade definidos para a jurisdição fictícia correspondente. Multiplayer envolvendo menores exigirá regras adicionais de privacidade, controle e segurança antes de ser considerado.
+
+### 25.20. Marketplace entre jogadores — expansão posterior
+
+O marketplace só será habilitado depois que inventário, economia, identidade, persistência e segurança estiverem estáveis no modo individual.
+
+Fluxo obrigatório: anúncio de item existente → reserva do item → validação de saldo/condições → confirmação da transação → transferência atômica → recibo e histórico. Falha em qualquer etapa reverte a operação sem duplicar dinheiro ou item.
+
+Serviços e imóveis exigirão contratos específicos. Haverá denúncia, moderação, limites de negociação, prevenção de bots, fraude, lavagem de moeda virtual e exploração econômica. O sistema não permitirá comércio de dados pessoais nem pagamentos reais sem projeto separado e autorização explícita.
+
+### 25.21. Salvamento, integridade e sincronização
+
+O estado persistente será versionado. Cada salvamento deve conter versão do esquema, mundo, relógio, personagens, relações, inventários, contas, imóveis, empresas, eventos pendentes e histórico necessário para reconstrução.
+
+Regras:
+- Salvamento transacional em operações críticas.
+- Cópias de segurança e recuperação de versão anterior.
+- Migrações explícitas ao alterar o modelo de dados.
+- Validação de integridade ao carregar.
+- Registro de eventos para auditar transações e consequências.
+- Sincronização com resolução explícita de conflitos, nunca sobrescrita silenciosa.
+- Modo offline sem perda do progresso local.
+
+### 25.22. Interface e experiência do jogador
+
+A interface deverá apresentar contexto antes de decisões: situação, pessoas envolvidas, requisitos, custos, tempo, riscos conhecidos e consequências possíveis. O jogador poderá consultar personagem, necessidades, relações, mapa, inventário, agenda, missões, estudos, trabalho, moradia, negócios, economia e álbum.
+
+Ações indisponíveis devem explicar o motivo e como se tornar elegível. Confirmações serão exigidas para ações irreversíveis ou de alto impacto. Histórico e notificações resumem o que aconteceu durante a ausência do jogador.
+
+A interface será responsiva e priorizará leitura clara em telas pequenas. O desenho final e o controle (menus, movimentação ou combinação) permanecem escolhas de produto a validar.
+
+### 25.23. Arquitetura lógica e contratos entre módulos
+
+Módulos lógicos propostos:
+1. Identidade e personagem.
+2. Relógio e calendário.
+3. Mundo, mapa e localização.
+4. Necessidades, saúde e desenvolvimento.
+5. Personalidade, emoção e memória.
+6. Relações, família e instituições.
+7. Eventos, missões e consequências.
+8. Habilidades, educação e profissões.
+9. Inventário, recursos e fabricação.
+10. Construção, moradia e transporte.
+11. Economia, emprego, empresas e comércio.
+12. Álbum, legado e gerações.
+13. Persistência, sincronização e segurança.
+14. Interface e acessibilidade.
+
+Todo módulo declara dados que lê, eventos que recebe, comandos que aceita e efeitos que publica. Nenhum módulo altera diretamente dados internos de outro; mudanças passam por operações validadas ou eventos de domínio. Isso reduz inconsistências e permite testes isolados e integrados.
+
+### 25.24. Escala da sociedade e desempenho
+
+A população será escalada em etapas. Personagens em cena ou ligados ao jogador terão simulação detalhada; personagens distantes poderão ser atualizados por rotinas agregadas e eventos resumidos. Relações, nascimentos, mortes, economia e eventos importantes não podem ser descartados apenas por otimização.
+
+O sistema deverá medir tempo de processamento, memória, tamanho do salvamento, quantidade de entidades ativas e atraso de atualização. A escala-alvo será definida por testes em dispositivos reais antes de prometer números de população.
+
+### 25.25. Testes de aceitação obrigatórios
+
+Nenhum módulo será considerado concluído apenas por existir na interface. Deve passar, no mínimo, por:
+- Teste de regras: requisitos, limites e resultados válidos.
+- Teste de persistência: fechar e reabrir sem perder estado.
+- Teste de integração: efeitos coerentes nos módulos relacionados.
+- Teste de regressão: recursos existentes continuam funcionando.
+- Teste de falha: operação interrompida não duplica nem perde recursos.
+- Teste de desempenho: comportamento aceitável na escala definida.
+- Teste de acessibilidade/usabilidade: jogador entende o estado e as opções.
+
+Cenários integrados mínimos:
+1. Bebê recebe cuidados por NPC responsável enquanto o jogador está offline.
+2. Criança cresce, estuda, aprende habilidades e cria relações.
+3. Adulto procura emprego, recebe salário, paga moradia e compra alimentos.
+4. Personagem coleta matéria-prima, fabrica um produto e vende a um NPC.
+5. Personagem adquire terreno, obtém autorização, constrói e mantém uma casa.
+6. Empresa compra insumos, produz, paga funcionários, vende e calcula lucro ou prejuízo.
+7. Evento familiar afeta relações, memória, necessidades e álbum sem apagar o histórico.
+8. Uma transação interrompida não duplica dinheiro nem itens.
+9. O mundo avança durante ausência e retorna com resumo coerente.
+10. A morte encerra a vida individual, preservando histórico, vínculos e regras de legado.
+
+### 25.26. Plano de entrega em fases
+
+**Fase 0 — especificação e decisões:** validar escopo inicial, tempo, controle, cenário, escala, regras de salvamento e limites de conteúdo.
+
+**Fase 1 — núcleo de uma vida:** personagem, calendário, necessidades, cuidados por NPC, desenvolvimento, personalidade inicial, eventos, memória e salvamento local.
+
+**Fase 2 — vida social:** família, relações, escola, aprendizagem, trabalho, profissões e missões cotidianas.
+
+**Fase 3 — mundo e economia individual:** mapa limitado, inventário, coleta, fabricação, comércio com NPCs, contas e moradia.
+
+**Fase 4 — construção e negócios:** terrenos, licenças, obras, empresas, estoque, funcionários, clientes e contabilidade.
+
+**Fase 5 — sociedade persistente:** população ampliada, rotinas de NPCs, eventos independentes, economia dinâmica, notícias e atualização offline.
+
+**Fase 6 — legado e conteúdo:** envelhecimento, morte, descendentes, herança, álbum completo e biblioteca ampliada de situações reais.
+
+**Fase 7 — multiplayer opcional:** identidade online, proteção, sincronização, personagens em famílias existentes e marketplace, somente após auditoria de segurança e testes do modo individual.
+
+Cada fase termina com critérios de aceitação, testes automatizados e demonstração jogável. Não iniciar a fase seguinte se houver falhas críticas na anterior.
+
+### 25.27. Itens que continuam sendo validações, não lacunas sem resposta
+
+A especificação funcional agora cobre todos os grupos identificados na auditoria. Permanecem decisões de produto e calibração que precisam da confirmação do usuário ou de testes: velocidade do tempo, primeiro país/região/época, estilo de controle, dificuldade, continuação após a morte, parâmetros numéricos, escala de população e plataforma/arquitetura técnica final.
+
+Até essas escolhas serem validadas, usar os princípios e fluxos desta versão-base como referência de planejamento, sem assumir que são decisões finais do usuário. Não bloquear o detalhamento dos demais sistemas por causa dessas escolhas.
+
+**Critério para encerrar o planejamento:** cada módulo deve ter objetivo, dados, regras, dependências, efeitos, riscos, critérios de aceitação e fase de entrega. A implementação só começa com autorização específica do usuário.
