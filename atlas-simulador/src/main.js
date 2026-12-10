@@ -4,7 +4,7 @@ import {
 } from "./domain.js";
 import { hasSavedWorld, loadWorld, saveWorld } from "./persistence.js";
 import { CITY, cityTileAt, getCityPlace } from "./city.js";
-import { focusAtlasPlace, initializeAtlasMap, updateAtlasMapCharacters, updateAtlasMapPlaces } from "./geographic-map.js?v=12";
+import { focusAtlasPlace, initializeAtlasMap, updateAtlasMapCharacters, updateAtlasMapPlaces } from "./geographic-map.js?v=13";
 
 const byId = (id) => document.getElementById(id);
 const state = { world: null, selectedId: null, activeTab: "worldPanel", lastTickAt: 0, lastSaveAt: 0, toastTimer: null, selectedCityPlaceId: "prefeitura", cityInteriorOpen: false };
@@ -254,8 +254,10 @@ function advanceCityTravel() {
       notify(character.displayName + " chegou ao destino.");
     }
   });
-  updateAtlasMapCharacters(state.world.characters, state.world.simMinutes);
-  if (changed && state.activeTab === "cityPanel") renderCityPlace();
+  if (state.activeTab === "cityPanel") {
+    updateAtlasMapCharacters(state.world.characters, state.world.simMinutes);
+    if (changed) renderCityPlace();
+  }
 }
 
 function renderCityPlace() {
