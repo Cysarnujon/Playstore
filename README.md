@@ -66,7 +66,7 @@ A continuidade deve seguir esta sequência, atualizando este README e o document
 - [x] **1. Direção principal do produto:** simulador híbrido com cartas como interface e mundo visual sincronizado. Permanecem pendentes cenário inicial, dificuldade, legado, plataforma e limites de conteúdo.
 - [x] **2. Arquitetura técnica:** documentar tecnologias propostas, separação do projeto, módulos, persistência, motor de simulação, testes, segurança e fases técnicas. Documento: `docs/atlas/ARQUITETURA_TECNICA.md`.
 - [x] **3. Arquitetura da experiência híbrida + modelo de dados:** cartas interativas, mundo visual, sincronização, entidades, relações, invariantes, comandos, consultas e testes do protótipo documentados.
-- [x] **4. Decisões mínimas de produto:** relógio controlável com tempo correndo enquanto o jogo estiver aberto; cartas e mundo visual como controles equivalentes; mundo 2D visto de cima; simulação pausada ao fechar o jogo no primeiro protótipo. Cenário inicial e critérios finais ainda precisam ser consolidados.
+- [x] **4. Escopo documental do primeiro protótipo:** cenário mínimo, telas, funcionalidades, itens fora de escopo e critérios de aceitação registrados em `docs/atlas/ESCOPO_DO_PRIMEIRO_PROTOTIPO.md`. As decisões restantes estão listadas no próprio documento.
 - [ ] **5. Autorização de implementação:** apresentar escopo, riscos e alterações previstas para aprovação específica do usuário.
 - [ ] **6. Construção por fases:** implementar e validar uma fase de cada vez, preservando o ATLAS — Coleção de Cartas.
 
