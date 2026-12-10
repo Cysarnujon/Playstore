@@ -224,12 +224,52 @@ function renderCityMap() {
   updateAtlasMapPlaces(CITY.places, state.selectedCityPlaceId, selectCityPlace);
 }
 
-function startCityTravel() {\n  const character = selectedCharacter();\n  const destination = getCityPlace(state.selectedCityPlaceId);\n  if (!character || !destination) return;\n  if (character.cityTravel) { notify(character.displayName + " já está em deslocamento."); return; }\n  const originId = character.currentCityPlaceId || "casas";\n  if (originId === destination.id) { notify(character.displayName + " já está neste local."); return; }\n  const origin = getCityPlace(originId) || getCityPlace("casas");\n  const distance = Math.abs(origin.x - destination.x) + Math.abs(origin.y - destination.y);\n  character.cityTravel = { fromPlaceId: origin.id, toPlaceId: destination.id, startedAtSimMinutes: state.world.simMinutes, durationSimMinutes: Math.max(5, Math.round(distance * 1.4)) };\n  character.status = "indo para " + destination.name;\n  updateAtlasMapCharacters(state.world.characters, state.world.simMinutes);\n  persist();\n  renderCityPlace();\n  notify(character.displayName + " começou a caminhar até " + destination.name + ".");\n}\n\nfunction advanceCityTravel() {\n  let changed = false;\n  state.world.characters.forEach((character) => {\n    const travel = character.cityTravel;\n    if (!travel) return;\n    if (state.world.simMinutes >= travel.startedAtSimMinutes + travel.durationSimMinutes) {\n      character.currentCityPlaceId = travel.toPlaceId;\n      character.status = "em " + (getCityPlace(travel.toPlaceId)?.name || "um local da cidade");\n      delete character.cityTravel;\n      changed = true;\n      notify(character.displayName + " chegou ao destino.");\n    }\n  });\n  updateAtlasMapCharacters(state.world.characters, state.world.simMinutes);\n  if (changed && state.activeTab === "cityPanel") renderCityPlace();\n}\n\nfunction renderCityPlace() {
+function startCityTravel() {
+  const character = selectedCharacter();
+  const destination = getCityPlace(state.selectedCityPlaceId);
+  if (!character || !destination) return;
+  if (character.cityTravel) { notify(character.displayName + " já está em deslocamento."); return; }
+  const originId = character.currentCityPlaceId || "casas";
+  if (originId === destination.id) { notify(character.displayName + " já está neste local."); return; }
+  const origin = getCityPlace(originId) || getCityPlace("casas");
+  const distance = Math.abs(origin.x - destination.x) + Math.abs(origin.y - destination.y);
+  character.cityTravel = { fromPlaceId: origin.id, toPlaceId: destination.id, startedAtSimMinutes: state.world.simMinutes, durationSimMinutes: Math.max(5, Math.round(distance * 1.4)) };
+  character.status = "indo para " + destination.name;
+  updateAtlasMapCharacters(state.world.characters, state.world.simMinutes);
+  persist();
+  renderCityPlace();
+  notify(character.displayName + " começou a caminhar até " + destination.name + ".");
+}
+
+function advanceCityTravel() {
+  let changed = false;
+  state.world.characters.forEach((character) => {
+    const travel = character.cityTravel;
+    if (!travel) return;
+    if (state.world.simMinutes >= travel.startedAtSimMinutes + travel.durationSimMinutes) {
+      character.currentCityPlaceId = travel.toPlaceId;
+      character.status = "em " + (getCityPlace(travel.toPlaceId)?.name || "um local da cidade");
+      delete character.cityTravel;
+      changed = true;
+      notify(character.displayName + " chegou ao destino.");
+    }
+  });
+  updateAtlasMapCharacters(state.world.characters, state.world.simMinutes);
+  if (changed && state.activeTab === "cityPanel") renderCityPlace();
+}
+
+function renderCityPlace() {
   const place = getCityPlace(state.selectedCityPlaceId) || CITY.places[0];
   byId("cityPlaceName").textContent = place.name;
   byId("cityPlaceMeta").textContent = place.kind + " · " + place.neighborhood;
   byId("cityPlaceDescription").textContent = place.description;
-  byId("cityInteriorButton").textContent = state.cityInteriorOpen ? "Voltar ao mapa" : "Ver interior";\n  const traveler = selectedCharacter();\n  const travelButton = byId("cityTravelButton");\n  if (travelButton) {\n    travelButton.textContent = traveler.cityTravel ? "Em deslocamento…" : "Enviar " + traveler.displayName + " para este local";\n    travelButton.disabled = Boolean(traveler.cityTravel) || traveler.currentCityPlaceId === place.id;\n  }
+  byId("cityInteriorButton").textContent = state.cityInteriorOpen ? "Voltar ao mapa" : "Ver interior";
+  const traveler = selectedCharacter();
+  const travelButton = byId("cityTravelButton");
+  if (travelButton) {
+    travelButton.textContent = traveler.cityTravel ? "Em deslocamento…" : "Enviar " + traveler.displayName + " para este local";
+    travelButton.disabled = Boolean(traveler.cityTravel) || traveler.currentCityPlaceId === place.id;
+  }
   const panel = byId("cityInterior");
   panel.replaceChildren();
   if (!state.cityInteriorOpen) {
@@ -451,7 +491,8 @@ function tick() {
   state.lastTickAt = now;
   const simulatedMinutes = realMillisecondsToSimMinutes(elapsed, state.world.clock.realToSim);
   if (simulatedMinutes > 0) {
-    state.world = advanceWorld(state.world, simulatedMinutes);\n    advanceCityTravel();
+    state.world = advanceWorld(state.world, simulatedMinutes);
+    advanceCityTravel();
     renderClock();
     if (selectedCharacter().characterKind === "player") renderNeeds(getBaby(state.world));
     if (now - state.lastSaveAt > 5000) {
@@ -461,7 +502,8 @@ function tick() {
   }
 }
 
-byId("cityInteriorButton").addEventListener("click", () => { state.cityInteriorOpen = !state.cityInteriorOpen; renderCityPlace(); });\nbyId("cityTravelButton").addEventListener("click", startCityTravel);
+byId("cityInteriorButton").addEventListener("click", () => { state.cityInteriorOpen = !state.cityInteriorOpen; renderCityPlace(); });
+byId("cityTravelButton").addEventListener("click", startCityTravel);
 byId("cityFocusButton").addEventListener("click", () => {
   activateTab("cityPanel");
   requestAnimationFrame(() => {
