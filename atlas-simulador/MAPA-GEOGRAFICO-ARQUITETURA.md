@@ -1,4 +1,4 @@
-# ATLAS — Arquitetura do mapa geográfico regional 3D
+> **Documento histórico/superado:** esta especificação descreve a proposta regional inicial de Joaçaba e Herval d’Oeste. O escopo atual foi ampliado para o planeta inteiro. Consulte [MAPA-MUNDIAL-ARQUITETURA.md](./MAPA-MUNDIAL-ARQUITETURA.md) para a arquitetura vigente.\n\n# ATLAS — Arquitetura do mapa geográfico regional 3D
 
 **Status:** especificação aprovada para orientar a implementação  
 **Área inicial:** Joaçaba e Herval d’Oeste, Santa Catarina, Brasil  
