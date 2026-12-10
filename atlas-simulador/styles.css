@@ -115,3 +115,31 @@ input { width: 100%; height: 48px; margin-bottom: 12px; padding: 0 14px; border:
 .direction-button:disabled { opacity: .4; }
 .direction-center { display: grid; place-items: center; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 19px; }
 .activity-card { margin-top: 12px; }
+
+/* Primeira cidade: mapa urbano e interiores */
+.city-intro,.city-description { color:var(--muted);font-size:12px;line-height:1.55; }
+.city-grid { display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;padding:7px;border:1px solid #dce4d8;border-radius:16px;background:#e9eee5; }
+.city-tile { display:grid;place-items:center;min-width:0;aspect-ratio:1;border:1px solid #dfe5db;border-radius:4px;padding:0;font-size:clamp(8px,2.6vw,17px); }
+.city-tile:disabled { cursor:default; }
+.city-ground { background:#edf2e8; }
+.city-tree { background:#dcebd8; }
+.city-road { background:#c9c9c2;border-color:#b9bbb3; }
+.city-river { background:#b8dce8;border-color:#a7cfdd; }
+.city-bridge { background:#b9a58b;border-color:#a48f75;color:#fff; }
+.city-park { background:#cce2c5;border-color:#bad4b2; }
+.city-place { background:#fff;border:1px solid #9ba995;box-shadow:0 1px 2px #23351b18; }
+.city-place.selected { outline:2px solid var(--accent);outline-offset:1px;background:#f2f7ef;z-index:1; }
+.city-legend { margin:9px 2px 13px;color:var(--muted);font-size:10px;line-height:1.5; }
+.city-place-card { margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:17px;background:var(--surface); }
+.city-place-card h3 { margin-bottom:5px; }
+.city-place-card .button { min-height:38px;font-size:11px; }
+.city-interior { margin-top:13px; }
+.interior-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px; }
+.interior-room { display:flex;align-items:center;gap:9px;min-height:58px;padding:9px;border:1px solid var(--line);border-radius:11px;background:var(--surface-soft);font-size:11px; }
+.interior-room span { font-size:19px; }
+.interior-room strong { font-size:10px; }
+.neighborhood-list { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+.neighborhood-card { padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface); }
+.neighborhood-card strong { font-size:11px; }
+.neighborhood-card p { margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.45; }
+@media (max-width:420px) { .city-grid { gap:1px;padding:4px; } .city-tile { border-radius:2px; } }
