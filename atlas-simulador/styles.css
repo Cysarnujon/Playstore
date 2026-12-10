@@ -243,3 +243,31 @@ input { width: 100%; height: 48px; margin-bottom: 12px; padding: 0 14px; border:
   .atlas-real-map { height:58vh; min-height:330px; }
   .atlas-map-toolbar .button { flex:1; padding:0 8px; font-size:10px; }
 }
+
+
+/* Marcadores interativos dos locais fictícios do ATLAS no mapa geográfico */
+.atlas-game-marker {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 8px;
+  background: #315d42;
+  color: #fff;
+  box-shadow: 0 2px 8px #17221770;
+  font-size: 19px;
+  cursor: pointer;
+  transform: rotate(-45deg);
+}
+.atlas-game-marker::first-letter { transform: rotate(45deg); }
+.atlas-game-marker.selected {
+  width: 42px;
+  height: 42px;
+  border: 3px solid #f2c75c;
+  background: #203d2b;
+  box-shadow: 0 0 0 4px #f2c75c55, 0 3px 10px #17221780;
+}
+.city-place-actions { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+.city-place-actions .button { flex:1 1 150px; }
