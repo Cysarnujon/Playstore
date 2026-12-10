@@ -5,7 +5,7 @@ import {
 import { hasSavedWorld, loadWorld, saveWorld } from "./persistence.js";
 import { initOfflineSupport } from "./offline.js";
 import { CITY, cityTileAt, getCityPlace } from "./city.js";
-import { focusAtlasPlace, initializeAtlasMap, updateAtlasMapCharacters, updateAtlasMapPlaces } from "./geographic-map.js?v=17";
+import { focusAtlasPlace, initializeAtlasMap, updateAtlasMapBuildings, updateAtlasMapCharacters, updateAtlasMapPlaces } from "./geographic-map.js?v=18";
 
 const byId = (id) => document.getElementById(id);
 initOfflineSupport();
@@ -56,7 +56,7 @@ function activateTab(tabId) {
     panel.hidden = !active;
     panel.classList.toggle("active", active);
   });
-  if (tabId === "cityPanel") requestAnimationFrame(() => initializeAtlasMap(CITY.places, state.selectedCityPlaceId, selectCityPlace, state.world?.characters || [], state.world?.simMinutes || 0));
+  if (tabId === "cityPanel") requestAnimationFrame(() => initializeAtlasMap(CITY.places, state.selectedCityPlaceId, selectCityPlace, state.world?.characters || [], state.world?.mapBuildings || [], addMapBuilding));
 }
 
 function createActionButtons(container, source) {
@@ -186,6 +186,15 @@ function renderScene() {
 }
 
 
+function addMapBuilding(building) {
+  if (!state.world || !building) return;
+  state.world.mapBuildings ||= [];
+  state.world.mapBuildings.push(building);
+  updateAtlasMapBuildings(state.world.mapBuildings, addMapBuilding);
+  persist();
+  notify(building.name + " foi adicionada ao mapa.");
+}
+
 function selectCityPlace(placeId) {
   if (!getCityPlace(placeId)) return;
   state.selectedCityPlaceId = placeId;
@@ -224,6 +233,7 @@ function renderCityMap() {
   const legend = byId("cityLegend");
   legend.textContent = "🌲 Árvores · 〰️ Rio · ═ Ponte · ■ Ruas · 🏢 Locais públicos e comércios";
   updateAtlasMapPlaces(CITY.places, state.selectedCityPlaceId, selectCityPlace);
+  updateAtlasMapBuildings(state.world?.mapBuildings || [], addMapBuilding);
 }
 
 function startCityTravel() {
@@ -421,6 +431,7 @@ function render() {
 
 async function openGame(world) {
   state.world = world;
+  state.world.mapBuildings ||= [];
   state.world.clock.running = false;
   state.selectedId = getBaby(world).id;
   state.lastTickAt = 0;
@@ -511,7 +522,7 @@ byId("cityTravelButton").addEventListener("click", startCityTravel);
 byId("cityFocusButton").addEventListener("click", () => {
   activateTab("cityPanel");
   requestAnimationFrame(() => {
-    initializeAtlasMap(CITY.places, state.selectedCityPlaceId, selectCityPlace);
+    initializeAtlasMap(CITY.places, state.selectedCityPlaceId, selectCityPlace, state.world?.characters || [], state.world?.mapBuildings || [], addMapBuilding);
     focusAtlasPlace(state.selectedCityPlaceId);
   });
 });
