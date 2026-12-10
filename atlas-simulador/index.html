@@ -66,6 +66,24 @@
           <span class="small-muted">Toque em uma pessoa</span>
         </div>
         <div id="worldGrid" class="world-grid" aria-label="Mapa da casa"></div>
+        <section class="movement-card" aria-label="Controles de movimentação">
+          <div class="section-heading">
+            <div><p class="eyebrow">MOVIMENTAÇÃO</p><h3 id="moveCharacterName">Mover personagem</h3></div>
+            <span class="small-muted">Um passo por toque</span>
+          </div>
+          <div class="direction-pad">
+            <span></span><button class="direction-button" data-move data-dx="0" data-dy="-1" aria-label="Mover para cima">↑</button><span></span>
+            <button class="direction-button" data-move data-dx="-1" data-dy="0" aria-label="Mover para esquerda">←</button>
+            <span class="direction-center">＋</span>
+            <button class="direction-button" data-move data-dx="1" data-dy="0" aria-label="Mover para direita">→</button>
+            <span></span><button class="direction-button" data-move data-dx="0" data-dy="1" aria-label="Mover para baixo">↓</button><span></span>
+          </div>
+          <p class="helper-text">O personagem não atravessa móveis, paredes ou outras pessoas.</p>
+        </section>
+        <section id="activityCard" class="world-action-card activity-card" hidden>
+          <div><p class="eyebrow">ROTINA E ATIVIDADES</p><h3>O que Alex vai fazer?</h3></div>
+          <div id="characterActivities" class="action-grid"></div>
+        </section>
         <div class="legend">
           <span><i class="legend-dot baby-dot"></i> Bebê</span>
           <span><i class="legend-dot caregiver-dot"></i> Responsável</span>
