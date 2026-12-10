@@ -89,7 +89,132 @@ export function advanceWorld(worldInput, minutes, options = {}) {
     }
     baby.calm = clamp(baby.calm - minutesToAdvance / 180);
   }
+  runCaregiverRoutine(world, idFactory);
   return world;
+}
+
+function isBlocked(world, x, y, exceptId = null) {
+  const decorations = world.location.decorations || [];
+  if (decorations.some((item) => item.x === x && item.y === y)) return true;
+  return world.characters.some((item) => item.id !== exceptId && item.currentLocationId === world.location.id && item.position.x === x && item.position.y === y);
+}
+
+function adjacentCells(position) {
+  return [
+    { x: position.x + 1, y: position.y }, { x: position.x - 1, y: position.y },
+    { x: position.x, y: position.y + 1 }, { x: position.x, y: position.y - 1 }
+  ];
+}
+
+function nextStepToward(world, character, target) {
+  const width = world.location.width;
+  const height = world.location.height;
+  const queue = [{ x: character.position.x, y: character.position.y, first: null }];
+  const visited = new Set([character.position.x + "," + character.position.y]);
+  const goals = new Set(adjacentCells(target.position)
+    .filter((cell) => cell.x >= 0 && cell.x < width && cell.y >= 0 && cell.y < height)
+    .filter((cell) => !isBlocked(world, cell.x, cell.y, character.id))
+    .map((cell) => cell.x + "," + cell.y));
+  while (queue.length) {
+    const current = queue.shift();
+    if (goals.has(current.x + "," + current.y)) return current.first;
+    for (const cell of adjacentCells(current)) {
+      const key = cell.x + "," + cell.y;
+      if (cell.x < 0 || cell.x >= width || cell.y < 0 || cell.y >= height || visited.has(key) || isBlocked(world, cell.x, cell.y, character.id)) continue;
+      visited.add(key);
+      queue.push({ ...cell, first: current.first || cell });
+    }
+  }
+  return null;
+}
+
+function runCaregiverRoutine(world, idFactory) {
+  const baby = getBaby(world);
+  if (!baby) return;
+  const caregiver = getCaregiver(world, baby.id);
+  if (!caregiver || caregiver.available !== true || caregiver.activity) return;
+  const urgent = Object.entries(baby.needs).sort((a, b) => a[1] - b[1])[0];
+  if (!urgent || urgent[1] > 30) return;
+  if (Number.isFinite(caregiver.lastAutonomousCareAt) && world.simMinutes - caregiver.lastAutonomousCareAt < 30) return;
+  const distance = Math.abs(caregiver.position.x - baby.position.x) + Math.abs(caregiver.position.y - baby.position.y);
+  if (distance > 1) {
+    const step = nextStepToward(world, caregiver, baby);
+    if (step) {
+      caregiver.position = { x: step.x, y: step.y };
+      caregiver.status = "indo cuidar de " + baby.displayName;
+      appendEvent(world, "character_moved", caregiver.displayName + " está se aproximando de " + baby.displayName + ".", [caregiver.id], [baby.id], idFactory);
+    }
+    return;
+  }
+  const effects = { hunger: 24, thirst: 28, sleep: 18, hygiene: 20 };
+  baby.needs[urgent[0]] = clamp(baby.needs[urgent[0]] + effects[urgent[0]]);
+  baby.calm = clamp(baby.calm + 3);
+  caregiver.lastAutonomousCareAt = world.simMinutes;
+  caregiver.status = "cuidou de " + baby.displayName;
+  appendEvent(world, "npc_care", caregiver.displayName + " percebeu " + NEEDS[urgent[0]].label.toLowerCase() + " baixa e cuidou de " + baby.displayName + ".", [caregiver.id], [baby.id], idFactory);
+}
+
+export function moveCharacter(worldInput, characterId, dx, dy, commandId, options = {}) {
+  if (!commandId) throw new Error("A movimentação precisa de um identificador único.");
+  const world = clone(worldInput);
+  if (world.processedCommandIds.includes(commandId)) return { world, duplicate: true };
+  const character = world.characters.find((item) => item.id === characterId);
+  if (!character) throw new Error("Personagem não encontrado.");
+  if (character.activity) throw new Error("O personagem está ocupado em outra atividade.");
+  const offsetX = Number(dx);
+  const offsetY = Number(dy);
+  if (Math.abs(offsetX) + Math.abs(offsetY) !== 1) throw new Error("Escolha apenas uma direção por vez.");
+  const x = character.position.x + offsetX;
+  const y = character.position.y + offsetY;
+  if (x < 0 || x >= world.location.width || y < 0 || y >= world.location.height) throw new Error("Não é possível sair dos limites do mapa.");
+  if (isBlocked(world, x, y, character.id)) throw new Error("Esse espaço está ocupado ou bloqueado.");
+  character.position = { x, y };
+  character.status = "explorando a casa";
+  world.processedCommandIds.push(commandId);
+  appendEvent(world, "character_moved", character.displayName + " caminhou para outra parte da casa.", [character.id], [character.id], options.idFactory || makeId);
+  return { world, duplicate: false };
+}
+
+export const ACTIVITIES = Object.freeze({
+  rest: { label: "🛋️ Descansar", duration: 30 },
+  prepare_food: { label: "🍲 Preparar alimento", duration: 20 },
+  tidy: { label: "🧹 Arrumar a casa", duration: 25 },
+  play: { label: "🧸 Brincar com Lia", duration: 15 }
+});
+
+export function getActivityOptions(world, characterId) {
+  const character = world.characters.find((item) => item.id === characterId);
+  if (!character || character.characterKind !== "npc") return [];
+  const baby = getBaby(world);
+  const distance = baby ? Math.abs(character.position.x - baby.position.x) + Math.abs(character.position.y - baby.position.y) : Infinity;
+  return Object.entries(ACTIVITIES).map(([id, activity]) => ({
+    id, label: activity.label, duration: activity.duration,
+    enabled: !character.activity && (id !== "play" || distance <= 1)
+  }));
+}
+
+export function performActivity(worldInput, characterId, activityId, commandId, options = {}) {
+  if (!commandId) throw new Error("A atividade precisa de um identificador único.");
+  const world = clone(worldInput);
+  if (world.processedCommandIds.includes(commandId)) return { world, duplicate: true };
+  const character = world.characters.find((item) => item.id === characterId);
+  const activity = ACTIVITIES[activityId];
+  if (!character || character.characterKind !== "npc" || !activity) throw new Error("Atividade não disponível para este personagem.");
+  if (character.activity) throw new Error("O personagem já está ocupado.");
+  const baby = getBaby(world);
+  if (activityId === "play" && (!baby || Math.abs(character.position.x - baby.position.x) + Math.abs(character.position.y - baby.position.y) > 1)) {
+    throw new Error("Alex precisa estar ao lado de Lia para brincar.");
+  }
+  const advanced = advanceWorld(world, activity.duration, { idFactory: options.idFactory });
+  const actor = advanced.characters.find((item) => item.id === characterId);
+  if (activityId === "play" && baby) {
+    const target = advanced.characters.find((item) => item.id === baby.id);
+    target.calm = clamp(target.calm + 10);
+  }
+  actor.status = activityId === "rest" ? "descansou" : activityId === "play" ? "brincou com Lia" : activityId === "tidy" ? "arrumou a casa" : "preparou alimento";
+  advanced.processedCommandIds.push(commandId);
+  appendEvent(advanced, "activity_completed", actor.displayName + " " + actor.status + ".", [actor.id], activityId === "play" && baby ? [baby.id] : [actor.id], options.idFactory || makeId);
+  return { world: advanced, duplicate: false };
 }
 
 export function realMillisecondsToSimMinutes(milliseconds, rate = 10) {
