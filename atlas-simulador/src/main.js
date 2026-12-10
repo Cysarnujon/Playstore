@@ -3,9 +3,10 @@ import {
   getCaregiver, getCareOptions, moveCharacter, performActivity, performCare, realMillisecondsToSimMinutes, setClockRunning
 } from "./domain.js";
 import { hasSavedWorld, loadWorld, saveWorld } from "./persistence.js";
+import { CITY, cityTileAt, getCityPlace } from "./city.js";
 
 const byId = (id) => document.getElementById(id);
-const state = { world: null, selectedId: null, activeTab: "worldPanel", lastTickAt: 0, lastSaveAt: 0, toastTimer: null };
+const state = { world: null, selectedId: null, activeTab: "worldPanel", lastTickAt: 0, lastSaveAt: 0, toastTimer: null, selectedCityPlaceId: "prefeitura", cityInteriorOpen: false };
 const startScreen = byId("startScreen");
 const gameScreen = byId("gameScreen");
 
@@ -180,6 +181,90 @@ function renderScene() {
   document.querySelectorAll("[data-move]").forEach((button) => { button.disabled = Boolean(selected.activity); });
 }
 
+
+function renderCityMap() {
+  const grid = byId("cityGrid");
+  if (!grid) return;
+  grid.replaceChildren();
+  const places = new Map(CITY.places.map((place) => [place.x + "," + place.y, place]));
+  for (let y = 0; y < CITY.height; y += 1) {
+    for (let x = 0; x < CITY.width; x += 1) {
+      const place = places.get(x + "," + y);
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "city-tile " + (place ? "city-place" : "city-" + cityTileAt(x, y));
+      if (place) {
+        tile.textContent = place.icon;
+        tile.title = place.name;
+        tile.setAttribute("aria-label", place.name + " — " + place.neighborhood);
+        if (place.id === state.selectedCityPlaceId) tile.classList.add("selected");
+        tile.addEventListener("click", () => {
+          state.selectedCityPlaceId = place.id;
+          state.cityInteriorOpen = false;
+          renderCityMap();
+          renderCityPlace();
+        });
+      } else {
+        tile.textContent = cityTileAt(x, y) === "tree" ? "🌲" : cityTileAt(x, y) === "river" ? "〰️" : cityTileAt(x, y) === "bridge" ? "═" : "";
+        tile.disabled = true;
+        tile.setAttribute("aria-hidden", "true");
+      }
+      grid.append(tile);
+    }
+  }
+  const legend = byId("cityLegend");
+  legend.textContent = "🌲 Árvores · 〰️ Rio · ═ Ponte · ■ Ruas · 🏢 Locais públicos e comércios";
+}
+
+function renderCityPlace() {
+  const place = getCityPlace(state.selectedCityPlaceId) || CITY.places[0];
+  byId("cityPlaceName").textContent = place.name;
+  byId("cityPlaceMeta").textContent = place.kind + " · " + place.neighborhood;
+  byId("cityPlaceDescription").textContent = place.description;
+  byId("cityInteriorButton").textContent = state.cityInteriorOpen ? "Voltar ao mapa" : "Ver interior";
+  const panel = byId("cityInterior");
+  panel.replaceChildren();
+  if (!state.cityInteriorOpen) {
+    const hint = document.createElement("p");
+    hint.className = "helper-text";
+    hint.textContent = "Toque em outro prédio no mapa para conhecer o local. Os interiores são ambientes planejados para futuras visitas e atividades dos personagens.";
+    panel.append(hint);
+    return;
+  }
+  const title = document.createElement("h3");
+  title.textContent = "Interior — " + place.name;
+  panel.append(title);
+  const rooms = document.createElement("div");
+  rooms.className = "interior-grid";
+  place.rooms.forEach((room, index) => {
+    const item = document.createElement("div");
+    item.className = "interior-room";
+    const icons = ["🚪","🪑","📋","🪟","🛋️","📦"];
+    const icon = document.createElement("span");
+    icon.textContent = icons[index % icons.length];
+    const label = document.createElement("strong");
+    label.textContent = room;
+    item.append(icon, label);
+    rooms.append(item);
+  });
+  panel.append(rooms);
+}
+
+function renderNeighborhoods() {
+  const list = byId("neighborhoodList");
+  list.replaceChildren();
+  CITY.neighborhoods.forEach((district) => {
+    const item = document.createElement("article");
+    item.className = "neighborhood-card";
+    const title = document.createElement("strong");
+    title.textContent = district.name;
+    const description = document.createElement("p");
+    description.textContent = district.description;
+    item.append(title, description);
+    list.append(item);
+  });
+}
+
 function renderNeeds(character) {
   const list = byId("needsList");
   list.replaceChildren();
@@ -274,6 +359,9 @@ function render() {
   byId("worldTitle").textContent = state.world.name;
   renderClock();
   renderScene();
+  renderCityMap();
+  renderCityPlace();
+  renderNeighborhoods();
   renderCharacter();
   renderTimeline();
   activateTab(state.activeTab);
@@ -365,6 +453,7 @@ function tick() {
   }
 }
 
+byId("cityInteriorButton").addEventListener("click", () => { state.cityInteriorOpen = !state.cityInteriorOpen; renderCityPlace(); });
 document.querySelectorAll(".tab-button").forEach((button) => {
   button.addEventListener("click", () => activateTab(button.dataset.tab));
 });
