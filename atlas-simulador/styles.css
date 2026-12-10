@@ -326,3 +326,38 @@ input { width: 100%; height: 48px; margin-bottom: 12px; padding: 0 14px; border:
   cursor: pointer; padding: 0;
 }
 .atlas-game-marker:focus-visible { outline: 3px solid #f2c75c; outline-offset: 3px; }
+
+
+/* Correção: os marcadores não podem alterar as dimensões do mapa. */
+#atlasRealMap.atlas-real-map {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 360px !important;
+  min-height: 360px !important;
+  max-height: 360px !important;
+  flex: 0 0 360px;
+  overflow: hidden;
+  contain: layout paint;
+}
+#atlasRealMap.atlas-real-map .maplibregl-canvas-container,
+#atlasRealMap.atlas-real-map .maplibregl-control-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#atlasRealMap.atlas-real-map canvas.maplibregl-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+@media (max-width: 420px) {
+  #atlasRealMap.atlas-real-map {
+    height: 330px !important;
+    min-height: 330px !important;
+    max-height: 330px !important;
+    flex-basis: 330px;
+  }
+}
