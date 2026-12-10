@@ -133,6 +133,12 @@ test("Alex realiza atividades e brincar aumenta a tranquilidade de Lia", async (
   assert.equal(result.world.simMinutes, 15);
   assert.ok(getBaby(result.world).calm > before + 9.8);
   assert.ok(result.world.events.some((event) => event.type === "activity_completed"));
+  const cooked = performActivity(world, caregiver.id, "prepare_food", "food-1");
+  assert.equal(cooked.world.resources.foodServings, 1);
+  const rested = performActivity(world, caregiver.id, "rest", "rest-1");
+  assert.equal(rested.world.characters.find((item) => item.id === caregiver.id).energy, 95);
+  const tidy = performActivity(world, caregiver.id, "tidy", "tidy-1");
+  assert.equal(tidy.world.location.cleanliness, 95);
 });
 
 test("responsável NPC se aproxima e cuida automaticamente quando uma necessidade fica crítica", () => {
