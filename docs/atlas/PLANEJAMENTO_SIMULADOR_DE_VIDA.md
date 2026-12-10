@@ -539,3 +539,103 @@ Prioridade conceitual proposta e confirmada pelo usuário:
 6. Integrar e testar a interação entre os cinco pilares.
 
 **Estado:** os cinco pilares e a visão de sociedade inteira foram confirmados como direção de planejamento. Modelos de dados, algoritmos, escala, fontes, regras de simulação e implementação continuam pendentes. Nenhum código do jogo foi alterado.
+
+
+## 24. Construção, negócios, XP e economia entre jogadores
+
+**Ideias apresentadas pelo usuário — adicionadas ao escopo desejado do ATLAS.** Estes sistemas ainda estão em planejamento e não foram implementados.
+
+### 24.1. Construção e propriedade
+
+O jogador deverá poder construir sua própria casa e, futuramente, outros tipos de estruturas. A construção deverá fazer parte da vida e da economia do mundo, não ser apenas uma opção decorativa.
+
+Possibilidades para detalhar:
+- Comprar, alugar ou adquirir terrenos conforme as regras do mundo.
+- Construir uma casa do zero, por etapas, usando dinheiro, materiais, ferramentas e habilidades.
+- Escolher projeto, tamanho, cômodos, materiais, acabamento e decoração.
+- Reformar, ampliar, reparar, mobiliar ou vender imóveis.
+- Construir estruturas para atividades comerciais ou comunitárias.
+- Considerar localização, legislação, disponibilidade de materiais, mão de obra e condições econômicas da época/região.
+
+### 24.2. Negócios e empreendedorismo
+
+O jogador poderá abrir e administrar o próprio negócio, em diferentes ramos que façam sentido para a época e região.
+
+Possibilidades:
+- Escolher o ramo e o tipo de negócio.
+- Comprar ou alugar um espaço e adquirir equipamentos e estoque.
+- Produzir, oferecer serviços ou revender mercadorias.
+- Definir preços e administrar receitas, custos, salários, impostos e lucro.
+- Contratar funcionários, desenvolver a equipe e expandir a empresa.
+- Enfrentar concorrência, mudanças de demanda, crises e oportunidades.
+- Ter negócios pequenos, médios ou grandes, conforme recursos, experiência e progressão.
+
+### 24.3. Experiência (XP), níveis e habilidades
+
+O personagem deverá ganhar experiência ao realizar atividades, aprender, trabalhar, cumprir missões e desenvolver projetos.
+
+O XP e as habilidades deverão influenciar quais ações o personagem consegue executar, sua eficiência e a possibilidade de acessar atividades mais complexas. O sistema não deve ser apenas um número de nível: deverá representar aprendizado e capacidade.
+
+Exemplos de áreas de habilidade a estudar:
+- Construção, reparos e trabalhos manuais.
+- Comércio, negociação e atendimento.
+- Administração, gestão e empreendedorismo.
+- Agricultura, produção e culinária.
+- Tecnologia, pesquisa, educação e profissões.
+- Comunicação, liderança e relações sociais.
+
+Questões pendentes: XP geral ou XP por habilidade; curva de níveis; ganhos por prática/estudo/trabalho; limites por idade e condição física; requisitos de ferramentas, formação e licenças; perda, manutenção ou evolução de habilidades com o tempo. O nível não deverá permitir ações impossíveis sem recursos, ferramentas ou condições adequadas.
+
+### 24.4. Dinheiro, recompensas e fontes de renda
+
+O personagem poderá obter dinheiro por diferentes caminhos:
+- Recompensas de missões e objetivos.
+- Salários e trabalhos temporários ou autônomos.
+- Venda de produtos e prestação de serviços.
+- Lucros de negócios próprios.
+- Produção, criação e comercialização de itens.
+- Outras fontes legítimas coerentes com a época e o contexto do mundo.
+
+O dinheiro deverá ter utilidade real: comprar alimentos, roupas, materiais, ferramentas, serviços, terrenos, imóveis e equipamentos; pagar moradia, contas, salários, impostos e manutenção. Valores, inflação, preços e poder de compra deverão acompanhar a economia e o período histórico simulados.
+
+### 24.5. Marketplace e comércio entre jogadores
+
+**Objetivo desejado:** permitir que jogadores comprem e vendam entre si por meio de um marketplace integrado ao mundo.
+
+Possíveis categorias:
+- Produtos e itens produzidos ou encontrados no jogo.
+- Materiais de construção, ferramentas e equipamentos.
+- Móveis, decoração e objetos.
+- Produtos de negócios e serviços oferecidos por jogadores.
+- Imóveis e terrenos, se as regras econômicas e legais do mundo permitirem.
+
+Regras que precisarão ser projetadas:
+- Anúncios, preços, ofertas, negociação e conclusão da venda.
+- Estoque, entrega ou transferência segura dos itens.
+- Taxas, impostos e comissões, se aplicáveis.
+- Proteção contra duplicação de itens, fraude, abuso e exploração econômica.
+- Registro de transações e histórico de compra e venda.
+- Regras de disponibilidade e sincronização para jogadores online e offline.
+
+O marketplace entre jogadores é uma expansão online futura. A economia do modo individual deverá funcionar sem depender de outros jogadores, usando personagens e negócios simulados pelo próprio mundo.
+
+### 24.6. Integração entre os sistemas
+
+Os sistemas deverão compartilhar regras e dados. Exemplo: o jogador aprende construção, ganha XP praticando, consegue executar obras mais complexas, compra materiais de fornecedores, constrói uma casa e pode abrir uma empresa de construção. A empresa contrata trabalhadores, presta serviços a NPCs ou jogadores, recebe pagamentos e compra mais materiais. O mercado reage à oferta e à procura.
+
+**Princípio:** XP representa capacidade desenvolvida; dinheiro representa recursos econômicos; materiais, ferramentas, tempo, localização e regras do mundo também limitam o que pode ser feito. Nenhum desses sistemas deverá funcionar isoladamente.
+
+### 24.7. Decisões ainda pendentes
+
+- Se a construção será livre por peças, baseada em plantas/projetos ou uma combinação.
+- Como funcionam terrenos, propriedade, aluguel, licenças e regras de construção.
+- Quais materiais, ferramentas e habilidades serão necessários.
+- Quais ramos de negócio estarão disponíveis na primeira versão.
+- Como serão calculados custos, preços, salários, impostos, lucro e inflação.
+- Como missões serão criadas e como suas recompensas serão balanceadas.
+- Se haverá XP geral, XP por habilidade ou ambos.
+- Como evitar repetição abusiva de atividades para acumular XP ou dinheiro.
+- Como o marketplace tratará taxas, entrega, segurança, fraudes e sincronização.
+- Em qual etapa o multiplayer e as transações entre jogadores poderão ser introduzidos.
+
+**Estado:** visão e intenção dos sistemas registradas; regras, escopo inicial, arquitetura e implementação continuam pendentes.
