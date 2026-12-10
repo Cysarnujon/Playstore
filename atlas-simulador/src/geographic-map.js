@@ -7,11 +7,13 @@ let gamePlaces = [];
 let selectedPlaceId = null;
 let onPlaceSelect = () => {};
 const placeMarkers = new Map();
+const characterMarkers = new Map();
+let latestCharacters = [];
+let latestSimMinutes = 0;
 
 function loadMapLibre() {
   if (window.maplibregl) return Promise.resolve(window.maplibregl);
   if (loadingPromise) return loadingPromise;
-
   loadingPromise = new Promise((resolve, reject) => {
     const cssHref = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.css`;
     if (!document.querySelector('link[data-atlas-maplibre]')) {
@@ -36,8 +38,7 @@ function loadMapLibre() {
   return loadingPromise;
 }
 
-// Os pontos são marcadores de jogo distribuídos em torno da região exibida.
-// Eles representam Vale do Sol no mapa de referência, não estabelecimentos reais.
+// Vale do Sol é uma cidade fictícia posicionada como camada de jogo no mapa geográfico.
 function gamePlaceCoordinates(place) {
   const xSpan = 0.030;
   const ySpan = 0.022;
@@ -45,6 +46,11 @@ function gamePlaceCoordinates(place) {
     MAP_CENTER[0] + ((place.x / 17) - 0.5) * xSpan,
     MAP_CENTER[1] + (0.5 - (place.y / 11)) * ySpan
   ];
+}
+
+function coordinatesForPlace(placeId) {
+  const place = gamePlaces.find((item) => item.id === placeId) || gamePlaces.find((item) => item.id === "casas");
+  return place ? gamePlaceCoordinates(place) : MAP_CENTER;
 }
 
 function renderGamePlaceMarkers(maplibregl) {
@@ -59,18 +65,58 @@ function renderGamePlaceMarkers(maplibregl) {
       element.title = place.name + " · " + place.neighborhood + " (local fictício do ATLAS)";
       element.setAttribute("aria-label", "Selecionar " + place.name + ", " + place.neighborhood);
       element.addEventListener("click", () => onPlaceSelect(place.id));
-      marker = new maplibregl.Marker({ element, anchor: "bottom" })
-        .setLngLat(gamePlaceCoordinates(place))
-        .addTo(mapInstance);
+      marker = new maplibregl.Marker({ element, anchor: "center" })
+        .setLngLat(gamePlaceCoordinates(place)).addTo(mapInstance);
       placeMarkers.set(place.id, marker);
     }
     marker.getElement().classList.toggle("selected", place.id === selectedPlaceId);
   });
-  for (const [id, marker] of placeMarkers) {
-    if (!gamePlaces.some((place) => place.id === id)) {
-      marker.remove();
-      placeMarkers.delete(id);
+}
+
+function characterCoordinates(character, simMinutes) {
+  const travel = character.cityTravel;
+  if (!travel) return coordinatesForPlace(character.currentCityPlaceId || "casas");
+  const from = coordinatesForPlace(travel.fromPlaceId);
+  const to = coordinatesForPlace(travel.toPlaceId);
+  const duration = Math.max(1, travel.durationSimMinutes || 1);
+  const progress = Math.max(0, Math.min(1, (simMinutes - travel.startedAtSimMinutes) / duration));
+  return [from[0] + (to[0] - from[0]) * progress, from[1] + (to[1] - from[1]) * progress];
+}
+
+function renderCharacterMarkers(maplibregl) {
+  if (!mapInstance) return;
+  const activeIds = new Set();
+  latestCharacters.forEach((character) => {
+    activeIds.add(character.id);
+    let marker = characterMarkers.get(character.id);
+    if (!marker) {
+      const element = document.createElement("div");
+      element.className = "atlas-character-marker";
+      element.textContent = character.characterKind === "player" ? "👶" : "🧑";
+      element.title = character.displayName + " · personagem do ATLAS";
+      element.setAttribute("aria-label", character.displayName);
+      marker = new maplibregl.Marker({ element, anchor: "center" }).addTo(mapInstance);
+      characterMarkers.set(character.id, marker);
     }
+    const element = marker.getElement();
+    element.textContent = character.characterKind === "player" ? "👶" : "🧑";
+    element.title = character.displayName + (character.cityTravel ? " · a caminho de " + (gamePlaces.find((p) => p.id === character.cityTravel.toPlaceId)?.name || "um local") : " · " + (gamePlaces.find((p) => p.id === character.currentCityPlaceId)?.name || "Rua das Famílias"));
+    element.classList.toggle("traveling", Boolean(character.cityTravel));
+    marker.setLngLat(characterCoordinates(character, latestSimMinutes));
+  });
+  for (const [id, marker] of characterMarkers) {
+    if (!activeIds.has(id)) {
+      marker.remove();
+      characterMarkers.delete(id);
+    }
+  }
+  if (mapInstance.getSource("atlas-character-routes")) {
+    const features = latestCharacters.filter((c) => c.cityTravel).map((c) => ({
+      type: "Feature",
+      properties: { characterId: c.id },
+      geometry: { type: "LineString", coordinates: [coordinatesForPlace(c.cityTravel.fromPlaceId), coordinatesForPlace(c.cityTravel.toPlaceId)] }
+    }));
+    mapInstance.getSource("atlas-character-routes").setData({ type: "FeatureCollection", features });
   }
 }
 
@@ -81,6 +127,12 @@ export function updateAtlasMapPlaces(places, selectedId, selectCallback) {
   if (mapInstance && window.maplibregl) renderGamePlaceMarkers(window.maplibregl);
 }
 
+export function updateAtlasMapCharacters(characters, simMinutes = latestSimMinutes) {
+  latestCharacters = Array.isArray(characters) ? characters : [];
+  latestSimMinutes = Number.isFinite(simMinutes) ? simMinutes : 0;
+  if (mapInstance && window.maplibregl) renderCharacterMarkers(window.maplibregl);
+}
+
 export function focusAtlasPlace(placeId) {
   const place = gamePlaces.find((item) => item.id === placeId);
   if (!place || !mapInstance) return false;
@@ -88,13 +140,13 @@ export function focusAtlasPlace(placeId) {
   return true;
 }
 
-export async function initializeAtlasMap(places = gamePlaces, selectedId = selectedPlaceId, selectCallback = onPlaceSelect) {
+export async function initializeAtlasMap(places = gamePlaces, selectedId = selectedPlaceId, selectCallback = onPlaceSelect, characters = latestCharacters, simMinutes = latestSimMinutes) {
   updateAtlasMapPlaces(places, selectedId, selectCallback);
+  updateAtlasMapCharacters(characters, simMinutes);
   const container = document.getElementById("atlasRealMap");
   const status = document.getElementById("atlasMapStatus");
   const reload = document.getElementById("atlasMapCenter");
   if (!container) return;
-
   if (reload && !reload.dataset.bound) {
     reload.dataset.bound = "true";
     reload.textContent = "Recentrar mapa";
@@ -102,31 +154,26 @@ export async function initializeAtlasMap(places = gamePlaces, selectedId = selec
       if (mapInstance) {
         mapInstance.resize();
         mapInstance.flyTo({ center: MAP_CENTER, zoom: MAP_ZOOM });
-        if (status) status.textContent = "Mapa recentralizado. Toque nos marcadores para explorar os locais do ATLAS.";
+        if (status) status.textContent = "Mapa recentralizado. Toque nos marcadores para explorar a cidade e os personagens.";
       }
     });
   }
-
   if (mapInstance) {
     requestAnimationFrame(() => {
       if (mapInstance) {
         mapInstance.resize();
         renderGamePlaceMarkers(window.maplibregl);
+        renderCharacterMarkers(window.maplibregl);
       }
     });
     return;
   }
-
   if (status) status.textContent = "Carregando mapa interativo…";
   try {
     const maplibregl = await loadMapLibre();
     if (!document.getElementById("atlasRealMap") || mapInstance) return;
     mapInstance = new maplibregl.Map({
-      container,
-      center: MAP_CENTER,
-      zoom: MAP_ZOOM,
-      minZoom: 3,
-      maxZoom: 19,
+      container, center: MAP_CENTER, zoom: MAP_ZOOM, minZoom: 3, maxZoom: 19,
       attributionControl: true,
       style: {
         version: 8,
@@ -134,8 +181,7 @@ export async function initializeAtlasMap(places = gamePlaces, selectedId = selec
           openstreetmap: {
             type: "raster",
             tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-            tileSize: 256,
-            maxzoom: 19,
+            tileSize: 256, maxzoom: 19,
             attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
           }
         },
@@ -144,9 +190,15 @@ export async function initializeAtlasMap(places = gamePlaces, selectedId = selec
     });
     mapInstance.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
     mapInstance.on("load", () => {
+      mapInstance.addSource("atlas-character-routes", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      mapInstance.addLayer({
+        id: "atlas-character-routes-line", type: "line", source: "atlas-character-routes",
+        paint: { "line-color": "#7b3fe4", "line-width": 3, "line-dasharray": [2, 2], "line-opacity": 0.85 }
+      });
       mapInstance.resize();
       renderGamePlaceMarkers(maplibregl);
-      if (status) status.textContent = "Mapa pronto. Toque nos marcadores coloridos para abrir locais do ATLAS; arraste e use o zoom para explorar.";
+      renderCharacterMarkers(maplibregl);
+      if (status) status.textContent = "Mapa pronto. Toque nos locais para escolher um destino e enviar um personagem.";
     });
     mapInstance.on("error", (event) => {
       if (event?.error && status) status.textContent = "O mapa foi iniciado, mas houve falha ao carregar parte dos mapas. Verifique a conexão.";
