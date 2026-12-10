@@ -4,6 +4,7 @@ import {
 } from "./domain.js";
 import { hasSavedWorld, loadWorld, saveWorld } from "./persistence.js";
 import { CITY, cityTileAt, getCityPlace } from "./city.js";
+import { initializeAtlasMap } from "./geographic-map.js";
 
 const byId = (id) => document.getElementById(id);
 const state = { world: null, selectedId: null, activeTab: "worldPanel", lastTickAt: 0, lastSaveAt: 0, toastTimer: null, selectedCityPlaceId: "prefeitura", cityInteriorOpen: false };
@@ -47,6 +48,7 @@ function selectCharacter(characterId) {
 
 function activateTab(tabId) {
   state.activeTab = tabId;
+  if (tabId === "cityPanel") initializeAtlasMap();
   document.querySelectorAll(".tab-button").forEach((button) => button.classList.toggle("active", button.dataset.tab === tabId));
   document.querySelectorAll(".tab-panel").forEach((panel) => {
     const active = panel.id === tabId;
