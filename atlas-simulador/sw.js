@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-app-shell-v1";
+const CACHE_NAME = "atlas-app-shell-v2";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -6,7 +6,7 @@ const APP_FILES = [
   "./manifest.webmanifest",
   "./src/main.js?v=17",
   "./src/geographic-map.js?v=17",
-  "./src/domain.js",
+  "./src/domain.js?v=18",
   "./src/persistence.js",
   "./src/city.js",
   "./src/offline.js"
