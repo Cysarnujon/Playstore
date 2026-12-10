@@ -1171,3 +1171,16 @@ A implementação já contempla a cena residencial top-down em grade, personagen
 **Validação automatizada do commit 627174e:** build-check estático aprovado e 9 testes de domínio aprovados. Isso não representa aprovação completa do protótipo: falta testar a aplicação no navegador, especialmente IndexedDB, fechamento/reabertura, seleção e sincronização das duas apresentações em dispositivo móvel.
 
 **Próxima etapa técnica:** executar validação de navegador e persistência; corrigir os problemas encontrados; acrescentar testes de integração/e2e e verificar o GitHub Pages. Não ampliar o escopo funcional antes de estabilizar essa primeira fatia.
+
+
+## 35. Movimentação e atividades dos personagens — primeira implementação
+
+A cena deixa de ser apenas estática com a entrega de movimentação manual, atividades básicas e uma rotina autônoma inicial de NPC.
+
+- O personagem selecionado caminha um quadrado por comando, usando controles direcionais mobile.
+- O domínio bloqueia limites da grade, móveis/decorações e células ocupadas; comandos repetidos são idempotentes.
+- Alex pode descansar, preparar alimento, arrumar a casa e brincar com Lia. Brincar exige proximidade e aumenta a tranquilidade.
+- Quando uma necessidade de Lia chega a 30 ou menos, Alex usa busca em largura (BFS) para encontrar um caminho livre até uma célula adjacente e atende a necessidade mais urgente, respeitando intervalo mínimo de 30 minutos simulados.
+- Movimentos, atividades e cuidados autônomos entram na linha do tempo e são persistidos.
+
+**Limites:** passos discretos, sem animação contínua, agenda diária, múltiplos destinos ou sistema geral de atividades interrompíveis. Próxima evolução: rotinas por horário e personalidade, destinos/interesses, navegação entre cômodos e atividades com início, progresso, interrupção e conclusão.
