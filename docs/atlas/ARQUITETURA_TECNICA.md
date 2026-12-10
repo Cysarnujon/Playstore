@@ -469,10 +469,10 @@ Essas escolhas não impedem preparar a estrutura técnica, mas devem ser aprovad
 
 ## 20. Próxima etapa
 
-1. Consolidar o escopo final do protótipo com as decisões de produto já confirmadas.
-2. Revisar os critérios de aceitação e os casos de teste do cenário do bebê.
-3. Verificar consistência entre planejamento, arquitetura e modelo de dados.
-4. Apresentar o escopo exato de implementação para autorização específica.
+1. Revisar as decisões ainda abertas listadas em `docs/atlas/ESCOPO_DO_PRIMEIRO_PROTOTIPO.md`.
+2. Confirmar os padrões de necessidades, cuidados, velocidade do relógio e calendário.
+3. Obter aprovação explícita do escopo e da autorização de implementação.
+4. Somente após a aprovação, iniciar a primeira fase e validar cada etapa com testes e build.
 
 **Regra:** este documento orienta a implementação futura, mas não autoriza criar código, alterar a coleção de cartas ou publicar o simulador. 
 
