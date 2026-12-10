@@ -56,11 +56,11 @@
 </header>
 <main>
 <section id="home">
-  <div class="hero"><div class="eyebrow">Sua jornada começa aqui</div><h2>Um universo<br>para descobrir.</h2><p>Explore 49 coleções de criaturas, mitologias, natureza, festas e símbolos. Todas as cartas estão disponíveis desde o início. Cada carta descoberta passa a fazer parte do seu álbum.</p></div>
+  <div class="hero"><div class="eyebrow">Sua jornada começa aqui</div><h2>Um universo<br>para descobrir.</h2><p>Explore 55 coleções de criaturas, mitologias, natureza, festas e símbolos. Todas as cartas estão disponíveis desde o início. Cada carta descoberta passa a fazer parte do seu álbum.</p></div>
   <div class="stats">
     <div class="stat"><strong id="uniqueCount">0</strong><span>Cartas descobertas</span></div>
     <div class="stat"><strong id="percentCount">0%</strong><span>Álbum completo</span></div>
-    <div class="stat"><strong id="availableCount">421</strong><span>Cartas disponíveis</span></div>
+    <div class="stat"><strong id="availableCount">481</strong><span>Cartas disponíveis</span></div>
   </div>
   <div class="section-head"><div><h3>Escolha um baralho</h3><p>Entre em uma coleção para ver suas cartas.</p></div></div>
   <div class="deck-grid" id="deckGrid"></div>
@@ -388,6 +388,78 @@ const deckData = [
 ["Confusão","😵‍💫","A percepção fica embaralhada e dificulta as ações."],
 ["Escudo","🛡️","Uma barreira reduz ou bloqueia o impacto recebido."],
 ["Cura","💚","Uma energia restauradora recupera forças e vitalidade."]
+]},
+{id:"dragons",name:"Dragões",short:"Dragões",symbol:"🐉",bg:"linear-gradient(135deg,#512b35,#c06b37)",cards:[
+["Dragão de Fogo","🔥","Dragão que domina chamas e calor intenso."],
+["Dragão de Gelo","❄️","Criatura ancestral capaz de congelar tudo ao redor."],
+["Dragão das Sombras","🌑","Dragão misterioso que se esconde na escuridão."],
+["Dragão Celestial","🌌","Ser majestoso ligado às estrelas e aos céus."],
+["Dragão da Água","🌊","Dragão que controla rios, mares e tempestades."],
+["Dragão da Terra","⛰️","Dragão resistente que domina rochas e montanhas."],
+["Dragão Relâmpago","⚡","Dragão veloz envolto em energia elétrica."],
+["Dragão Dourado","✨","Dragão lendário associado à riqueza e à sabedoria."],
+["Dragão Esmeralda","💚","Dragão guardião de florestas e natureza."],
+["Dragão de Cristal","💎","Dragão de escamas cristalinas que refletem a luz."]
+]},
+{id:"potions",name:"Poções Mágicas",short:"Poções",symbol:"🧪",bg:"linear-gradient(135deg,#254d49,#5e9d83)",cards:[
+["Poção da Vida","❤️","Restaura a vitalidade de quem a utiliza."],
+["Poção da Força","💪","Amplifica temporariamente a força física."],
+["Poção do Amor","💕","Poção lendária ligada a sentimentos e encantamentos."],
+["Poção da Invisibilidade","👻","Oculta a presença de quem a bebe."],
+["Poção da Velocidade","💨","Aumenta a agilidade e a rapidez."],
+["Poção da Sabedoria","🧠","Desperta clareza mental e conhecimento."],
+["Poção de Mana","🔮","Recupera energia mágica."],
+["Poção Antídoto","🌿","Neutraliza efeitos de venenos fictícios."],
+["Poção do Sono","🌙","Provoca um sono profundo e tranquilo."],
+["Poção da Sorte","🍀","Atrai boa fortuna nas lendas."]
+]},
+{id:"artifacts",name:"Artefatos Místicos",short:"Artefatos",symbol:"🔮",bg:"linear-gradient(135deg,#382b61,#9874bd)",cards:[
+["Pedra Filosofal","💎","Relíquia lendária associada à alquimia."],
+["Cálice Sagrado","🏆","Cálice mítico ligado a jornadas e mistérios."],
+["Olho de Cristal","👁️","Artefato que revela segredos ocultos."],
+["Amuleto Ancestral","📿","Talismã que carrega a proteção de antigos guardiões."],
+["Espelho dos Mundos","🪞","Espelho capaz de mostrar lugares distantes."],
+["Chave dos Portais","🗝️","Chave mística que abre passagens entre dimensões."],
+["Livro das Eras","📖","Livro que guarda conhecimentos de tempos antigos."],
+["Coroa Estelar","👑","Coroa associada ao poder das constelações."],
+["Orbe do Destino","🔮","Esfera lendária que simboliza caminhos possíveis."],
+["Relógio do Tempo","⏳","Relíquia ligada aos mistérios do tempo."]
+]},
+{id:"spirits",name:"Espíritos e Fantasmas",short:"Espíritos",symbol:"👻",bg:"linear-gradient(135deg,#30384d,#7d82a8)",cards:[
+["Alma Perdida","🕯️","Espírito que procura o caminho de volta."],
+["Espírito Guardião","🛡️","Presença sobrenatural que protege um lugar."],
+["Fantasma Antigo","👻","Aparição de uma época distante."],
+["Espírito Vingativo","🌑","Entidade movida por uma antiga injustiça."],
+["Fada do Bosque","🧚","Ser encantado ligado à natureza."],
+["Banshee","🌫️","Figura lendária do folclore irlandês."],
+["Espectro","💀","Aparição sombria de histórias sobrenaturais."],
+["Ancestral","🪶","Espírito simbólico ligado à memória dos antepassados."],
+["Guardião do Além","🔱","Entidade que vigia a fronteira entre mundos."],
+["Luz Espiritual","✨","Manifestação luminosa presente em narrativas místicas."]
+]},
+{id:"cosmicphenomena",name:"Fenômenos Cósmicos",short:"Cosmos",symbol:"🌠",bg:"linear-gradient(135deg,#171e49,#5b65a8)",cards:[
+["Buraco Negro","🕳️","Região do espaço com gravidade extremamente intensa."],
+["Supernova","💥","Explosão brilhante que marca o fim de uma estrela."],
+["Nebulosa","🌌","Nuvem cósmica de gás e poeira."],
+["Quasar","✨","Núcleo galáctico extremamente luminoso."],
+["Eclipse Solar","🌞","Fenômeno em que a Lua encobre o Sol."],
+["Chuva de Meteoros","☄️","Conjunto de meteoros que riscam o céu."],
+["Aurora Polar","🌈","Luzes coloridas produzidas na atmosfera."],
+["Estrela de Nêutrons","⭐","Objeto estelar extremamente denso."],
+["Pulsar","📡","Estrela de nêutrons que emite pulsos regulares."],
+["Matéria Escura","🌑","Componente misterioso inferido por seus efeitos gravitacionais."]
+]},
+{id:"nations",name:"Nações",short:"Nações",symbol:"🌍",bg:"linear-gradient(135deg,#245b63,#5d9c83)",cards:[
+["Brasil","🇧🇷","País sul-americano conhecido por sua diversidade cultural e natural."],
+["Japão","🇯🇵","País insular do leste asiático, com tradições antigas e tecnologia moderna."],
+["Egito","🇪🇬","País do nordeste africano, berço de uma das grandes civilizações antigas."],
+["Grécia","🇬🇷","País europeu associado à filosofia e à mitologia clássica."],
+["Noruega","🇳🇴","País nórdico conhecido por fiordes e paisagens montanhosas."],
+["Índia","🇮🇳","País do sul da Ásia com enorme diversidade cultural e linguística."],
+["México","🇲🇽","País da América do Norte com heranças maia e asteca."],
+["Itália","🇮🇹","País europeu conhecido por sua história, arte e culinária."],
+["Canadá","🇨🇦","País da América do Norte conhecido por vastas florestas e lagos."],
+["Austrália","🇦🇺","País e continente insular com fauna e paisagens singulares."]
 ]}
 ];
 const rarities=["Comum","Rara","Épica","Lendária","Mítica"];
@@ -395,7 +467,7 @@ const rarityFor=(i)=>i===11?"Mítica":i===9?"Lendária":i===7?"Épica":i===4?"Ra
 const allCards=deckData.flatMap(d=>d.cards.map((c,i)=>({id:d.id+"-"+i,deckId:d.id,index:i+1,name:c[0],symbol:c[1],description:c[2],kind:c[3]||"",rarity:rarityFor(i)})));
 let state=loadState(),currentDeck=null;
 allCards.forEach(c=>{state.owned[c.id]=Math.max(1,state.owned[c.id]||0)});
-const palettes={plants:["#174b35","#7ca65b"],desert:["#70421f","#d5a04d"],spells:["#34245f","#9564b8"],cosmicmonsters:["#171d49","#5b4a91"],zodiac:["#282b65","#7753a0"],greek:["#6a482d","#b8874c"],egypt:["#68431c","#bd8b34"],norse:["#1e4058","#5c8795"],orixas:["#205348","#a18a45"],celestial:["#292c50","#854b68"],beasts:["#512b35","#aa5c37"],others:["#34445c","#9872a8"],africa:["#70431f","#d49b45"],amazon:["#124b3b","#4b9562"],pets:["#70445e","#c58a9e"],biomes:["#42523a","#a58a52"],sea:["#123e66","#2c9ab0"],snow:["#344e70","#a9c9dc"],felines:["#5a3430","#bd8050"],birds:["#315b55","#8ab18b"],fish:["#174c68","#40a5ad"],ancient:["#55402c","#b68b52"],warriors:["#3d3444","#98745b"],weapons:["#493b32","#a77b4e"],heroes:["#4b3b2b","#b18b52"],mysteryplaces:["#263c50","#637e91"],professions:["#254b5b","#548d91"],mystic:["#382b61","#8865a8"],brazilmyth:["#174b38","#7b9a50"],seamyth:["#123c59","#268caa"],robots:["#303d50","#64899b"],space:["#171e49","#555e9a"],emotions:["#65364e","#c47b79"],instruments:["#4c315e","#a16a85"],powers:["#3c286c","#d08b43"],effects:["#4b285e","#b66d91"]};
+const palettes={plants:["#174b35","#7ca65b"],desert:["#70421f","#d5a04d"],spells:["#34245f","#9564b8"],cosmicmonsters:["#171d49","#5b4a91"],zodiac:["#282b65","#7753a0"],greek:["#6a482d","#b8874c"],egypt:["#68431c","#bd8b34"],norse:["#1e4058","#5c8795"],orixas:["#205348","#a18a45"],celestial:["#292c50","#854b68"],beasts:["#512b35","#aa5c37"],others:["#34445c","#9872a8"],africa:["#70431f","#d49b45"],amazon:["#124b3b","#4b9562"],pets:["#70445e","#c58a9e"],biomes:["#42523a","#a58a52"],sea:["#123e66","#2c9ab0"],snow:["#344e70","#a9c9dc"],felines:["#5a3430","#bd8050"],birds:["#315b55","#8ab18b"],fish:["#174c68","#40a5ad"],ancient:["#55402c","#b68b52"],warriors:["#3d3444","#98745b"],weapons:["#493b32","#a77b4e"],heroes:["#4b3b2b","#b18b52"],mysteryplaces:["#263c50","#637e91"],professions:["#254b5b","#548d91"],mystic:["#382b61","#8865a8"],brazilmyth:["#174b38","#7b9a50"],seamyth:["#123c59","#268caa"],robots:["#303d50","#64899b"],space:["#171e49","#555e9a"],emotions:["#65364e","#c47b79"],instruments:["#4c315e","#a16a85"],dragons:["#512b35","#c06b37"],potions:["#254d49","#5e9d83"],artifacts:["#382b61","#9874bd"],spirits:["#30384d","#7d82a8"],cosmicphenomena:["#171e49","#5b65a8"],nations:["#245b63","#5d9c83"],powers:["#3c286c","#d08b43"],effects:["#4b285e","#b66d91"]};
 function loadState(){try{return JSON.parse(localStorage.getItem("atlas-cards-v1"))||{owned:{},packs:0}}catch(e){return{owned:{},packs:0}}}
 function saveState(){localStorage.setItem("atlas-cards-v1",JSON.stringify(state));updateStats()}
 function ownedCount(){return Object.keys(state.owned).filter(k=>state.owned[k]>0).length}
