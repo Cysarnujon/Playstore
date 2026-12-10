@@ -331,3 +331,33 @@ Portanto, **criar uma conta ou entrar no jogo não gera automaticamente uma grav
 - Se irmãos e outros parentes poderão ser controlados por jogadores diferentes ou por personagens simulados.
 
 **Regra de planejamento:** não exigir outros jogadores para iniciar ou aproveitar o ATLAS na primeira versão. A integração familiar entre jogadores é uma expansão futura e deverá ser projetada sem comprometer o modo de vida individual.
+
+
+## 21. Realismo baseado em situações reais da vida — decisão do usuário
+
+**Decisão definida pelo usuário:** o jogo inteiro deverá ser baseado em casos e situações reais da vida. Esse princípio deve orientar todos os sistemas do ATLAS, e não apenas alguns eventos isolados.
+
+### Como aplicar esse princípio
+
+- **Nascimento e família:** situações familiares, gravidez planejada ou não planejada, cuidados, adoção, abandono, parentesco e responsabilidades inspirados em situações que acontecem na sociedade.
+- **Infância e crescimento:** desenvolvimento, escola, amizades, conflitos, bullying, aprendizado, responsabilidades e mudanças próprias de cada idade.
+- **Saúde e necessidades:** alimentação, sono, higiene, doenças, acidentes, prevenção, limitações e acesso a cuidados, respeitando idade, época e local.
+- **Relacionamentos:** amizade, namoro, casamento, separação, conflitos, reconciliação, parentalidade e convivência.
+- **Estudos e trabalho:** educação, escolhas profissionais, desemprego, oportunidades, dificuldades, renda e relações de trabalho.
+- **Economia e moradia:** orçamento, contas, consumo, dívidas, mudanças de residência, diferenças sociais e imprevistos.
+- **Sociedade e mundo:** leis, cultura, costumes, serviços públicos, tecnologia, acontecimentos históricos e condições de cada país e período.
+- **Envelhecimento e fim da vida:** mudanças físicas e sociais, aposentadoria, cuidados, perdas, morte e legado.
+
+### Regras de autenticidade
+
+1. Situações, personagens, instituições e consequências devem ser plausíveis e compatíveis com experiências documentadas da vida real.
+2. As decisões precisam considerar idade, saúde, família, renda, cultura, país, época, ambiente e condições sociais.
+3. O jogo não deve transformar assuntos sérios em consequências simplistas ou tratar toda situação como se tivesse uma única resposta.
+4. Casos reais usados como referência devem ser pesquisados e tratados com respeito à privacidade. Quando necessário, histórias deverão ser anonimizadas ou combinadas em cenários fictícios inspirados em padrões reais, sem expor pessoas identificáveis.
+5. O jogo poderá criar personagens e histórias fictícias, mas as situações e suas consequências devem manter fundamento na realidade.
+6. Quando houver diferenças entre países, culturas e períodos históricos, o jogo deverá representar essas diferenças em vez de aplicar regras atuais a todas as épocas.
+7. A simulação deve admitir incerteza, imprevistos e diferentes resultados; realismo não significa que todos os acontecimentos possam ser previstos ou controlados.
+
+**Orientação central:** ATLAS deverá funcionar como uma simulação de vidas humanas possíveis, inspirada em situações reais e sustentada por pesquisa. Não será apenas uma sequência de eventos aleatórios ou fantasiosos.
+
+**Ponto ainda a detalhar:** fontes de pesquisa, validação de casos, nível de profundidade e limites de representação de temas sensíveis serão definidos durante o planejamento de cada sistema.
