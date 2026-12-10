@@ -1073,3 +1073,23 @@ Atualizar a arquitetura técnica, o modelo de dados e os casos de uso para conte
 - testes de integração e E2E dos dois caminhos de interação.
 
 **Estado:** decisão de produto confirmada e registrada. Nenhuma dessas funcionalidades foi implementada ainda. A autorização continua limitada à documentação até aprovação específica da implementação.
+
+
+## 30. Modelo de dados e casos de uso do protótipo híbrido
+
+Foi criado o documento `docs/atlas/MODELO_DE_DADOS_E_CASOS_DE_USO.md` para detalhar a primeira fatia vertical com cartas interativas e mundo visual.
+
+O documento especifica:
+- entidades mínimas: World, Character, NeedState, CareRelationship, WorldLocation, WorldEvent, Memory, ScheduledEvent e SaveMetadata;
+- IDs estáveis, referências e invariantes entre entidades;
+- cartas e mundo visual como projeções da mesma fonte de verdade;
+- SelectionContext para preservar a seleção ao alternar de apresentação;
+- comandos e consultas separados;
+- casos de uso de criação do mundo, consulta de personagem, seleção no cenário, cuidado por carta ou mundo, avanço do relógio, salvamento/restauração e linha do tempo;
+- idempotência para impedir que uma ação seja executada duas vezes;
+- sequência de referência e matriz de testes de aceitação;
+- decisões ainda pendentes antes da implementação.
+
+**Princípio de validação:** para o mesmo estado inicial, comando e semente, iniciar uma ação pela carta ou pelo mundo deverá produzir o mesmo estado final. A coleção existente em `cartas/index.html` continua preservada e não será acoplada automaticamente.
+
+**Estado:** modelo de dados e casos de uso documentados. Nenhum código do simulador foi criado. Próxima etapa documental: fechar as decisões de produto que afetam relógio, controle e representação visual; depois apresentar escopo final do protótipo para autorização específica de implementação.
