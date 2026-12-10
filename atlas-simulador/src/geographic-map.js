@@ -10,6 +10,7 @@ const placeMarkers = new Map();
 const characterMarkers = new Map();
 let latestCharacters = [];
 let latestSimMinutes = 0;
+let mapRetryBound = false;
 
 function loadMapLibre() {
   if (window.maplibregl) return Promise.resolve(window.maplibregl);
@@ -146,6 +147,19 @@ export async function initializeAtlasMap(places = gamePlaces, selectedId = selec
   const container = document.getElementById("atlasRealMap");
   const status = document.getElementById("atlasMapStatus");
   const reload = document.getElementById("atlasMapCenter");
+  const retry = document.getElementById("atlasMapRetry");
+  if (retry && !mapRetryBound) {
+    mapRetryBound = true;
+    retry.addEventListener("click", () => {
+      if (mapInstance) mapInstance.remove();
+      mapInstance = null;
+      placeMarkers.clear();
+      characterMarkers.clear();
+      retry.hidden = true;
+      if (status) status.textContent = "Tentando carregar o mapa novamente…";
+      initializeAtlasMap(gamePlaces, selectedPlaceId, onPlaceSelect, latestCharacters, latestSimMinutes);
+    });
+  }
   if (!container) return;
   if (reload && !reload.dataset.bound) {
     reload.dataset.bound = "true";
@@ -175,6 +189,9 @@ export async function initializeAtlasMap(places = gamePlaces, selectedId = selec
     mapInstance = new maplibregl.Map({
       container, center: MAP_CENTER, zoom: MAP_ZOOM, minZoom: 3, maxZoom: 19,
       attributionControl: true,
+      maxTileCacheSize: 64,
+      refreshExpiredTiles: false,
+      fadeDuration: 0,
       style: {
         version: 8,
         sources: {
@@ -199,12 +216,17 @@ export async function initializeAtlasMap(places = gamePlaces, selectedId = selec
       renderGamePlaceMarkers(maplibregl);
       renderCharacterMarkers(maplibregl);
       if (status) status.textContent = "Mapa pronto. Toque nos locais para escolher um destino e enviar um personagem.";
+      if (retry) retry.hidden = true;
     });
     mapInstance.on("error", (event) => {
-      if (event?.error && status) status.textContent = "O mapa foi iniciado, mas houve falha ao carregar parte dos mapas. Verifique a conexão.";
+      if (event?.error && status) {
+        status.textContent = "Algumas partes do mapa não carregaram. Confira a internet e tente novamente.";
+        if (retry) retry.hidden = false;
+      }
     });
     requestAnimationFrame(() => mapInstance && mapInstance.resize());
   } catch (error) {
     if (status) status.textContent = error.message || "Não foi possível carregar o mapa. Verifique sua conexão e tente novamente.";
+    if (retry) retry.hidden = false;
   }
 }
