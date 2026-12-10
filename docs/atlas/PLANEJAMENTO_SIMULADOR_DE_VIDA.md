@@ -1131,3 +1131,16 @@ O primeiro mundo visual será 2D visto de cima (top-down), com foco em desempenh
 **Estado:** decisões de produto confirmadas e registradas. Elas orientam o planejamento e a arquitetura; não significam que relógio, controles ou mundo visual já estejam implementados.
 
 **Próxima etapa:** consolidar o escopo final e os critérios de aceitação do protótipo vertical para apresentar ao usuário antes de qualquer implementação. A autorização atual continua limitada à documentação.
+
+
+## 32. Escopo consolidado do primeiro protótipo — aguardando autorização
+
+Foi criado o documento `docs/atlas/ESCOPO_DO_PRIMEIRO_PROTOTIPO.md` para reunir, em uma única referência, a primeira fatia vertical do ATLAS.
+
+O escopo proposto contempla mundo local, cenário residencial pequeno, bebê e responsável NPC como cenário técnico, necessidades e cuidados mínimos, relógio controlável, eventos/memórias, persistência local, carta de personagem, mundo 2D top-down e linha do tempo. Cartas e cenário usam os mesmos IDs, comandos e fonte de verdade.
+
+Também foram delimitados os itens fora do protótipo: multiplayer, nuvem, simulação offline, mundo 3D/amplo, economia completa, empresas, construção avançada, população em grande escala, IA generativa autônoma e integração automática com `cartas/index.html`.
+
+O documento inclui critérios de aceitação, etapas propostas e decisões pendentes: escala e variação das necessidades, taxa de tempo real/simulado, subconjunto de necessidades, regras e duração dos cuidados, grade versus posicionamento livre, cenário inicial e calendário.
+
+**Estado:** escopo consolidado como proposta documental, não como autorização de código. A próxima ação é revisar as decisões pendentes e obter aprovação explícita do escopo. A coleção de cartas atual permanece independente e protegida.
