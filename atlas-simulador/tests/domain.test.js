@@ -1,0 +1,73 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  advanceWorld, createWorld, formatWorldClock, getBaby, getCaregiver,
+  performCare, realMillisecondsToSimMinutes
+} from "../src/domain.js";
+
+function deterministicIds() {
+  let counter = 0;
+  return () => "id-" + (++counter);
+}
+
+test("cria mundo com calendário Dia 1 às 08:00 e IDs distintos", () => {
+  const world = createWorld("Teste", deterministicIds(), 1000);
+  assert.equal(world.name, "Teste");
+  assert.equal(formatWorldClock(world.simMinutes).day, 1);
+  assert.equal(formatWorldClock(world.simMinutes).time, "08:00");
+  assert.equal(new Set(world.characters.map((item) => item.id)).size, 2);
+  assert.equal(world.characters.length, 2);
+});
+
+test("necessidades diminuem conforme o tempo simulado sem sair de 0 a 100", () => {
+  const world = createWorld("Teste", deterministicIds());
+  const baby = getBaby(world);
+  const updated = advanceWorld(world, 60);
+  const updatedBaby = getBaby(updated);
+  assert.equal(updatedBaby.needs.hunger, baby.needs.hunger - 3);
+  assert.equal(updatedBaby.needs.thirst, baby.needs.thirst - 4);
+  const critical = advanceWorld(updated, 5000);
+  Object.values(getBaby(critical).needs).forEach((value) => {
+    assert.ok(value >= 0 && value <= 100);
+  });
+});
+
+test("conversão automática respeita 1 minuto real para 10 minutos simulados", () => {
+  assert.equal(realMillisecondsToSimMinutes(60000, 10), 10);
+  assert.equal(realMillisecondsToSimMinutes(30000, 10), 5);
+});
+
+test("cuidado aplica duração, efeito e um único evento", () => {
+  const world = createWorld("Teste", deterministicIds());
+  const baby = getBaby(world);
+  const caregiver = getCaregiver(world, baby.id);
+  const result = performCare(world, "feed", "command-1", {
+    dependentId: baby.id, caregiverId: caregiver.id, idFactory: deterministicIds()
+  });
+  assert.equal(result.duplicate, false);
+  assert.equal(result.world.simMinutes, 20);
+  assert.ok(getBaby(result.world).needs.hunger > baby.needs.hunger);
+  assert.equal(result.world.events.filter((event) => event.type === "care_completed").length, 1);
+  const repeated = performCare(result.world, "feed", "command-1", {
+    dependentId: baby.id, caregiverId: caregiver.id
+  });
+  assert.equal(repeated.duplicate, true);
+  assert.equal(repeated.world.events.filter((event) => event.type === "care_completed").length, 1);
+});
+
+test("cuidado rejeita responsável ou local inválido sem alterar o mundo original", () => {
+  const world = createWorld("Teste", deterministicIds());
+  const baby = getBaby(world);
+  const caregiver = getCaregiver(world, baby.id);
+  caregiver.currentLocationId = "outro-local";
+  assert.throws(() => performCare(world, "feed", "command-2", {
+    dependentId: baby.id, caregiverId: caregiver.id
+  }), /mesmo local/);
+  assert.equal(world.simMinutes, 0);
+});
+
+test("relógio manual atravessa dias corretamente", () => {
+  const world = createWorld("Teste", deterministicIds());
+  const updated = advanceWorld(world, 16 * 60);
+  assert.deepEqual(formatWorldClock(updated.simMinutes), { day: 2, time: "00:00" });
+});

@@ -1,0 +1,338 @@
+import {
+  CARE_ACTIONS, NEEDS, advanceWorld, createWorld, formatWorldClock, getBaby,
+  getCaregiver, getCareOptions, performCare, realMillisecondsToSimMinutes, setClockRunning
+} from "./domain.js";
+import { hasSavedWorld, loadWorld, saveWorld } from "./persistence.js";
+
+const byId = (id) => document.getElementById(id);
+const state = { world: null, selectedId: null, activeTab: "worldPanel", lastTickAt: 0, lastSaveAt: 0, toastTimer: null };
+const startScreen = byId("startScreen");
+const gameScreen = byId("gameScreen");
+
+function notify(message) {
+  const toast = byId("toast");
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+}
+
+function setSaveStatus(message) {
+  byId("saveStatus").textContent = message;
+}
+
+async function persist() {
+  if (!state.world) return;
+  try {
+    state.world.savedAt = Date.now();
+    await saveWorld(state.world);
+    setSaveStatus("Salvo neste dispositivo");
+  } catch (error) {
+    setSaveStatus("Falha no salvamento");
+    notify(error.message);
+  }
+}
+
+function selectedCharacter() {
+  return state.world.characters.find((character) => character.id === state.selectedId) || getBaby(state.world);
+}
+
+function selectCharacter(characterId) {
+  const character = state.world.characters.find((item) => item.id === characterId);
+  if (!character) return;
+  state.selectedId = characterId;
+  render();
+}
+
+function activateTab(tabId) {
+  state.activeTab = tabId;
+  document.querySelectorAll(".tab-button").forEach((button) => button.classList.toggle("active", button.dataset.tab === tabId));
+  document.querySelectorAll(".tab-panel").forEach((panel) => {
+    const active = panel.id === tabId;
+    panel.hidden = !active;
+    panel.classList.toggle("active", active);
+  });
+}
+
+function createActionButtons(container, source) {
+  container.replaceChildren();
+  const baby = getBaby(state.world);
+  const options = getCareOptions(state.world, baby.id);
+  options.forEach((option) => {
+    const button = document.createElement("button");
+    button.className = "action-button";
+    button.type = "button";
+    button.textContent = option.label + " · " + option.duration + " min";
+    button.disabled = !option.enabled;
+    button.addEventListener("click", () => runCare(option.id, source));
+    container.append(button);
+  });
+}
+
+async function runCare(actionId, source) {
+  const baby = getBaby(state.world);
+  const caregiver = getCaregiver(state.world, baby.id);
+  try {
+    const result = performCare(state.world, actionId, "cmd-" + crypto.randomUUID(), {
+      dependentId: baby.id, caregiverId: caregiver.id
+    });
+    state.world = result.world;
+    state.lastTickAt = Date.now();
+    await persist();
+    render();
+    const label = CARE_ACTIONS[actionId].label.replace(/^[^ ]+ /, "");
+    notify(label + " concluído. As duas interfaces foram atualizadas.");
+  } catch (error) {
+    notify(error.message);
+  }
+}
+
+function renderScene() {
+  const grid = byId("worldGrid");
+  grid.replaceChildren();
+  const location = state.world.location;
+  const peopleByPosition = new Map();
+  state.world.characters.forEach((character) => {
+    peopleByPosition.set(character.position.x + "," + character.position.y, character);
+  });
+  for (let y = 0; y < location.height; y += 1) {
+    for (let x = 0; x < location.width; x += 1) {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "world-tile";
+      const person = peopleByPosition.get(x + "," + y);
+      if (person) {
+        tile.classList.add("person");
+        if (person.id === state.selectedId) tile.classList.add("selected");
+        tile.setAttribute("aria-label", "Selecionar " + person.displayName);
+        tile.textContent = person.characterKind === "player" ? "👶" : "🧑‍🍼";
+        const name = document.createElement("span");
+        name.className = "tile-name";
+        name.textContent = person.displayName;
+        tile.append(name);
+        tile.addEventListener("click", () => {
+          selectCharacter(person.id);
+          activateTab("worldPanel");
+        });
+      } else {
+        tile.setAttribute("aria-label", "Espaço da casa");
+        tile.disabled = true;
+      }
+      grid.append(tile);
+    }
+  }
+  const selected = selectedCharacter();
+  byId("selectionLabel").textContent = "Selecionado: " + selected.displayName;
+  byId("worldActionTitle").textContent = "Cuidar de " + getBaby(state.world).displayName;
+  createActionButtons(byId("worldActions"), "world");
+}
+
+function renderNeeds(character) {
+  const list = byId("needsList");
+  list.replaceChildren();
+  Object.entries(NEEDS).forEach(([key, config]) => {
+    const value = Math.round(character.needs[key]);
+    const row = document.createElement("div");
+    row.className = "need-row";
+    const label = document.createElement("span");
+    label.textContent = config.label;
+    const meter = document.createElement("div");
+    meter.className = "meter" + (value <= 20 ? " low" : "");
+    const fill = document.createElement("span");
+    fill.style.width = value + "%";
+    meter.append(fill);
+    const number = document.createElement("strong");
+    number.textContent = value + "%";
+    row.append(label, meter, number);
+    list.append(row);
+  });
+}
+
+function renderCharacter() {
+  const character = selectedCharacter();
+  const baby = getBaby(state.world);
+  const caregiver = getCaregiver(state.world, baby.id);
+  byId("characterAvatar").textContent = character.characterKind === "player" ? "👶" : "🧑‍🍼";
+  byId("characterName").textContent = character.displayName;
+  byId("characterMeta").textContent = character.lifeStage + (character.characterKind === "npc" ? " · responsável NPC" : " · personagem principal");
+  byId("characterLocation").textContent = "Local: " + state.world.location.name;
+  if (character.id === baby.id) {
+    renderNeeds(character);
+    byId("calmValue").textContent = Math.round(character.calm) + "%";
+    byId("calmBar").style.width = character.calm + "%";
+    createActionButtons(byId("cardActions"), "card");
+    byId("caregiverInfo").textContent = "Responsável: " + caregiver.displayName + ". As ações da carta e do mundo usam a mesma regra de cuidado.";
+  } else {
+    listCaregiverCard(character);
+  }
+}
+
+function listCaregiverCard(character) {
+  byId("needsList").replaceChildren();
+  const note = document.createElement("p");
+  note.className = "helper-text";
+  note.textContent = "Este personagem é o responsável pelos cuidados de Lia. No protótipo, ele está " + (character.available ? "disponível." : "indisponível.");
+  byId("needsList").append(note);
+  byId("calmValue").textContent = "—";
+  byId("calmBar").style.width = "0%";
+  byId("cardActions").replaceChildren();
+  byId("caregiverInfo").textContent = "Selecione Lia no mapa para consultar necessidades e ações de cuidado.";
+}
+
+function renderTimeline() {
+  const list = byId("timelineList");
+  list.replaceChildren();
+  const events = [...state.world.events].sort((a, b) => b.occurredAt - a.occurredAt);
+  if (!events.length) {
+    const empty = document.createElement("div");
+    empty.className = "timeline-empty";
+    empty.textContent = "Ainda não há acontecimentos registrados.";
+    list.append(empty);
+    return;
+  }
+  events.forEach((event) => {
+    const item = document.createElement("article");
+    item.className = "timeline-item";
+    const dot = document.createElement("i");
+    dot.className = "timeline-dot";
+    const content = document.createElement("div");
+    const clock = formatWorldClock(event.occurredAt);
+    const title = document.createElement("strong");
+    title.textContent = event.type === "world_created" ? "Início do mundo" : event.type === "care_completed" ? "Cuidado realizado" : "Necessidade em estado crítico";
+    const description = document.createElement("p");
+    description.textContent = "Dia " + clock.day + " · " + clock.time + " — " + event.summary;
+    content.append(title, description);
+    item.append(dot, content);
+    list.append(item);
+  });
+}
+
+function renderClock() {
+  const clock = formatWorldClock(state.world.simMinutes);
+  byId("dayLabel").textContent = "DIA " + clock.day;
+  byId("timeLabel").textContent = clock.time;
+  byId("clockStatus").textContent = state.world.clock.running ? "Em andamento" : "Pausado";
+  byId("clockToggle").textContent = state.world.clock.running ? "Pausar" : "Continuar";
+}
+
+function render() {
+  if (!state.world) return;
+  byId("worldTitle").textContent = state.world.name;
+  renderClock();
+  renderScene();
+  renderCharacter();
+  renderTimeline();
+  activateTab(state.activeTab);
+}
+
+async function openGame(world) {
+  state.world = world;
+  state.world.clock.running = false;
+  state.selectedId = getBaby(world).id;
+  state.lastTickAt = 0;
+  startScreen.hidden = true;
+  gameScreen.hidden = false;
+  await persist();
+  render();
+}
+
+async function createNewWorld() {
+  const existing = await loadWorld();
+  if (existing && !window.confirm("Criar outro mundo substituirá o único salvamento local atual. Deseja continuar?")) return;
+  const name = byId("worldName").value.trim() || "Meu primeiro mundo";
+  const world = createWorld(name);
+  await openGame(world);
+  state.world.clock.running = true;
+  state.lastTickAt = Date.now();
+  await persist();
+  render();
+  notify("Seu mundo foi criado. A simulação está em andamento.");
+}
+
+async function continueWorld() {
+  const world = await loadWorld();
+  if (!world) {
+    notify("Nenhum mundo salvo foi encontrado.");
+    return;
+  }
+  await openGame(world);
+  notify("Mundo restaurado. A simulação está pausada.");
+}
+
+function advanceManual(minutes) {
+  state.world = advanceWorld(state.world, minutes);
+  state.lastTickAt = Date.now();
+  persist();
+  render();
+  notify("O mundo avançou " + (minutes / 60) + (minutes === 60 ? " hora." : minutes === 360 ? " horas." : " dia."));
+}
+
+function toggleClock() {
+  const running = !state.world.clock.running;
+  state.world = setClockRunning(state.world, running);
+  state.lastTickAt = running ? Date.now() : 0;
+  persist();
+  renderClock();
+}
+
+function goToStart() {
+  state.world.clock.running = false;
+  persist();
+  state.world = null;
+  gameScreen.hidden = true;
+  startScreen.hidden = false;
+  refreshContinueButton();
+}
+
+async function refreshContinueButton() {
+  try {
+    byId("continueWorld").hidden = !(await hasSavedWorld());
+  } catch (error) {
+    byId("storageNotice").textContent = error.message;
+  }
+}
+
+function tick() {
+  if (!state.world || !state.world.clock.running || document.hidden) return;
+  const now = Date.now();
+  if (!state.lastTickAt) state.lastTickAt = now;
+  const elapsed = now - state.lastTickAt;
+  state.lastTickAt = now;
+  const simulatedMinutes = realMillisecondsToSimMinutes(elapsed, state.world.clock.realToSim);
+  if (simulatedMinutes > 0) {
+    state.world = advanceWorld(state.world, simulatedMinutes);
+    renderClock();
+    renderNeeds(getBaby(state.world));
+    if (now - state.lastSaveAt > 5000) {
+      state.lastSaveAt = now;
+      persist();
+    }
+  }
+}
+
+document.querySelectorAll(".tab-button").forEach((button) => {
+  button.addEventListener("click", () => activateTab(button.dataset.tab));
+});
+document.querySelectorAll(".time-button").forEach((button) => {
+  button.addEventListener("click", () => advanceManual(Number(button.dataset.minutes)));
+});
+byId("createWorld").addEventListener("click", () => createNewWorld().catch((error) => notify(error.message)));
+byId("continueWorld").addEventListener("click", () => continueWorld().catch((error) => notify(error.message)));
+byId("clockToggle").addEventListener("click", toggleClock);
+byId("backToStart").addEventListener("click", goToStart);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && state.world) {
+    state.world.clock.running = false;
+    state.lastTickAt = 0;
+    persist();
+    renderClock();
+  }
+});
+window.addEventListener("pagehide", () => {
+  if (state.world) {
+    state.world.clock.running = false;
+    persist();
+  }
+});
+setInterval(tick, 1000);
+refreshContinueButton();

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f5f2">
+  <meta name="description" content="ATLAS — protótipo de simulador de vida.">
+  <title>ATLAS — Simulador de Vida</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="startScreen" class="start-screen">
+      <div class="brand-mark">A</div>
+      <p class="eyebrow">SIMULADOR DE VIDA</p>
+      <h1>ATLAS</h1>
+      <p class="intro">Um pequeno mundo. Uma vida em movimento.</p>
+      <label class="field-label" for="worldName">Nome do mundo</label>
+      <input id="worldName" maxlength="40" value="Meu primeiro mundo" autocomplete="off">
+      <button id="createWorld" class="button button-primary">Criar primeiro mundo</button>
+      <button id="continueWorld" class="button button-secondary" hidden>Continuar mundo salvo</button>
+      <p id="storageNotice" class="notice">Seu mundo fica salvo neste dispositivo.</p>
+    </section>
+
+    <section id="gameScreen" class="game-screen" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SIMULADOR DE VIDA</p>
+          <h1>ATLAS</h1>
+        </div>
+        <div class="clock-card">
+          <span id="dayLabel" class="day-label">DIA 1</span>
+          <strong id="timeLabel">08:00</strong>
+          <span id="clockStatus" class="clock-status">Em andamento</span>
+        </div>
+      </header>
+
+      <section class="world-toolbar">
+        <div class="world-heading">
+          <div>
+            <p class="eyebrow">SEU MUNDO</p>
+            <h2 id="worldTitle">Meu primeiro mundo</h2>
+          </div>
+          <button id="clockToggle" class="button button-small button-secondary">Pausar</button>
+        </div>
+        <div class="time-controls" aria-label="Avanço manual do tempo">
+          <span>Avançar:</span>
+          <button class="time-button" data-minutes="60">1 hora</button>
+          <button class="time-button" data-minutes="360">6 horas</button>
+          <button class="time-button" data-minutes="1440">1 dia</button>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Áreas do jogo">
+        <button class="tab-button active" data-tab="worldPanel">Mundo</button>
+        <button class="tab-button" data-tab="characterPanel">Carta</button>
+        <button class="tab-button" data-tab="timelinePanel">Linha do tempo</button>
+      </nav>
+
+      <section id="worldPanel" class="tab-panel active">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">VISÃO TOP-DOWN</p>
+            <h2>Casa</h2>
+          </div>
+          <span class="small-muted">Toque em uma pessoa</span>
+        </div>
+        <div id="worldGrid" class="world-grid" aria-label="Mapa da casa"></div>
+        <div class="legend">
+          <span><i class="legend-dot baby-dot"></i> Bebê</span>
+          <span><i class="legend-dot caregiver-dot"></i> Responsável</span>
+          <span id="selectionLabel">Selecionado: bebê</span>
+        </div>
+        <div class="world-action-card">
+          <div>
+            <p class="eyebrow">AÇÕES NO MUNDO</p>
+            <h3 id="worldActionTitle">Cuidar do bebê</h3>
+          </div>
+          <div id="worldActions" class="action-grid"></div>
+        </div>
+      </section>
+
+      <section id="characterPanel" class="tab-panel" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CARTA DE PERSONAGEM</p>
+            <h2>Ficha da pessoa</h2>
+          </div>
+          <span class="small-muted">Dados da simulação</span>
+        </div>
+        <article class="character-card">
+          <div class="character-identity">
+            <div id="characterAvatar" class="avatar">👶</div>
+            <div>
+              <h3 id="characterName">Bebê</h3>
+              <p id="characterMeta">Personagem dependente</p>
+              <p id="characterLocation" class="small-muted">Casa</p>
+            </div>
+          </div>
+          <div id="needsList" class="needs-list"></div>
+          <div class="calm-row">
+            <span>Tranquilidade</span>
+            <strong id="calmValue">80%</strong>
+          </div>
+          <div class="meter"><span id="calmBar"></span></div>
+          <div class="card-divider"></div>
+          <p class="eyebrow">AÇÕES DE CUIDADO</p>
+          <div id="cardActions" class="action-grid"></div>
+          <p id="caregiverInfo" class="helper-text"></p>
+        </article>
+      </section>
+
+      <section id="timelinePanel" class="tab-panel" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HISTÓRICO DO MUNDO</p>
+            <h2>Linha do tempo</h2>
+          </div>
+          <span class="small-muted">Mais recentes primeiro</span>
+        </div>
+        <div id="timelineList" class="timeline-list"></div>
+      </section>
+
+      <footer class="game-footer">
+        <span id="saveStatus">Salvamento local ativo</span>
+        <button id="backToStart" class="text-button">Sair para início</button>
+      </footer>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

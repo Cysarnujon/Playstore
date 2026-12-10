@@ -1,0 +1,11 @@
+{
+  "name": "atlas-life-simulator-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-check.js",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run build && npm test"
+  }
+}

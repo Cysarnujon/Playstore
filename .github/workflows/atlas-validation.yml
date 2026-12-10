@@ -1,0 +1,34 @@
+name: ATLAS validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "atlas-simulador/**"
+      - ".github/workflows/atlas-validation.yml"
+  pull_request:
+    paths:
+      - "atlas-simulador/**"
+      - ".github/workflows/atlas-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: atlas-simulador
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify static application
+        run: npm run build
+      - name: Run domain tests
+        run: npm test
