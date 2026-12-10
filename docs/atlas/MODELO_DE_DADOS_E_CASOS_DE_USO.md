@@ -504,3 +504,26 @@ A política de pausa ao fechar o aplicativo e a interação por cartas + mundo v
 - Este documento detalha entidades, invariantes, comandos, consultas, casos de uso e testes do primeiro protótipo híbrido.
 
 **Estado final:** especificação documental do primeiro protótipo preparada. Nenhum código foi criado e a coleção de cartas existente não foi alterada.
+
+## 15. Parâmetros aprovados e invariantes do protótipo
+
+Configurações aprovadas em 10/12/2026:
+
+- Necessidades usam valor inteiro de 0 a 100, em que 100 significa plenamente satisfeita e 0 significa crítica.
+- O conjunto inicial é fome, sede, sono e higiene.
+- O relógio automático converte 1 minuto real em 10 minutos simulados, apenas durante sessão aberta e não pausada.
+- O calendário começa no Dia 1 às 08:00.
+- O espaço é uma grade 2D top-down; posições devem ser validadas contra limites e ocupação.
+- O cenário técnico inicial contém um bebê e um responsável NPC, sem impor essa idade como regra das partidas futuras.
+- Ações iniciais: alimentar, oferecer água, dar banho, colocar para dormir e confortar. Cada ação terá duração, condições e efeitos declarados e testados; os valores numéricos serão definidos na especificação de implementação.
+
+### Invariantes adicionais
+
+1. Necessidades nunca podem sair do intervalo 0–100.
+2. O avanço automático só ocorre com sessão ativa e relógio não pausado.
+3. O tempo simulado inicia em Dia 1, 08:00 e não depende do relógio civil do dispositivo.
+4. A mesma ação de cuidado executada pela carta ou pelo cenário deve produzir o mesmo resultado para o mesmo estado e parâmetros.
+5. O posicionamento em grade não pode permitir sobreposição de entidades quando a regra de ocupação impedir.
+6. O cenário bebê + responsável é fixture de teste/protótipo, não uma restrição permanente do modelo Character.
+
+A aparência artística detalhada continua aberta. Estes parâmetros substituem as pendências equivalentes da seção 13. A implementação segue não autorizada até aprovação explícita separada.
