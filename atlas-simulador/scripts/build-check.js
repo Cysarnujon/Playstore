@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const required = [
-  "index.html", "styles.css", "src/main.js", "src/domain.js", "src/persistence.js",
+  "index.html", "styles.css", "src/main.js", "src/geographic-map.js", "src/domain.js", "src/persistence.js",
   "tests/domain.test.js"
 ];
 const missing = required.filter((file) => !fs.existsSync(path.join(root, file)));
@@ -13,7 +13,7 @@ if (missing.length) {
   console.error("Arquivos obrigatórios ausentes:", missing.join(", "));
   process.exit(1);
 }
-const scripts = ["src/main.js", "src/domain.js", "src/persistence.js", "tests/domain.test.js"];
+const scripts = ["src/main.js", "src/geographic-map.js", "src/domain.js", "src/persistence.js", "tests/domain.test.js"];
 for (const script of scripts) {
   const result = spawnSync(process.execPath, ["--check", path.join(root, script)], { encoding: "utf8" });
   if (result.status !== 0) {
