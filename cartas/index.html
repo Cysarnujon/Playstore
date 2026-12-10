@@ -56,11 +56,11 @@
 </header>
 <main>
 <section id="home">
-  <div class="hero"><div class="eyebrow">Sua jornada começa aqui</div><h2>Um universo<br>para descobrir.</h2><p>Explore 31 coleções de criaturas, mitologias, natureza, festas e símbolos. Todas as cartas estão disponíveis desde o início. Cada carta descoberta passa a fazer parte do seu álbum.</p></div>
+  <div class="hero"><div class="eyebrow">Sua jornada começa aqui</div><h2>Um universo<br>para descobrir.</h2><p>Explore 47 coleções de criaturas, mitologias, natureza, festas e símbolos. Todas as cartas estão disponíveis desde o início. Cada carta descoberta passa a fazer parte do seu álbum.</p></div>
   <div class="stats">
     <div class="stat"><strong id="uniqueCount">0</strong><span>Cartas descobertas</span></div>
     <div class="stat"><strong id="percentCount">0%</strong><span>Álbum completo</span></div>
-    <div class="stat"><strong id="availableCount">317</strong><span>Cartas disponíveis</span></div>
+    <div class="stat"><strong id="availableCount">401</strong><span>Cartas disponíveis</span></div>
   </div>
   <div class="section-head"><div><h3>Escolha um baralho</h3><p>Entre em uma coleção para ver suas cartas.</p></div></div>
   <div class="deck-grid" id="deckGrid"></div>
@@ -356,14 +356,18 @@ const deckData = [
 ["Ilha de Hy-Brasil","🏝️","Ilha fantasma que aparece em antigas tradições e mapas irlandeses."],
 ["Cidade de Ys","🌊","Cidade lendária da Bretanha francesa, associada a uma inundação."],
 ["Triângulo das Bermudas","🧭","Região do Atlântico cercada por relatos populares de desaparecimentos misteriosos."]
-]}
+]},
+{id:"plants",name:"Plantas Fantásticas",short:"Plantas",symbol:"🌿",bg:"linear-gradient(135deg,#174b35,#7ca65b)",cards:[["Mandrágora","🌱","Planta lendária de raízes humanoides, associada a antigas lendas e mistérios."],["Árvore da Vida","🌳","Árvore mítica que representa a ligação entre todos os mundos e formas de vida."],["Flor de Lótus","🪷","Flor sagrada que simboliza renascimento, pureza e iluminação."]]},
+{id:"desert",name:"Criaturas do Deserto",short:"Deserto",symbol:"🏜️",bg:"linear-gradient(135deg,#70421f,#d5a04d)",cards:[["Escorpião Gigante","🦂","Criatura colossal das dunas, temida por sua força e ferrão lendário."],["Djinn","🧞","Espírito sobrenatural das tradições do Oriente Médio, ligado aos desejos e aos mistérios."],["Serpente do Deserto","🐍","Serpente mítica que se oculta sob as areias e protege segredos ancestrais."]]},
+{id:"spells",name:"Magias e Feitiços",short:"Magias",symbol:"✨",bg:"linear-gradient(135deg,#34245f,#9564b8)",cards:[["Teleporte","🌀","Poder de atravessar o espaço e surgir instantaneamente em outro lugar."],["Invisibilidade","👻","Feitiço que oculta o corpo e permite mover-se sem ser visto."],["Transformação","🪄","Magia capaz de alterar a aparência ou a forma de seres e objetos."]]},
+{id:"cosmicmonsters",name:"Monstros Cósmicos",short:"Cósmicos",symbol:"🌌",bg:"linear-gradient(135deg,#171d49,#5b4a91)",cards:[["Devorador de Mundos","🌑","Entidade colossal que consome planetas e ameaça sistemas inteiros."],["Titã Estelar","🌠","Gigante ancestral nascido entre estrelas, portador de energia cósmica."],["Guardião Galáctico","🛡️","Protetor lendário das fronteiras da galáxia e do equilíbrio universal."]]}
 ];
 const rarities=["Comum","Rara","Épica","Lendária","Mítica"];
 const rarityFor=(i)=>i===11?"Mítica":i===9?"Lendária":i===7?"Épica":i===4?"Rara":"Comum";
 const allCards=deckData.flatMap(d=>d.cards.map((c,i)=>({id:d.id+"-"+i,deckId:d.id,index:i+1,name:c[0],symbol:c[1],description:c[2],kind:c[3]||"",rarity:rarityFor(i)})));
 let state=loadState(),currentDeck=null;
 allCards.forEach(c=>{state.owned[c.id]=Math.max(1,state.owned[c.id]||0)});
-const palettes={zodiac:["#282b65","#7753a0"],greek:["#6a482d","#b8874c"],egypt:["#68431c","#bd8b34"],norse:["#1e4058","#5c8795"],orixas:["#205348","#a18a45"],celestial:["#292c50","#854b68"],beasts:["#512b35","#aa5c37"],others:["#34445c","#9872a8"],africa:["#70431f","#d49b45"],amazon:["#124b3b","#4b9562"],pets:["#70445e","#c58a9e"],biomes:["#42523a","#a58a52"],sea:["#123e66","#2c9ab0"],snow:["#344e70","#a9c9dc"],felines:["#5a3430","#bd8050"],birds:["#315b55","#8ab18b"],fish:["#174c68","#40a5ad"],ancient:["#55402c","#b68b52"],warriors:["#3d3444","#98745b"],weapons:["#493b32","#a77b4e"],heroes:["#4b3b2b","#b18b52"],mysteryplaces:["#263c50","#637e91"],professions:["#254b5b","#548d91"],mystic:["#382b61","#8865a8"],brazilmyth:["#174b38","#7b9a50"],seamyth:["#123c59","#268caa"],robots:["#303d50","#64899b"],space:["#171e49","#555e9a"],emotions:["#65364e","#c47b79"],instruments:["#4c315e","#a16a85"]};
+const palettes={plants:["#174b35","#7ca65b"],desert:["#70421f","#d5a04d"],spells:["#34245f","#9564b8"],cosmicmonsters:["#171d49","#5b4a91"],zodiac:["#282b65","#7753a0"],greek:["#6a482d","#b8874c"],egypt:["#68431c","#bd8b34"],norse:["#1e4058","#5c8795"],orixas:["#205348","#a18a45"],celestial:["#292c50","#854b68"],beasts:["#512b35","#aa5c37"],others:["#34445c","#9872a8"],africa:["#70431f","#d49b45"],amazon:["#124b3b","#4b9562"],pets:["#70445e","#c58a9e"],biomes:["#42523a","#a58a52"],sea:["#123e66","#2c9ab0"],snow:["#344e70","#a9c9dc"],felines:["#5a3430","#bd8050"],birds:["#315b55","#8ab18b"],fish:["#174c68","#40a5ad"],ancient:["#55402c","#b68b52"],warriors:["#3d3444","#98745b"],weapons:["#493b32","#a77b4e"],heroes:["#4b3b2b","#b18b52"],mysteryplaces:["#263c50","#637e91"],professions:["#254b5b","#548d91"],mystic:["#382b61","#8865a8"],brazilmyth:["#174b38","#7b9a50"],seamyth:["#123c59","#268caa"],robots:["#303d50","#64899b"],space:["#171e49","#555e9a"],emotions:["#65364e","#c47b79"],instruments:["#4c315e","#a16a85"]};
 function loadState(){try{return JSON.parse(localStorage.getItem("atlas-cards-v1"))||{owned:{},packs:0}}catch(e){return{owned:{},packs:0}}}
 function saveState(){localStorage.setItem("atlas-cards-v1",JSON.stringify(state));updateStats()}
 function ownedCount(){return Object.keys(state.owned).filter(k=>state.owned[k]>0).length}
