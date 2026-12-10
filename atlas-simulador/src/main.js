@@ -1,6 +1,6 @@
 import {
-  CARE_ACTIONS, NEEDS, advanceWorld, createWorld, formatWorldClock, getBaby,
-  getCaregiver, getCareOptions, performCare, realMillisecondsToSimMinutes, setClockRunning
+  ACTIVITIES, CARE_ACTIONS, NEEDS, advanceWorld, createWorld, formatWorldClock, getActivityOptions, getBaby,
+  getCaregiver, getCareOptions, moveCharacter, performActivity, performCare, realMillisecondsToSimMinutes, setClockRunning
 } from "./domain.js";
 import { hasSavedWorld, loadWorld, saveWorld } from "./persistence.js";
 
@@ -87,6 +87,45 @@ async function runCare(actionId, source) {
   }
 }
 
+function runMovement(dx, dy) {
+  const character = selectedCharacter();
+  try {
+    const result = moveCharacter(state.world, character.id, dx, dy, "move-" + crypto.randomUUID());
+    state.world = result.world;
+    persist();
+    render();
+  } catch (error) { notify(error.message); }
+}
+
+function runActivity(activityId) {
+  const character = selectedCharacter();
+  try {
+    const result = performActivity(state.world, character.id, activityId, "activity-" + crypto.randomUUID());
+    state.world = result.world;
+    state.lastTickAt = Date.now();
+    persist();
+    render();
+    notify(character.displayName + " concluiu: " + ACTIVITIES[activityId].label.replace(/^[^ ]+ /, "") + ".");
+  } catch (error) { notify(error.message); }
+}
+
+function createActivityButtons() {
+  const container = byId("characterActivities");
+  container.replaceChildren();
+  const character = selectedCharacter();
+  const options = getActivityOptions(state.world, character.id);
+  options.forEach((option) => {
+    const button = document.createElement("button");
+    button.className = "action-button";
+    button.type = "button";
+    button.textContent = option.label + " · " + option.duration + " min";
+    button.disabled = !option.enabled;
+    button.addEventListener("click", () => runActivity(option.id));
+    container.append(button);
+  });
+  byId("activityCard").hidden = options.length === 0;
+}
+
 function renderScene() {
   const grid = byId("worldGrid");
   grid.replaceChildren();
@@ -136,6 +175,9 @@ function renderScene() {
   byId("selectionLabel").textContent = "Selecionado: " + selected.displayName;
   byId("worldActionTitle").textContent = "Cuidar de " + getBaby(state.world).displayName;
   createActionButtons(byId("worldActions"), "world");
+  createActivityButtons();
+  byId("moveCharacterName").textContent = "Mover " + selected.displayName;
+  document.querySelectorAll("[data-move]").forEach((button) => { button.disabled = Boolean(selected.activity); });
 }
 
 function renderNeeds(character) {
@@ -166,7 +208,7 @@ function renderCharacter() {
   byId("characterAvatar").textContent = character.characterKind === "player" ? "👶" : "🧑‍🍼";
   byId("characterName").textContent = character.displayName;
   byId("characterMeta").textContent = character.lifeStage + (character.characterKind === "npc" ? " · responsável NPC" : " · personagem principal");
-  byId("characterLocation").textContent = "Local: " + state.world.location.name;
+  byId("characterLocation").textContent = "Local: " + state.world.location.name + " · " + (character.status || "disponível");
   if (character.id === baby.id) {
     renderNeeds(character);
     byId("calmValue").textContent = Math.round(character.calm) + "%";
@@ -324,6 +366,9 @@ function tick() {
 
 document.querySelectorAll(".tab-button").forEach((button) => {
   button.addEventListener("click", () => activateTab(button.dataset.tab));
+});
+document.querySelectorAll("[data-move]").forEach((button) => {
+  button.addEventListener("click", () => runMovement(Number(button.dataset.dx), Number(button.dataset.dy)));
 });
 document.querySelectorAll(".time-button").forEach((button) => {
   button.addEventListener("click", () => advanceManual(Number(button.dataset.minutes)));
