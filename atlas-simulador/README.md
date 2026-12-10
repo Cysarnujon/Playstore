@@ -37,3 +37,10 @@ O comando executa a verificação estática e os testes automatizados do domíni
 - O salvamento é local ao navegador/dispositivo via IndexedDB; não há nuvem ou sincronização entre aparelhos.
 
 Os efeitos e taxas são parâmetros iniciais de protótipo e poderão ser balanceados após testes.
+
+
+## Estado atual — movimentação e atividades
+
+A primeira etapa de movimentação e atividades foi integrada ao protótipo. O personagem selecionado pode caminhar um quadrado por vez; obstáculos, limites e ocupação são validados no domínio. Alex pode descansar, preparar alimento, arrumar a casa e brincar com Lia. Quando uma necessidade de Lia chega a 30 ou menos, Alex procura um caminho livre até ela e presta cuidado ao alcançar uma posição adjacente. Movimentos, atividades e cuidados autônomos geram eventos e são salvos no mundo.
+
+**Limites:** ainda não há animação contínua, agenda diária ou rotinas completas para vários NPCs. Próxima etapa: horários, destinos, interesses e atividades com duração/progresso mais ricos.
