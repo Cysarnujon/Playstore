@@ -314,6 +314,48 @@ const deckData = [
 ["Violino","🎻","Instrumento de cordas friccionadas, conhecido por seu som expressivo."],
 ["Piano","🎹","Instrumento de teclas que produz som por meio de martelos que atingem cordas."],
 ["Bateria","🥁","Conjunto de instrumentos de percussão usado para criar ritmos e marcações."]
+]},
+{id:"weapons",name:"Armas Lendárias",short:"Armas",symbol:"⚔️",bg:"linear-gradient(135deg,#493b32,#a77b4e)",cards:[
+["Excalibur","🗡️","Espada lendária do rei Artur, símbolo de legitimidade e poder."],
+["Mjölnir","🔨","Martelo de Thor, associado ao trovão e à proteção."],
+["Gungnir","🔱","Lança de Odin, conhecida por sua precisão infalível."],
+["Durandal","⚔️","Espada lendária de Rolando, herói das canções medievais."],
+["Kusanagi","🗡️","Espada lendária japonesa ligada à tradição imperial."],
+["Gram","⚔️","Espada da tradição nórdica associada ao herói Sigurd."],
+["Gáe Bolg","🔱","Lança lendária do herói irlandês Cú Chulainn."],
+["Égide","🛡️","Escudo protetor da mitologia grega, associado a Atena e Zeus."],
+["Tridente de Poseidon","🔱","Arma divina que representa o domínio de Poseidon sobre os mares."],
+["Vajra","⚡","Arma ritual e simbólica associada ao raio nas tradições indianas."],
+["Lança de Longino","🗡️","Relíquia lendária da tradição cristã, conhecida como lança do destino."],
+["Arco de Arjuna","🏹","Arco divino da tradição hindu, associado ao herói Arjuna."]
+]},
+{id:"heroes",name:"Heróis e Lendas",short:"Heróis",symbol:"🛡️",bg:"linear-gradient(135deg,#4b3b2b,#b18b52)",cards:[
+["Hércules","💪","Herói da mitologia grega conhecido por realizar doze trabalhos extraordinários."],
+["Aquiles","🛡️","Guerreiro grego da Guerra de Troia, célebre por sua força e bravura."],
+["Beowulf","⚔️","Herói do poema épico anglo-saxão que enfrenta monstros e dragões."],
+["Perseu","🗡️","Herói grego que derrotou a Medusa e salvou Andrômeda."],
+["Teseu","🏛️","Herói ateniense conhecido por enfrentar o Minotauro no labirinto."],
+["Jasão","⛵","Líder dos argonautas em busca do lendário Velocino de Ouro."],
+["Atalanta","🏹","Heroína grega famosa por sua velocidade e habilidade na caça."],
+["Gilgamesh","👑","Rei e herói da antiga epopeia mesopotâmica."],
+["Enkidu","🦁","Companheiro de Gilgamesh na antiga epopeia mesopotâmica."],
+["Robin Hood","🏹","Herói lendário inglês associado à defesa dos pobres e oprimidos."],
+["Rei Arthur","👑","Rei lendário da Bretanha, ligado à Távola Redonda."],
+["Joana d'Arc","⚜️","Figura histórica francesa lembrada por sua liderança durante a Guerra dos Cem Anos."]
+]},
+{id:"mysteryplaces",name:"Lugares Misteriosos",short:"Mistérios",symbol:"🗺️",bg:"linear-gradient(135deg,#263c50,#637e91)",cards:[
+["Atlântida","🌊","Civilização insular lendária descrita nos diálogos de Platão."],
+["El Dorado","🏙️","Lenda de uma cidade ou reino de riquezas extraordinárias na América do Sul."],
+["Avalon","🏝️","Ilha mítica associada às histórias do rei Artur."],
+["Shangri-La","🏔️","Paraíso escondido descrito na literatura como lugar de paz e longevidade."],
+["Agartha","🕳️","Reino subterrâneo lendário presente em narrativas esotéricas."],
+["Shambhala","🏯","Reino sagrado mencionado em tradições budistas tibetanas."],
+["Hiperbórea","❄️","Terra mítica situada no extremo norte em relatos da Antiguidade."],
+["Camelot","🏰","Castelo e corte lendários associados ao rei Artur."],
+["R'lyeh","🗿","Cidade submersa fictícia criada na literatura de H. P. Lovecraft."],
+["Ilha de Hy-Brasil","🏝️","Ilha fantasma que aparece em antigas tradições e mapas irlandeses."],
+["Cidade de Ys","🌊","Cidade lendária da Bretanha francesa, associada a uma inundação."],
+["Triângulo das Bermudas","🧭","Região do Atlântico cercada por relatos populares de desaparecimentos misteriosos."]
 ]}
 ];
 const rarities=["Comum","Rara","Épica","Lendária","Mítica"];
@@ -321,7 +363,7 @@ const rarityFor=(i)=>i===11?"Mítica":i===9?"Lendária":i===7?"Épica":i===4?"Ra
 const allCards=deckData.flatMap(d=>d.cards.map((c,i)=>({id:d.id+"-"+i,deckId:d.id,index:i+1,name:c[0],symbol:c[1],description:c[2],kind:c[3]||"",rarity:rarityFor(i)})));
 let state=loadState(),currentDeck=null;
 allCards.forEach(c=>{state.owned[c.id]=Math.max(1,state.owned[c.id]||0)});
-const palettes={zodiac:["#282b65","#7753a0"],greek:["#6a482d","#b8874c"],egypt:["#68431c","#bd8b34"],norse:["#1e4058","#5c8795"],orixas:["#205348","#a18a45"],celestial:["#292c50","#854b68"],beasts:["#512b35","#aa5c37"],others:["#34445c","#9872a8"],africa:["#70431f","#d49b45"],amazon:["#124b3b","#4b9562"],pets:["#70445e","#c58a9e"],biomes:["#42523a","#a58a52"],sea:["#123e66","#2c9ab0"],snow:["#344e70","#a9c9dc"],felines:["#5a3430","#bd8050"],birds:["#315b55","#8ab18b"],fish:["#174c68","#40a5ad"],ancient:["#55402c","#b68b52"],warriors:["#3d3444","#98745b"],professions:["#254b5b","#548d91"],mystic:["#382b61","#8865a8"],brazilmyth:["#174b38","#7b9a50"],seamyth:["#123c59","#268caa"],robots:["#303d50","#64899b"],space:["#171e49","#555e9a"],emotions:["#65364e","#c47b79"],instruments:["#4c315e","#a16a85"]};
+const palettes={zodiac:["#282b65","#7753a0"],greek:["#6a482d","#b8874c"],egypt:["#68431c","#bd8b34"],norse:["#1e4058","#5c8795"],orixas:["#205348","#a18a45"],celestial:["#292c50","#854b68"],beasts:["#512b35","#aa5c37"],others:["#34445c","#9872a8"],africa:["#70431f","#d49b45"],amazon:["#124b3b","#4b9562"],pets:["#70445e","#c58a9e"],biomes:["#42523a","#a58a52"],sea:["#123e66","#2c9ab0"],snow:["#344e70","#a9c9dc"],felines:["#5a3430","#bd8050"],birds:["#315b55","#8ab18b"],fish:["#174c68","#40a5ad"],ancient:["#55402c","#b68b52"],warriors:["#3d3444","#98745b"],weapons:["#493b32","#a77b4e"],heroes:["#4b3b2b","#b18b52"],mysteryplaces:["#263c50","#637e91"],professions:["#254b5b","#548d91"],mystic:["#382b61","#8865a8"],brazilmyth:["#174b38","#7b9a50"],seamyth:["#123c59","#268caa"],robots:["#303d50","#64899b"],space:["#171e49","#555e9a"],emotions:["#65364e","#c47b79"],instruments:["#4c315e","#a16a85"]};
 function loadState(){try{return JSON.parse(localStorage.getItem("atlas-cards-v1"))||{owned:{},packs:0}}catch(e){return{owned:{},packs:0}}}
 function saveState(){localStorage.setItem("atlas-cards-v1",JSON.stringify(state));updateStats()}
 function ownedCount(){return Object.keys(state.owned).filter(k=>state.owned[k]>0).length}
