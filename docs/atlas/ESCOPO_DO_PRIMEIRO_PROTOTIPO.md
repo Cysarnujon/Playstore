@@ -241,3 +241,8 @@ A implementação deve continuar na branch main, preservando os projetos existen
 Primeira entrega: movimentação manual por passos em grade, bloqueio de células ocupadas/obstáculos, atividades básicas do responsável NPC e rotina autônoma para atender necessidades críticas do bebê.
 
 Critérios de aceitação: movimento válido altera posição uma vez; movimento inválido preserva o estado; atividade registra evento; brincar exige proximidade e altera tranquilidade; quando uma necessidade chega a 30 ou menos, o NPC encontra rota livre, aproxima-se e atende a necessidade mais urgente respeitando intervalo; eventos permanecem após salvar/restaurar.
+
+
+### Resultados observáveis das atividades
+
+Descansar recupera energia do responsável; preparar alimento incrementa o estoque; arrumar aumenta a limpeza; brincar aumenta a tranquilidade do bebê. A ficha deve exibir os indicadores e a linha do tempo deve identificar os eventos com categorias próprias.
