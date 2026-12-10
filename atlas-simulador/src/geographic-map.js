@@ -1,33 +1,102 @@
-const GOOGLE_MAP_EMBED = "https://www.google.com/maps?q=Joa%C3%A7aba%2C%20SC%20e%20Herval%20d%27Oeste%2C%20SC&z=14&output=embed";
+const MAP_CENTER = [-51.50, -27.17];
+const MAP_ZOOM = 13;
+const MAPLIBRE_VERSION = "4.7.1";
+let mapInstance = null;
+let loadingPromise = null;
 
-export function initializeAtlasMap() {
+function loadMapLibre() {
+  if (window.maplibregl) return Promise.resolve(window.maplibregl);
+  if (loadingPromise) return loadingPromise;
+
+  loadingPromise = new Promise((resolve, reject) => {
+    const cssHref = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.css`;
+    if (!document.querySelector('link[data-atlas-maplibre]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = cssHref;
+      link.dataset.atlasMaplibre = "true";
+      document.head.append(link);
+    }
+
+    const script = document.createElement("script");
+    script.src = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.js`;
+    script.async = true;
+    script.onload = () => window.maplibregl
+      ? resolve(window.maplibregl)
+      : reject(new Error("A biblioteca MapLibre não ficou disponível."));
+    script.onerror = () => reject(new Error("Não foi possível baixar o MapLibre. Verifique sua conexão."));
+    document.head.append(script);
+  }).catch((error) => {
+    loadingPromise = null;
+    throw error;
+  });
+
+  return loadingPromise;
+}
+
+export async function initializeAtlasMap() {
   const container = document.getElementById("atlasRealMap");
   const status = document.getElementById("atlasMapStatus");
+  const reload = document.getElementById("atlasMapCenter");
+  const threeD = document.getElementById("atlasMap3d");
   if (!container) return;
 
-  if (!container.querySelector("iframe")) {
-    const frame = document.createElement("iframe");
-    frame.title = "Google Maps — Joaçaba e Herval d’Oeste, Santa Catarina";
-    frame.src = GOOGLE_MAP_EMBED;
-    frame.loading = "lazy";
-    frame.referrerPolicy = "no-referrer-when-downgrade";
-    frame.allowFullscreen = true;
-    frame.setAttribute("aria-label", frame.title);
-    container.replaceChildren(frame);
-    if (status) status.textContent = "Google Maps carregado. Use os controles do próprio mapa para mover e aproximar.";
-  }
-
-  const reload = document.getElementById("atlasMapCenter");
   if (reload && !reload.dataset.bound) {
     reload.dataset.bound = "true";
-    reload.textContent = "Recarregar Google Maps";
+    reload.textContent = "Recentrar mapa";
     reload.addEventListener("click", () => {
-      const frame = container.querySelector("iframe");
-      if (frame) frame.src = GOOGLE_MAP_EMBED;
-      if (status) status.textContent = "Google Maps recarregado.";
+      if (mapInstance) {
+        mapInstance.resize();
+        mapInstance.flyTo({ center: MAP_CENTER, zoom: MAP_ZOOM });
+        if (status) status.textContent = "Mapa recentralizado em Joaçaba e Herval d’Oeste.";
+      }
     });
   }
-
-  const threeD = document.getElementById("atlasMap3d");
   if (threeD) threeD.hidden = true;
+
+  if (mapInstance) {
+    requestAnimationFrame(() => mapInstance && mapInstance.resize());
+    return;
+  }
+
+  if (status) status.textContent = "Carregando mapa interativo…";
+  try {
+    const maplibregl = await loadMapLibre();
+    if (!document.getElementById("atlasRealMap")) return;
+    if (mapInstance) return;
+
+    mapInstance = new maplibregl.Map({
+      container,
+      center: MAP_CENTER,
+      zoom: MAP_ZOOM,
+      minZoom: 3,
+      maxZoom: 19,
+      attributionControl: true,
+      style: {
+        version: 8,
+        sources: {
+          openstreetmap: {
+            type: "raster",
+            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+            tileSize: 256,
+            maxzoom: 19,
+            attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+          }
+        },
+        layers: [{ id: "openstreetmap", type: "raster", source: "openstreetmap" }]
+      }
+    });
+
+    mapInstance.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
+    mapInstance.on("load", () => {
+      mapInstance.resize();
+      if (status) status.textContent = "Mapa interativo pronto. Arraste para mover e use os botões ou dois dedos para aproximar.";
+    });
+    mapInstance.on("error", (event) => {
+      if (event?.error && status) status.textContent = "O mapa foi iniciado, mas houve uma falha ao carregar parte dos mapas. Verifique a conexão.";
+    });
+    requestAnimationFrame(() => mapInstance && mapInstance.resize());
+  } catch (error) {
+    if (status) status.textContent = error.message || "Não foi possível carregar o mapa. Verifique sua conexão e tente novamente.";
+  }
 }
