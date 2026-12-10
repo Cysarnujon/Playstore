@@ -584,3 +584,17 @@ Requisitos arquiteturais centrais:
 A taxa de avanço automático, as regras detalhadas de necessidades/cuidados, a escala de necessidades, o calendário inicial e a representação espacial (grade ou livre) continuam como decisões de produto a fechar antes de implementar os comportamentos correspondentes.
 
 **Estado:** escopo documentado para aprovação. Nenhum código foi implementado ou autorizado por esta atualização.
+
+## 25. Parâmetros de produto aprovados para o protótipo
+
+Os seguintes parâmetros foram aprovados em 10/12/2026 e passam a orientar os contratos de domínio, os casos de uso e os testes:
+
+- **NeedValue:** inteiro de 0 a 100; 100 = plenamente satisfeita; 0 = crítica. A direção de variação e os limites devem ser validados pelo domínio.
+- **Relógio automático:** fator inicial de 10 minutos simulados por minuto real, ativo somente com sessão aberta e relógio em execução. O relógio deve continuar injetável para testes determinísticos.
+- **Necessidades do protótipo:** fome, sede, sono e higiene.
+- **Ações de cuidado:** alimentar, oferecer água, dar banho, colocar para dormir e confortar. Cada ação deverá declarar duração simulada, requisitos de contexto/disponibilidade e efeitos por necessidade; os valores concretos serão especificados e cobertos por testes antes ou durante a implementação.
+- **Espaço:** mapa em grade 2D top-down, com coordenadas inteiras e validação de ocupação/limites.
+- **Fixture inicial:** bebê e responsável NPC como cenário técnico mínimo; não é regra global de criação de personagens.
+- **Calendário:** mundo inicia no Dia 1 às 08:00; calendário e horários são simulados, não vinculados à data real do dispositivo.
+
+A aparência artística detalhada permanece decisão de design visual. Estes parâmetros substituem as pendências correspondentes da seção 24 e do restante da arquitetura. A confirmação não autoriza implementação: é necessária autorização explícita separada.
