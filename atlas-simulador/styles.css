@@ -315,3 +315,14 @@ input { width: 100%; height: 48px; margin-bottom: 12px; padding: 0 14px; border:
   background: #fff8ed;
   color: #80521f;
 }
+
+/* Ferramentas de construção e marcadores persistentes no mapa */
+.atlas-map-toolbar select.atlas-map-search { min-width: 130px; max-width: 180px; }
+#atlasPlaceBuilding.active { background: #244b35; color: #fff; }
+.atlas-game-marker {
+  width: 38px; height: 38px; display: grid; place-items: center;
+  border: 2px solid #fff; border-radius: 50%; background: #315d42;
+  color: #fff; box-shadow: 0 2px 9px #17221780; font-size: 21px;
+  cursor: pointer; padding: 0;
+}
+.atlas-game-marker:focus-visible { outline: 3px solid #f2c75c; outline-offset: 3px; }
