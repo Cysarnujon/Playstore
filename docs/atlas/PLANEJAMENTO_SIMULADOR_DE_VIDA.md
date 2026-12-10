@@ -361,3 +361,56 @@ Portanto, **criar uma conta ou entrar no jogo não gera automaticamente uma grav
 **Orientação central:** ATLAS deverá funcionar como uma simulação de vidas humanas possíveis, inspirada em situações reais e sustentada por pesquisa. Não será apenas uma sequência de eventos aleatórios ou fantasiosos.
 
 **Ponto ainda a detalhar:** fontes de pesquisa, validação de casos, nível de profundidade e limites de representação de temas sensíveis serão definidos durante o planejamento de cada sistema.
+
+## 22. Personalidade e memória dos personagens — direção aprovada
+
+**Confirmação do usuário:** a próxima etapa do planejamento deverá começar pelos sistemas de personalidade e memória dos personagens. Esta confirmação aprova a prioridade de projetar esses dois sistemas; não significa que suas regras detalhadas ou a implementação já estejam concluídas.
+
+### 22.1. Sistema de personalidade
+
+O ATLAS deverá representar diferenças individuais entre personagens. A personalidade poderá influenciar comportamentos, preferências, reações, decisões e relacionamentos.
+
+Aspectos a estudar e definir:
+- Temperamento e tendências de comportamento.
+- Gostos, interesses e preferências.
+- Medos, sonhos, objetivos e motivações.
+- Qualidades, dificuldades e hábitos.
+- Valores, limites e formas de reagir a situações.
+- Habilidades sociais e maneiras de lidar com conflitos.
+- Influência da genética, criação, experiências, cultura, idade e ambiente, sem reduzir a personalidade a uma única causa.
+- Mudanças graduais ao longo da vida, conforme experiências e desenvolvimento.
+
+Esses aspectos são dimensões propostas para o projeto do sistema, não atributos finais já aprovados. O modelo deverá evitar rótulos rígidos: personagens podem agir de maneiras diferentes conforme contexto, estado emocional e circunstâncias.
+
+### 22.2. Sistema de memória
+
+Os personagens deverão guardar lembranças relevantes de sua própria trajetória. A memória poderá influenciar emoções, decisões futuras, confiança, medos, vínculos, hábitos e interpretações de acontecimentos.
+
+Aspectos a estudar e definir:
+- Quais acontecimentos merecem ser lembrados.
+- Diferença entre lembranças marcantes e experiências cotidianas.
+- Importância emocional e significado pessoal de cada lembrança.
+- Relação entre memória, idade, personalidade e contexto.
+- Como lembranças afetam relações e decisões posteriores.
+- Como registrar lembranças compartilhadas entre personagens.
+- Como representar lembranças incompletas ou mudanças na interpretação de experiências, sem tratar toda recordação como registro perfeito.
+
+A memória interna dos personagens deverá ser distinta do álbum **Minha Vida**: o álbum é o registro colecionável dos acontecimentos da trajetória; a memória é parte do funcionamento psicológico e comportamental do personagem.
+
+### 22.3. Relação entre personalidade, memória e simulação
+
+Os sistemas deverão trabalhar em conjunto:
+1. A personalidade influencia como o personagem percebe e reage a uma situação.
+2. A experiência vivida pode gerar uma lembrança.
+3. A lembrança pode influenciar sentimentos, escolhas e relações futuras.
+4. Novas experiências podem reforçar, modificar ou contextualizar comportamentos e lembranças.
+5. Idade, saúde, ambiente, cultura e condições de vida também devem ser considerados.
+
+### 22.4. Próxima ordem de planejamento
+
+1. Definir um modelo realista e flexível de personalidade.
+2. Definir como as experiências são registradas e recuperadas pela memória.
+3. Projetar como personalidade e memória influenciam decisões e relacionamentos.
+4. Depois, conectar esses sistemas ao motor de eventos e à simulação do mundo.
+
+**Estado:** prioridade confirmada pelo usuário; características, regras, dados e funcionamento detalhado ainda pendentes. Nenhum código do jogo foi alterado.
