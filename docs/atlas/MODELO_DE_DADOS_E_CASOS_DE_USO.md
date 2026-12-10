@@ -575,3 +575,13 @@ IndexedDB mantém um registro de mundo e metadado do mundo ativo. A gravação d
 - `PerformActivity` valida personagem, atividade e proximidade quando necessária.
 - A rotina autônoma do NPC é regra do domínio acionada pelo avanço do relógio, nunca pela renderização. A busca de caminho termina em célula livre adjacente ao dependente.
 - Eventos `character_moved`, `activity_completed` e `npc_care` alimentam a linha do tempo; telas não criam eventos.
+
+
+### Estado mínimo das atividades
+
+- `Character.energy`: energia do responsável (0–100), recuperada por descanso.
+- `World.resources.foodServings`: quantidade de porções preparadas.
+- `WorldLocation.cleanliness`: limpeza do local (0–100), aumentada ao arrumar.
+- `Character.calm`: tranquilidade do bebê, aumentada ao brincar.
+
+Esses campos são estado do mundo e devem ser persistidos junto às demais entidades, não mantidos apenas na interface.
