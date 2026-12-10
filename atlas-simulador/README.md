@@ -74,3 +74,14 @@ A primeira cidade do ATLAS foi criada como cenário urbano inicial, com mapa pr�
 ## Mapa geográfico regional 3D
 
 A arquitetura aprovada para substituir progressivamente a cidade fictícia por um mapa real de Joaçaba e Herval d’Oeste está documentada em [MAPA-GEOGRAFICO-ARQUITETURA.md](./MAPA-GEOGRAFICO-ARQUITETURA.md). O documento define tecnologias, separação entre geografia e simulação, migração compatível, funcionamento offline regional, fases e critérios de aceitação.
+
+
+## Mapa geográfico real — primeira integração
+
+A aba **Cidade** agora inclui um mapa interativo real de Joaçaba e Herval d’Oeste, carregado sob demanda quando a área é aberta. O motor MapLibre GL JS usa o estilo Liberty do OpenFreeMap, baseado em dados OpenStreetMap, sem chave de API. Inclui navegação, zoom, rotação, inclinação da câmera e controles para visão plana/3D. A camada de edifícios é ativada em níveis de zoom próximos, conforme a cobertura disponível.
+
+- A cidade fictícia Vale do Sol continua preservada abaixo do mapa real.
+- Esta primeira integração depende de internet para buscar estilo e dados cartográficos.
+- A visualização 3D depende da existência de edifícios mapeados na região; alturas ausentes recebem altura visual estimada.
+- O modo offline regional, rotas e ligação dos personagens a endereços reais ainda serão etapas posteriores.
+- Créditos cartográficos: OpenFreeMap, OpenMapTiles e OpenStreetMap contributors. Consulte [OpenFreeMap](https://openfreemap.org/) e [OpenStreetMap Copyright](https://www.openstreetmap.org/copyright).
