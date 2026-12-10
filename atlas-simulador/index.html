@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f5f2">
   <meta name="description" content="ATLAS — protótipo de simulador de vida.">
+  <meta name="application-name" content="ATLAS">
+  <link rel="manifest" href="./manifest.webmanifest">
   <title>ATLAS — Simulador de Vida</title>
   
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <main id="app" class="app-shell">
+    <p id="connectionStatus" class="connection-status" role="status" aria-live="polite">Verificando conexão e suporte offline…</p>
     <section id="startScreen" class="start-screen">
       <div class="brand-mark">A</div>
       <p class="eyebrow">SIMULADOR DE VIDA</p>
@@ -188,7 +191,7 @@
   
   <script type="module">
     try {
-      await import("./src/main.js?v=16");
+      await import("./src/main.js?v=17");
     } catch (error) {
       console.error("ATLAS: falha ao iniciar o jogo", error);
       const notice = document.getElementById("storageNotice");
