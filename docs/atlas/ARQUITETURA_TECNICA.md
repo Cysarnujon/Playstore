@@ -623,3 +623,14 @@ A proposta original recomendava TypeScript + Vite. Para a primeira fatia, foi ad
 O teste automatizado atual cobre o domínio, não substitui teste real de navegador. A gravação IndexedDB, o ciclo de visibilidade/fechamento e o layout em dispositivos físicos ainda precisam de validação integrada. O build atual é uma verificação estática, não um bundle Vite.
 
 **Estado:** código inicial criado e testes de domínio aprovados; validação ponta a ponta continua em andamento.
+
+
+## 27. Movimentação, navegação e atividades — primeira fatia
+
+`Character.position` permanece como coordenadas inteiras no `WorldLocation`. `moveCharacter` valida passo ortogonal de uma célula, limites, obstáculos decorativos, ocupação e idempotência por `processedCommandIds`.
+
+A rotina autônoma inicial usa busca em largura (BFS) para encontrar uma célula livre adjacente ao bebê. Quando uma necessidade de Lia chega a 30 ou menos, Alex se aproxima passo a passo e, ao alcançar uma célula adjacente, atende à necessidade mais urgente. O cuidado autônomo respeita intervalo mínimo de 30 minutos simulados e gera evento de domínio.
+
+`performActivity` centraliza descanso, preparo de alimento, arrumação e brincadeira. A brincadeira exige proximidade e altera a tranquilidade de Lia. A interface apenas envia comandos; não altera diretamente posição, necessidades ou histórico.
+
+Limites: não há ainda animação contínua, agenda diária, múltiplos destinos, rotinas completas ou atividades interrompíveis. A evolução deverá preservar uma única fonte de verdade no domínio.
