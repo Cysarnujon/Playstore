@@ -164,17 +164,19 @@ O protótipo só poderá ser considerado aprovado quando todos os itens aplicáv
 - [ ] Testes automatizados e build passam.
 - [ ] `cartas/index.html` permanece sem alterações e sem regressões.
 
-## 9. Decisões que ainda precisam ser fechadas
+## 9. Decisões funcionais aprovadas
 
-Estas questões não invalidam a proposta, mas devem ser respondidas antes de implementar as regras dependentes:
+As sete decisões abaixo foram aprovadas pelo usuário em 10/12/2026 e não devem ser tratadas como pendências:
 
-1. **Escala das necessidades:** confirmar 0–100, com 100 = satisfeita e 0 = crítica, ou escolher outra escala.
-2. **Velocidade automática:** quantos minutos/horas simulados passam por minuto real enquanto o jogo está aberto?
-3. **Necessidades da primeira versão:** implementar as seis previstas desde o início ou começar com um subconjunto?
-4. **Cuidados:** confirmar ações, duração, efeitos e condições de disponibilidade do responsável.
-5. **Mapa:** usar grade ou posicionamento livre no primeiro cenário top-down?
-6. **Cenário inicial:** confirmar bebê + responsável NPC como demonstração técnica, sem obrigar que futuras partidas comecem como bebê.
-7. **Calendário:** definir data inicial e escala básica do calendário simulado.
+1. **Escala das necessidades:** 0–100; 100 = plenamente satisfeita e 0 = crítica.
+2. **Velocidade automática:** 1 minuto real equivale a 10 minutos simulados, somente enquanto o jogo estiver aberto e o relógio estiver ativo.
+3. **Necessidades iniciais:** fome, sede, sono e higiene.
+4. **Cuidados iniciais:** alimentar, oferecer água, dar banho, colocar para dormir e confortar. Duração, efeitos e condições específicas serão parâmetros definidos e testados na implementação.
+5. **Mapa:** grade 2D top-down.
+6. **Cenário inicial:** bebê + responsável NPC como demonstração técnica, sem obrigar que futuras partidas comecem na infância.
+7. **Calendário:** Dia 1 às 08:00.
+
+A aparência artística detalhada permanece aberta e não bloqueia a definição funcional deste protótipo.
 
 ## 10. Etapas de implementação propostas — ainda não autorizadas
 
@@ -189,8 +191,8 @@ Cada etapa deve preservar o que já funciona. Não criar uma segunda implementa�
 
 ## 11. Portão de autorização
 
-**Estado atual: proposta consolidada para aprovação.**
+**Estado atual: escopo funcional aprovado; implementação ainda não autorizada.**
 
-A confirmação deste documento deve autorizar explicitamente o início da implementação. Até essa confirmação, o trabalho permanece documental. As decisões ainda abertas da seção 9 devem ser respondidas ou aprovadas como padrões antes de codificar os comportamentos correspondentes.
+O usuário aprovou explicitamente as sete configurações funcionais da seção 9. Essa aprovação fecha as decisões de produto, mas não deve ser interpretada como autorização para criar ou modificar código.
 
-Nenhuma implementação, publicação, integração com a coleção atual ou alteração destrutiva está autorizada por este documento.
+O início da implementação exige uma autorização específica e inequívoca para começar a programar o ATLAS. Até lá, o trabalho permanece documental. Nenhuma publicação, integração automática com a coleção atual ou alteração destrutiva está autorizada.
