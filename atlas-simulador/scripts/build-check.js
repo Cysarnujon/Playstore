@@ -22,6 +22,12 @@ for (const script of scripts) {
   }
 }
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const domain = fs.readFileSync(path.join(root, "src/domain.js"), "utf8");
+const mainSource = fs.readFileSync(path.join(root, "src/main.js"), "utf8");
+if (!/^export\\s+(?:const|let|var|function|class)\\s+ACTIVITIES\\b/m.test(domain) || !/\\bACTIVITIES\\b/.test(mainSource)) {
+  console.error("O módulo de domínio não exporta ACTIVITIES, exigida pela aplicação.");
+  process.exit(1);
+}
 if (!html.includes("./src/main.js") || !html.includes("./styles.css") || !html.includes("./manifest.webmanifest") || !html.includes("connectionStatus")) {
   console.error("A entrada HTML não referencia o módulo principal e a folha de estilos.");
   process.exit(1);
