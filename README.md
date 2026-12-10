@@ -287,3 +287,17 @@ Acesso: abrir `cartas/index.html` no navegador ou usar o GitHub Pages quando con
 ## Service worker
 
 O arquivo `sw.js` inclui o jogo de cartas no cache offline.
+
+## Decisões finais do primeiro protótipo
+
+Em 10/12/2026, o usuário aprovou os sete padrões propostos para fechar as decisões funcionais do primeiro protótipo:
+
+- Necessidades em escala de 0 a 100: 100 representa plenamente satisfeita; 0 representa estado crítico.
+- Velocidade automática inicial: 1 minuto real equivale a 10 minutos simulados, somente enquanto a sessão estiver aberta e o relógio não estiver pausado.
+- Necessidades iniciais: fome, sede, sono e higiene.
+- Cuidados iniciais: alimentar, oferecer água, dar banho, colocar para dormir e confortar. Durações, efeitos numéricos e condições específicas serão parâmetros de implementação a detalhar e testar, sem alterar o conjunto de ações aprovado.
+- Mapa em grade 2D top-down.
+- Bebê e responsável NPC como cenário técnico de demonstração, sem obrigar que futuras partidas comecem na infância.
+- Calendário começa no Dia 1 às 08:00; dias e horários avançam pelo relógio simulado.
+
+Essas decisões substituem as pendências correspondentes listadas anteriormente nos documentos. A aparência artística detalhada continua aberta. A aprovação das configurações não autoriza, por si só, começar a programar: a implementação do simulador ainda depende de autorização explícita específica. A coleção `cartas/index.html` permanece independente e fora das alterações.
