@@ -24,7 +24,7 @@ for (const script of scripts) {
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const domain = fs.readFileSync(path.join(root, "src/domain.js"), "utf8");
 const mainSource = fs.readFileSync(path.join(root, "src/main.js"), "utf8");
-if (!/^export\s+(?:const|let|var|function|class)\\s+ACTIVITIES\b/m.test(domain) || !/\\bACTIVITIES\\b/.test(mainSource)) {
+if (!domain.includes("export const ACTIVITIES") || !mainSource.includes("ACTIVITIES")) {
   console.error("O módulo de domínio não exporta ACTIVITIES, exigida pela aplicação.");
   process.exit(1);
 }
