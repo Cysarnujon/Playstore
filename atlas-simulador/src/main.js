@@ -1,7 +1,7 @@
 import {
   ACTIVITIES, CARE_ACTIONS, NEEDS, advanceWorld, createWorld, formatWorldClock, getActivityOptions, getBaby,
   getCaregiver, getCareOptions, moveCharacter, performActivity, performCare, realMillisecondsToSimMinutes, setClockRunning
-} from "./domain.js";
+} from "./domain.js?v=18";
 import { hasSavedWorld, loadWorld, saveWorld } from "./persistence.js";
 import { initOfflineSupport } from "./offline.js";
 import { CITY, cityTileAt, getCityPlace } from "./city.js";
