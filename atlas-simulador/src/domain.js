@@ -38,7 +38,12 @@ export function createWorld(name = "Meu primeiro mundo", idFactory = makeId, now
     schemaVersion: 1, id: worldId, name: String(name || "Meu primeiro mundo").slice(0, 40),
     createdAt: now, savedAt: now, simMinutes: 0,
     clock: { running: true, realToSim: 10 },
-    location: { id: homeId, worldId, name: "Casa", width: 8, height: 6, type: "home" },
+    location: { id: homeId, worldId, name: "Casa", width: 8, height: 6, type: "home", decorations: [
+      { id: idFactory(), name: "Cozinha", icon: "🍽️", x: 6, y: 1 },
+      { id: idFactory(), name: "Berço", icon: "🛏️", x: 1, y: 1 },
+      { id: idFactory(), name: "Banheiro", icon: "🛁", x: 1, y: 4 },
+      { id: idFactory(), name: "Sala", icon: "🛋️", x: 6, y: 4 }
+    ] },
     characters: [baby, caregiver],
     careRelationships: [{ id: idFactory(), worldId, caregiverId, dependentId: babyId, careType: "primary" }],
     events: [{

@@ -96,3 +96,12 @@ test("cuidador indisponível bloqueia a ação", () => {
     dependentId: baby.id, caregiverId: caregiver.id
   }), /não está disponível/);
 });
+
+test("o cenário inicial contém pontos residenciais dentro da grade", () => {
+  const world = createWorld("Casa", deterministicIds());
+  assert.equal(world.location.decorations.length, 4);
+  world.location.decorations.forEach((item) => {
+    assert.ok(item.x >= 0 && item.x < world.location.width);
+    assert.ok(item.y >= 0 && item.y < world.location.height);
+  });
+});

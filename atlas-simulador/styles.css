@@ -102,3 +102,5 @@ input { width: 100%; height: 48px; margin-bottom: 12px; padding: 0 14px; border:
   .world-tile { border-radius: 11px; }
   .world-tile .tile-name { bottom: 5px; font-size: 9px; }
 }
+
+.world-tile.decoration { background: #f2eee4; border-color: #e5dece; font-size: clamp(15px, 4vw, 23px); }

@@ -92,6 +92,7 @@ function renderScene() {
   grid.replaceChildren();
   const location = state.world.location;
   const peopleByPosition = new Map();
+  const decorationsByPosition = new Map((location.decorations || []).map((item) => [item.x + "," + item.y, item]));
   state.world.characters.forEach((character) => {
     peopleByPosition.set(character.position.x + "," + character.position.y, character);
   });
@@ -114,6 +115,16 @@ function renderScene() {
           selectCharacter(person.id);
           activateTab("characterPanel");
         });
+      } else if (decorationsByPosition.has(x + "," + y)) {
+        const decoration = decorationsByPosition.get(x + "," + y);
+        tile.classList.add("decoration");
+        tile.textContent = decoration.icon;
+        tile.setAttribute("aria-label", decoration.name);
+        const name = document.createElement("span");
+        name.className = "tile-name";
+        name.textContent = decoration.name;
+        tile.append(name);
+        tile.disabled = true;
       } else {
         tile.setAttribute("aria-label", "Espaço da casa");
         tile.disabled = true;
