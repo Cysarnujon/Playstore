@@ -57,22 +57,22 @@ Os pilares deverão funcionar conectados, formando um ciclo de vida e sociedade:
 
 Nesse marco, os cinco pilares foram registrados e a visão de simular uma sociedade inteira foi confirmada. O trabalho realizado foi documental: nenhum dos cinco pilares foi implementado no código do jogo.
 
-**Etapa atual:** especificação funcional integrada registrada na seção 25 do documento principal. Próxima atividade documental: validar as decisões de produto da Fase 0 e converter a especificação em arquitetura técnica antes de qualquer implementação.
+**Etapa atual:** especificação funcional integrada e arquitetura técnica documentadas (seção 25 e seção 28 do planejamento). Próxima atividade: detalhar o modelo de dados e os casos de uso do protótipo vertical, validar as decisões mínimas de produto e preparar o escopo para autorização de implementação.
 
 ## Próximos passos — ordem de trabalho
 
 A continuidade deve seguir esta sequência, atualizando este README e o documento de planejamento ao concluir cada etapa:
 
 - [ ] **1. Validação de produto:** confirmar tempo, controle, cenário inicial, dificuldade, legado, plataforma e limites de conteúdo.
-- [ ] **2. Arquitetura técnica:** transformar os módulos e contratos da seção 25 em modelo de dados, componentes, persistência e plano de testes.
-- [ ] **3. Protótipo vertical:** planejar uma vida completa em escala pequena, com nascimento, cuidados, eventos, memória, crescimento e salvamento.
-- [ ] **4. Testes de aceitação:** transformar os dez cenários da seção 25.25 em testes verificáveis.
+- [x] **2. Arquitetura técnica:** documentar tecnologias propostas, separação do projeto, módulos, persistência, motor de simulação, testes, segurança e fases técnicas. Documento: `docs/atlas/ARQUITETURA_TECNICA.md`.
+- [ ] **3. Modelo de dados e casos de uso:** detalhar campos, tipos, relações, invariantes e comandos do protótipo vertical.
+- [ ] **4. Validação do protótipo:** confirmar cenário inicial, tempo, controle, avanço offline e critérios de aceitação.
 - [ ] **5. Autorização de implementação:** apresentar escopo, riscos e alterações previstas para aprovação específica do usuário.
 - [ ] **6. Construção por fases:** implementar e validar uma fase de cada vez, preservando o ATLAS — Coleção de Cartas.
 
 ## Backlog — coisas que vamos colocar ou decidir depois
 
-Estas ideias fazem parte do escopo pretendido ou foram propostas, mas ainda não estão especificadas o suficiente para implementação. Não são funcionalidades prontas.
+Estes itens representam conteúdo e sistemas ainda a implementar ou expandir. A especificação funcional está no documento principal, seção 25; a arquitetura técnica está em `docs/atlas/ARQUITETURA_TECNICA.md`. Nenhum item desta lista é funcionalidade já implementada.
 
 ### Sistemas de vida
 - [ ] Desenvolvimento físico, cognitivo, emocional e social por idade.
@@ -190,9 +190,10 @@ Objetivo definido; dados e regras especificados; dependências mapeadas; entrada
 
 ---
 
-## Documento principal de planejamento
+## Documentos principais de planejamento
 
-[`docs/atlas/PLANEJAMENTO_SIMULADOR_DE_VIDA.md`](docs/atlas/PLANEJAMENTO_SIMULADOR_DE_VIDA.md) — documento detalhado com as ideias, decisões, exemplos, regras propostas e questões ainda abertas. Atualizar esse arquivo quando novas decisões forem tomadas.
+- [`docs/atlas/PLANEJAMENTO_SIMULADOR_DE_VIDA.md`](docs/atlas/PLANEJAMENTO_SIMULADOR_DE_VIDA.md) — visão, regras funcionais, integração dos sistemas, testes de aceitação e fases de entrega.
+- [`docs/atlas/ARQUITETURA_TECNICA.md`](docs/atlas/ARQUITETURA_TECNICA.md) — tecnologias recomendadas, estrutura de pastas, módulos, modelo de dados, persistência, motor de simulação, testes, segurança e plano técnico.
 
 ---
 
