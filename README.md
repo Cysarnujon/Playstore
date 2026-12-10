@@ -89,6 +89,17 @@ Estas ideias fazem parte do escopo pretendido ou foram propostas, mas ainda não
 - [ ] Adoção, abandono, proteção e instituições responsáveis, com regras contextualizadas.
 - [ ] Envelhecimento, morte, legado e possível continuidade por descendentes.
 
+### Construção, progressão e economia
+- [ ] **Construção e propriedade:** comprar/adquirir terrenos, construir a própria casa, escolher cômodos e materiais, mobiliar, reformar, ampliar e vender imóveis.
+- [ ] **Construção de estruturas:** criar espaços para negócios e outras atividades, respeitando materiais, ferramentas, mão de obra, localização e regras do mundo.
+- [ ] **Negócio próprio:** abrir e administrar empresas, escolher ramo, comprar estoque/equipamentos, produzir ou prestar serviços, definir preços, contratar funcionários, pagar despesas e obter lucro.
+- [ ] **XP e níveis:** ganhar experiência por missões, trabalho, estudo, prática e projetos; desenvolver habilidades que influenciam as ações possíveis e a eficiência do personagem.
+- [ ] **Habilidades especializadas:** construção, reparos, comércio, negociação, gestão, produção, tecnologia, comunicação e outras áreas a definir.
+- [ ] **Dinheiro e recompensas:** receber pagamentos por missões, salários, trabalhos autônomos, vendas, serviços e lucros empresariais; usar o dinheiro em compras, moradia, materiais, ferramentas, serviços e patrimônio.
+- [ ] **Marketplace entre jogadores:** anunciar, comprar e vender itens, materiais, produtos, serviços e, futuramente, imóveis; com histórico, transferência segura, taxas e proteção contra fraudes.
+- [ ] Economia individual funcional com NPCs, mesmo sem jogadores online; marketplace entre jogadores como expansão multiplayer futura.
+- [ ] Integração entre XP, habilidades, dinheiro, materiais, ferramentas, tempo, oferta, demanda e contexto histórico.
+
 ### Mundo e sociedade
 - [ ] Países, regiões, cidades, culturas, idiomas e períodos históricos.
 - [ ] História real e história alternativa — proposta ainda não confirmada.
