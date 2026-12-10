@@ -70,3 +70,7 @@ A primeira cidade do ATLAS foi criada como cenário urbano inicial, com mapa pr�
 - [ ] Expandir casas, apartamentos, residências, praças, pontos de ônibus, transporte, indústrias e serviços conforme a simulação evoluir.
 
 **Limite desta etapa:** mapa, bairros, pontos de interesse e interiores são uma primeira camada visual e explorável. Ainda não representam simulação funcional de serviços nem deslocamento de personagens pela cidade.
+
+## Mapa geográfico regional 3D
+
+A arquitetura aprovada para substituir progressivamente a cidade fictícia por um mapa real de Joaçaba e Herval d’Oeste está documentada em [MAPA-GEOGRAFICO-ARQUITETURA.md](./MAPA-GEOGRAFICO-ARQUITETURA.md). O documento define tecnologias, separação entre geografia e simulação, migração compatível, funcionamento offline regional, fases e critérios de aceitação.
