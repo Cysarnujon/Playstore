@@ -184,7 +184,15 @@ function renderScene() {
 }
 
 
-function selectCityPlace(placeId) {\n  if (!getCityPlace(placeId)) return;\n  state.selectedCityPlaceId = placeId;\n  state.cityInteriorOpen = false;\n  renderCityMap();\n  renderCityPlace();\n}\n\nfunction renderCityMap() {
+function selectCityPlace(placeId) {
+  if (!getCityPlace(placeId)) return;
+  state.selectedCityPlaceId = placeId;
+  state.cityInteriorOpen = false;
+  renderCityMap();
+  renderCityPlace();
+}
+
+function renderCityMap() {
   const grid = byId("cityGrid");
   if (!grid) return;
   grid.replaceChildren();
@@ -212,7 +220,8 @@ function selectCityPlace(placeId) {\n  if (!getCityPlace(placeId)) return;\n  st
     }
   }
   const legend = byId("cityLegend");
-  legend.textContent = "🌲 Árvores · 〰️ Rio · ═ Ponte · ■ Ruas · 🏢 Locais públicos e comércios";\n  updateAtlasMapPlaces(CITY.places, state.selectedCityPlaceId, selectCityPlace);
+  legend.textContent = "🌲 Árvores · 〰️ Rio · ═ Ponte · ■ Ruas · 🏢 Locais públicos e comércios";
+  updateAtlasMapPlaces(CITY.places, state.selectedCityPlaceId, selectCityPlace);
 }
 
 function renderCityPlace() {
@@ -452,7 +461,14 @@ function tick() {
   }
 }
 
-byId("cityInteriorButton").addEventListener("click", () => { state.cityInteriorOpen = !state.cityInteriorOpen; renderCityPlace(); });\nbyId("cityFocusButton").addEventListener("click", () => {\n  activateTab("cityPanel");\n  requestAnimationFrame(() => {\n    initializeAtlasMap(CITY.places, state.selectedCityPlaceId, selectCityPlace);\n    focusAtlasPlace(state.selectedCityPlaceId);\n  });\n});
+byId("cityInteriorButton").addEventListener("click", () => { state.cityInteriorOpen = !state.cityInteriorOpen; renderCityPlace(); });
+byId("cityFocusButton").addEventListener("click", () => {
+  activateTab("cityPanel");
+  requestAnimationFrame(() => {
+    initializeAtlasMap(CITY.places, state.selectedCityPlaceId, selectCityPlace);
+    focusAtlasPlace(state.selectedCityPlaceId);
+  });
+});
 document.querySelectorAll(".tab-button").forEach((button) => {
   button.addEventListener("click", () => activateTab(button.dataset.tab));
 });
