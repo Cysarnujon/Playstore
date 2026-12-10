@@ -6,7 +6,7 @@ test("Vale do Sol possui bairros e serviços essenciais de uma cidade", () => {
   assert.equal(CITY.name, "Vale do Sol");
   assert.ok(CITY.neighborhoods.length >= 5);
   const names = CITY.places.map((place) => place.name);
-  ["Prefeitura Municipal","Hospital Municipal","Escola Municipal","Igreja Matriz","Posto de Gasolina","Supermercado","Parque das Araucárias","Ponte Central","Rio do Vale"].forEach((name) => {
+  ["Prefeitura Municipal","Hospital Municipal","Escola Municipal","Igreja Matriz","Posto de Gasolina","Supermercado","Parque das Araucárias","Ponte Central","Rio do Vale","Rua das Famílias","Residencial das Flores","Agência dos Correios","Terminal de Ônibus","Praça Central"].forEach((name) => {
     assert.ok(names.includes(name), "local ausente: " + name);
   });
 });
