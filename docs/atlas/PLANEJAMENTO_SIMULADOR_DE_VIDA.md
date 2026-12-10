@@ -246,11 +246,9 @@ Os módulos deverão compartilhar os mesmos dados do personagem. Exemplo: mudar 
 
 ## 17. Decisões ainda pendentes
 
-Estas perguntas não devem ser tratadas como decisões já tomadas:
+As decisões de relógio e controle do protótipo foram confirmadas na seção 31. Permanecem pendentes as escolhas abaixo:
 
-- **Passagem do tempo:** contínua, por acontecimentos ou híbrida.
 - **História mundial:** real, dinâmica ou híbrida com história alternativa.
-- **Controle do personagem:** menus e decisões, movimentação livre ou combinação.
 - **Dificuldade:** tranquila, realista ou sobrevivência difícil.
 - **Continuação após a morte:** encerrar a vida, continuar com descendente ou oferecer escolha.
 - **Regras detalhadas:** valores das necessidades, duração das fases, economia, probabilidades e equilíbrio.
@@ -885,7 +883,7 @@ A interface deverá apresentar contexto antes de decisões: situação, pessoas 
 
 Ações indisponíveis devem explicar o motivo e como se tornar elegível. Confirmações serão exigidas para ações irreversíveis ou de alto impacto. Histórico e notificações resumem o que aconteceu durante a ausência do jogador.
 
-A interface será responsiva e priorizará leitura clara em telas pequenas. O desenho final e o controle (menus, movimentação ou combinação) permanecem escolhas de produto a validar.
+A interface será responsiva e priorizará leitura clara em telas pequenas. O controle do protótipo está definido como interação equivalente por cartas e mundo visual. O desenho visual detalhado (estilo artístico, animações e composição das telas) permanece a definir.
 
 ### 25.23. Arquitetura lógica e contratos entre módulos
 
@@ -958,9 +956,9 @@ Cada fase termina com critérios de aceitação, testes automatizados e demonstr
 
 ### 25.27. Itens que continuam sendo validações, não lacunas sem resposta
 
-A especificação funcional agora cobre todos os grupos identificados na auditoria. Permanecem decisões de produto e calibração que precisam da confirmação do usuário ou de testes: velocidade do tempo, primeiro país/região/época, estilo de controle, dificuldade, continuação após a morte, parâmetros numéricos, escala de população e plataforma de publicação e parâmetros finais de desempenho. A arquitetura técnica recomendada está registrada na seção 28 e em `ARQUITETURA_TECNICA.md`.
+A especificação funcional agora cobre todos os grupos identificados na auditoria. Permanecem decisões de produto e calibração que precisam da confirmação do usuário ou de testes: primeiro país/região/época, dificuldade, continuação após a morte, parâmetros numéricos, escala de população e plataforma de publicação e parâmetros finais de desempenho. A arquitetura técnica recomendada está registrada na seção 28 e em `ARQUITETURA_TECNICA.md`.
 
-Até essas escolhas serem validadas, usar os princípios e fluxos desta versão-base como referência de planejamento, sem assumir que são decisões finais do usuário. Não bloquear o detalhamento dos demais sistemas por causa dessas escolhas.
+Até as escolhas restantes serem validadas, usar os princípios e fluxos desta versão-base como referência de planejamento. As decisões já confirmadas na seção 31 são definitivas para o escopo do primeiro protótipo. Não bloquear o detalhamento dos demais sistemas por causa dessas escolhas.
 
 **Critério para encerrar o planejamento:** cada módulo deve ter objetivo, dados, regras, dependências, efeitos, riscos, critérios de aceitação e fase de entrega. A implementação só começa com autorização específica do usuário.
 
@@ -998,7 +996,7 @@ IndexedDB será a fonte de persistência do modo individual. Operações de comp
 
 ### 28.5. Simulação
 
-Um relógio central do mundo será injetável e testável. O motor processará comandos, validará condições, aplicará efeitos, registrará eventos e agendará consequências. A aleatoriedade usará semente persistida por mundo para permitir testes reproduzíveis. A política final de tempo e offline continua pendente de validação.
+Um relógio central do mundo será injetável e testável. O motor processará comandos, validará condições, aplicará efeitos, registrará eventos e agendará consequências. A aleatoriedade usará semente persistida por mundo para permitir testes reproduzíveis. A política de tempo do primeiro protótipo foi confirmada: relógio híbrido controlável durante a sessão e pausa ao fechar o jogo, sem avanço offline. Uma política offline futura permanece fora do escopo inicial.
 
 ### 28.6. Primeiro protótipo técnico
 
