@@ -186,6 +186,22 @@
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   </main>
   
-  <script type="module" src="./src/main.js?v=15"></script>
+  <script type="module">
+    try {
+      await import("./src/main.js?v=16");
+    } catch (error) {
+      console.error("ATLAS: falha ao iniciar o jogo", error);
+      const notice = document.getElementById("storageNotice");
+      if (notice) {
+        notice.hidden = false;
+        notice.textContent = "O jogo não conseguiu iniciar: " + (error?.message || "falha ao carregar os arquivos").toString();
+      }
+      const button = document.getElementById("createWorld");
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Falha ao carregar — atualize a página";
+      }
+    }
+  </script>
 </body>
 </html>
