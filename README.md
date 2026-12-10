@@ -148,6 +148,76 @@ Não assumir nenhuma destas opções sem discutir e registrar a decisão:
 
 **Regra de escopo atual:** a autorização desta etapa é para atualizar a documentação de continuidade. A implementação do simulador deverá começar somente após planejamento técnico e autorização específica.
 
+## Auditoria de lacunas — sistemas que ainda precisam ser detalhados
+
+Esta seção registra a auditoria de planejamento. As lacunas abaixo são trabalho futuro; não representam funcionalidades implementadas nem decisões finais.
+
+### 1. Lacunas prioritárias
+
+- [ ] **Progressão do personagem:** definir como ganhar XP, níveis, evolução, árvore de habilidades, requisitos para atividades e influência da idade, experiência e aprendizado.
+- [ ] **Construção:** definir terrenos, propriedade, compra, construção por peças/projetos, materiais, ferramentas, mão de obra, reformas, ampliações, decoração e imóveis comerciais.
+- [ ] **Economia completa:** definir entrada e saída de dinheiro, preços, oferta e procura, inflação, crises, impostos, contas, dívidas, empréstimos e equilíbrio das recompensas.
+- [ ] **Missões:** projetar missões principais, secundárias, diárias e de longo prazo; trabalhos, contratos, objetivos gerados pela sociedade, recompensas em dinheiro/XP/itens e consequências.
+- [ ] **Negócios:** detalhar produção, estoque, fornecedores, funcionários, clientes, concorrência, vendas, despesas, lucro e expansão.
+- [ ] **Marketplace:** definir anúncios, pagamentos, entregas/transferências, negociação, avaliações, taxas, segurança, prevenção de fraudes e integração multiplayer.
+- [ ] **Produção e recursos:** projetar coleta, extração, cultivo, criação, fabricação, transformação, armazenamento e comercialização de recursos.
+
+### 2. Outros sistemas a projetar
+
+- [ ] **Mapa e exploração:** mundo navegável, cidades, bairros, ruas, terrenos, pontos de interesse e deslocamento.
+- [ ] **Inventário:** objetos, roupas, ferramentas, materiais, equipamentos e capacidade de armazenamento.
+- [ ] **Fabricação:** receitas, matérias-primas, estações de trabalho, máquinas e requisitos de habilidade.
+- [ ] **Educação:** escolas, cursos, formação, certificados e aprendizagem prática.
+- [ ] **Profissões:** requisitos, especializações, carreira, promoções, desemprego e transição profissional.
+- [ ] **Moradia:** aluguel, compra, contas, manutenção, mudanças e condições dos imóveis.
+- [ ] **Transporte:** veículos, transporte público, combustível, manutenção e viagens.
+- [ ] **Comércio com NPCs:** lojas, fornecedores, clientes, concorrência e preços dinâmicos.
+- [ ] **Justiça e leis:** propriedade, contratos, impostos, licenças, infrações e instituições.
+- [ ] **Interface:** telas, menus, mapa, inventário, construção, gestão de negócios e apresentação das informações.
+- [ ] **Salvamento e sincronização:** persistência, recuperação de dados, sincronização e funcionamento offline.
+- [ ] **Multiplayer:** contas, identidade dos personagens, interação, comércio, segurança e regras de convivência.
+
+### 3. Integração obrigatória entre os sistemas
+
+Os sistemas não devem funcionar como minijogos isolados. O objetivo é compartilhar recursos, regras e consequências.
+
+Exemplo de cadeia integrada:
+1. O personagem coleta recursos e materiais.
+2. Ganha XP e desenvolve habilidades.
+3. Produz materiais e ferramentas.
+4. Constrói uma casa ou estabelecimento.
+5. Abre um negócio e contrata funcionários.
+6. Produz ou oferece serviços.
+7. Vende para NPCs e, futuramente, para outros jogadores.
+8. Reinveste o dinheiro e expande seu patrimônio.
+
+A mesma economia deverá conectar jogadores e NPCs. O modo individual precisa funcionar sem depender de outros jogadores; o marketplace entre jogadores será uma expansão online futura.
+
+### 4. Organização proposta dos grupos de desenvolvimento
+
+Esta é uma proposta de organização para orientar o planejamento, não uma ordem técnica definitiva nem autorização de implementação.
+
+1. **Vida e personagem:** nascimento, personalidade, memória, necessidades e relações.
+2. **Progressão:** XP, níveis, habilidades e aprendizado.
+3. **Mundo:** mapa, cidades, NPCs, tempo e sociedade.
+4. **Atividades:** missões, trabalho, coleta e produção.
+5. **Construção:** terrenos, casas, imóveis e estruturas.
+6. **Economia:** dinheiro, negócios, comércio e mercado com NPCs.
+7. **Multiplayer:** jogadores, marketplace e interação.
+8. **Legado:** família, gerações, patrimônio e história pessoal.
+
+### 5. Pontos de continuidade e controle do projeto
+
+- [ ] Manter uma lista central de decisões pendentes, dependências e prioridades.
+- [ ] Separar claramente ideias propostas, decisões confirmadas, planejamento concluído e funcionalidades implementadas.
+- [ ] Atualizar o marco de continuidade a cada avanço, identificando separadamente o último marco conceitual, a última alteração documental e a última implementação testada.
+- [ ] Registrar em cada etapa o que foi decidido, o que foi feito, como foi testado, o que falta e o commit correspondente.
+- [ ] Não declarar qualquer sistema funcional sem código e testes que comprovem seu funcionamento.
+
+**Estado desta auditoria:** lacunas identificadas e registradas para planejamento. Ainda não há implementação desses sistemas no simulador.
+
+---
+
 ## Documento principal de planejamento
 
 [`docs/atlas/PLANEJAMENTO_SIMULADOR_DE_VIDA.md`](docs/atlas/PLANEJAMENTO_SIMULADOR_DE_VIDA.md) — documento detalhado com as ideias, decisões, exemplos, regras propostas e questões ainda abertas. Atualizar esse arquivo quando novas decisões forem tomadas.
