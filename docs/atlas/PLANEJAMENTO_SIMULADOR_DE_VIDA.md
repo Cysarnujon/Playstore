@@ -1,0 +1,281 @@
+# ATLAS — Planejamento do Simulador de Vida
+
+> Documento de memória do projeto. Registra as ideias definidas em conversa para orientar futuras sessões e decisões de desenvolvimento.
+>
+> **Estado:** planejamento conceitual. **Não implementar nem alterar o jogo atual sem uma autorização futura específica.**
+>
+> **Importante:** o repositório também contém o ATLAS — Coleção de Cartas, que já existe. Este documento descreve uma proposta de evolução/conceito de simulador de vida; não significa que o jogo atual já tenha essas funcionalidades.
+
+## 1. Visão do jogo
+
+ATLAS será um simulador de vida com elementos de RPG, escolhas e consequências, sobrevivência, história, relacionamentos, economia e coleção de cartas.
+
+O jogador inicia uma nova vida como bebê. A trajetória será influenciada pelo lugar, época, família, condições sociais e ambientais, acontecimentos do mundo e decisões tomadas ao longo da vida.
+
+**Princípio central:** cada personagem deve ter uma trajetória própria. Duas pessoas nascidas no mesmo país e ano ainda poderão viver histórias muito diferentes.
+
+## 2. Criação e nascimento do personagem
+
+Na criação de uma vida, o jogador deverá poder definir:
+
+- País ou nação.
+- Região e cidade/local de nascimento.
+- Ambiente de nascimento, por exemplo urbano, rural, vila ou metrópole.
+- Período histórico: passado, presente ou futuro.
+- Ano, mês e dia de nascimento.
+- Contexto familiar e condição econômica inicial, conforme opções que forem definidas.
+
+O jogo deverá gerar as condições iniciais coerentes com essas escolhas. A data e o local não serão apenas decorativos: terão influência nos desafios, oportunidades, clima, cultura, serviços, tecnologia e acontecimentos disponíveis.
+
+### 2.1. Data, signo e carta de nascimento
+
+- O jogador escolhe a data completa de nascimento.
+- O jogo identifica o signo pelo dia e mês.
+- O personagem recebe uma carta correspondente ao signo para seu álbum pessoal.
+- O signo é uma característica de identidade e coleção. Qualquer efeito astrológico futuro deverá ser tratado como regra fictícia do jogo, não como fato científico.
+
+### 2.2. Preferências pessoais
+
+O jogador poderá escolher preferências, incluindo:
+
+- Time de futebol.
+- Esporte favorito.
+- Música e hobbies.
+- Atividades de lazer.
+
+O time escolhido poderá aparecer em eventos esportivos, amizades, conversas, rivalidades e experiências culturais. Preferências poderão mudar durante a vida. As opções disponíveis deverão respeitar a época e o contexto cultural, quando aplicável.
+
+## 3. Épocas e contexto histórico
+
+O jogador poderá iniciar a vida em diferentes períodos:
+
+- **Passado:** condições históricas de medicina, alimentação, transporte, educação, comunicação, profissões, economia, cultura e segurança.
+- **Presente:** tecnologias, serviços, profissões e condições sociais contemporâneas.
+- **Futuro:** cenário especulativo com tecnologias, profissões, formas de transporte e organizações sociais imaginadas.
+
+O futuro será ficcional e especulativo, não uma previsão garantida.
+
+**Regra essencial:** os desafios e recursos devem ser coerentes com a época. Um bebê nascido em 1850 não pode ter acesso às mesmas tecnologias, serviços e oportunidades de alguém nascido em 2026.
+
+## 4. Localização, ambiente e condições de vida
+
+O local de nascimento e a região onde o personagem vive deverão influenciar a simulação. Fatores possíveis:
+
+- Clima, temperatura e estações do ano.
+- Geografia e ambiente.
+- Disponibilidade de água e alimentos.
+- Moradia e saneamento.
+- Serviços de saúde e educação.
+- Transporte e comunicação.
+- Segurança.
+- Cultura, costumes e idioma.
+- Economia e oportunidades locais.
+
+Exemplo: viver em uma região muito fria ou em uma região tropical pode exigir cuidados ambientais diferentes. O ambiente deverá afetar a jogabilidade, e não servir apenas como cenário.
+
+## 5. Necessidades do personagem
+
+O jogador deverá acompanhar as necessidades do personagem durante a vida. Necessidades inicialmente propostas:
+
+| Necessidade | O que representa |
+|---|---|
+| Fome | Alimentação |
+| Sede | Hidratação |
+| Sono | Descanso |
+| Higiene | Cuidados pessoais |
+| Saúde | Condição física e doenças |
+| Felicidade | Bem-estar emocional |
+| Socialização | Contato e relações humanas |
+| Energia | Disposição para atividades |
+
+As necessidades variam com o tempo, idade, clima, atividades e condições de vida. Negligenciá-las poderá produzir consequências proporcionais e coerentes, como fraqueza, desidratação, cansaço, maior risco de doenças, solidão ou problemas emocionais.
+
+Os valores, escalas, velocidade de deterioração, recuperação e efeitos ainda precisam ser balanceados.
+
+## 6. Cuidados na infância — decisão registrada
+
+**Escolha do usuário: modelo C, cuidados compartilhados.**
+
+- No começo, pais ou responsáveis cuidam automaticamente das necessidades básicas do bebê.
+- O jogador poderá interferir nas decisões de alimentação, sono, higiene, saúde, carinho e segurança.
+- O jogador participa das decisões sobre a criação e o desenvolvimento.
+- Conforme o personagem cresce, ganha autonomia progressiva para cuidar de si.
+
+Exemplos de interação com um bebê chorando: alimentar, verificar a fralda, colocá-lo para dormir, dar carinho ou verificar se está doente.
+
+A autonomia deverá aumentar de forma gradual conforme a idade e o desenvolvimento.
+
+## 7. Fases da vida
+
+Faixas de referência iniciais, ainda ajustáveis:
+
+| Fase | Idade de referência | Experiências |
+|---|---:|---|
+| Bebê | 0–2 | Cuidados e desenvolvimento |
+| Criança | 3–11 | Escola, brincadeiras, família e amizades |
+| Adolescente | 12–17 | Identidade, estudos, autonomia e escolhas |
+| Adulto | 18–59 | Trabalho, relacionamentos, família e responsabilidades |
+| Idoso | 60+ | Saúde, aposentadoria, relações e legado |
+
+As fases e idades poderão ser adaptadas ao contexto histórico, cultural e às regras finais do jogo.
+
+## 8. Escolhas, eventos e consequências
+
+Uma mecânica central será apresentar situações e permitir que o jogador escolha como agir.
+
+Exemplo: uma família enfrenta dificuldades financeiras. O jogador poderá priorizar a educação, ajudar nas tarefas familiares ou mudar de cidade. Cada opção poderá afetar recursos, educação, relações, bem-estar e oportunidades futuras.
+
+Regras propostas:
+
+1. Escolhas podem produzir efeitos imediatos.
+2. Algumas consequências podem aparecer meses ou anos depois.
+3. Decisões podem abrir ou fechar oportunidades.
+4. Resultados dependem do contexto, não apenas da opção selecionada.
+5. Alguns eventos podem ser aleatórios, respeitando plausibilidade e contexto.
+6. Nem tudo estará sob controle do jogador.
+
+O sistema deve considerar idade, local, época, família, atributos, necessidades e histórico antes de determinar resultados.
+
+## 9. Mundo Vivo
+
+O mundo deverá evoluir durante a vida do personagem. Áreas possíveis:
+
+- Política: governos, leis e instituições.
+- Economia: crescimento, crises, preços e emprego.
+- Saúde: doenças, epidemias e avanços médicos.
+- Tecnologia: invenções e novas ferramentas.
+- Educação: acesso e mudanças no ensino.
+- Cultura: costumes, movimentos e tendências.
+- Segurança: conflitos e períodos de paz.
+- Meio ambiente: secas, enchentes e mudanças climáticas.
+- Esportes: competições e acontecimentos esportivos.
+
+### História real e história alternativa — pendente
+
+Foi sugerido um modelo híbrido: começar com referências históricas reais, permitindo que decisões e eventos do jogo criem rumos alternativos. **Essa proposta ainda não foi confirmada pelo usuário.**
+
+## 10. Relacionamentos
+
+O personagem poderá desenvolver relações com pais, irmãos, avós, amigos, professores, colegas, parceiros, cônjuges, filhos, vizinhos e colegas de trabalho.
+
+As relações poderão mudar conforme as escolhas e acontecimentos. Possíveis experiências: amizades, conflitos, reconciliações, namoro, casamento, filhos, convivência familiar e apoio em momentos difíceis.
+
+## 11. Álbum pessoal — “Minha Vida”
+
+**Ideia aceita pelo usuário:** o personagem terá um álbum chamado **Minha Vida**, que registra sua trajetória por meio de cartas.
+
+Cada acontecimento importante poderá gerar uma carta exclusiva. Exemplos:
+
+- Identidade: nascimento, signo, nacionalidade, cidade natal, época e time favorito.
+- Infância: primeira casa, aniversário, escola, amizade e viagem.
+- Juventude: conquista, primeiro amor, formatura e primeiro emprego.
+- Vida adulta: casamento, filhos, profissão, casa, patrimônio e viagens.
+- Conquistas: prêmios, realizações, descobertas e contribuições.
+- Acontecimentos difíceis: mudança, perda, doença, acidente e superação.
+
+As cartas deverão representar acontecimentos que realmente ocorreram naquela vida simulada. Nem todos os personagens terão as mesmas cartas.
+
+## 12. Trabalho e economia — módulo a detalhar
+
+Possíveis elementos:
+
+- Dinheiro, renda e despesas.
+- Alimentação, moradia, transporte, educação e saúde.
+- Estudos, profissões e emprego.
+- Empreendedorismo, poupança e patrimônio.
+- Oportunidades condicionadas à época e à região.
+
+Este módulo foi identificado como parte da visão geral, mas suas regras ainda não foram definidas.
+
+## 13. Morte, registro da vida e gerações
+
+A vida poderá chegar ao fim por envelhecimento ou outros acontecimentos coerentes com a simulação. Ao terminar, o jogo registrará:
+
+- Idade e contexto da morte.
+- Família e descendentes.
+- Profissões e conquistas.
+- Patrimônio.
+- Relacionamentos.
+- Eventos importantes.
+- Impacto na comunidade.
+- Cartas da coleção pessoal.
+
+**Continuação por gerações:** foi proposta a possibilidade de iniciar uma nova vida como descendente, herdando parte da história, relações ou patrimônio. A regra exata ainda precisa ser decidida.
+
+## 14. Ciclo geral de jogo proposto
+
+1. Nascimento: escolher país, local, época e data.
+2. Identidade: receber signo, preferências e cartas iniciais.
+3. Cuidados: acompanhar necessidades e participar da criação.
+4. Crescimento: atravessar infância, adolescência, vida adulta e velhice.
+5. Decisões: enfrentar eventos e consequências.
+6. Construção da vida: relacionamentos, estudos, trabalho, família e conquistas.
+7. Legado: registrar a trajetória e, possivelmente, continuar por uma nova geração.
+
+## 15. Módulos previstos
+
+| Módulo | Responsabilidade |
+|---|---|
+| Criação | Nascimento e identidade |
+| Tempo | Dias, meses, anos e idades |
+| Mundo | Países, cidades, clima e história |
+| Necessidades | Fome, sede, sono, higiene, saúde e bem-estar |
+| Desenvolvimento | Crescimento, aprendizado e autonomia |
+| Eventos | Situações, escolhas e consequências |
+| Relacionamentos | Família, amizades e relações |
+| Economia | Dinheiro, trabalho e patrimônio |
+| Cartas | Álbum Minha Vida |
+| Gerações | Morte, descendentes e legado |
+
+Os módulos deverão compartilhar os mesmos dados do personagem. Exemplo: mudar de cidade deve atualizar localização, ambiente, oportunidades e contexto social.
+
+## 16. Princípios de design
+
+1. Cada vida deve ser diferente.
+2. O personagem começa como bebê.
+3. Época e localização definem desafios e oportunidades.
+4. O mundo reage às escolhas.
+5. Necessidades devem ter consequências.
+6. Autonomia aumenta com a idade.
+7. Cartas registram acontecimentos daquela vida.
+8. O mundo continua evoluindo.
+9. Decisões podem ter efeitos de longo prazo.
+10. A vida pode terminar, mas o legado permanece.
+11. A simulação respeita limitações históricas e tecnológicas.
+12. O contexto deve ser considerado antes de calcular consequências.
+
+## 17. Decisões ainda pendentes
+
+Estas perguntas não devem ser tratadas como decisões já tomadas:
+
+- **Passagem do tempo:** contínua, por acontecimentos ou híbrida.
+- **História mundial:** real, dinâmica ou híbrida com história alternativa.
+- **Controle do personagem:** menus e decisões, movimentação livre ou combinação.
+- **Dificuldade:** tranquila, realista ou sobrevivência difícil.
+- **Continuação após a morte:** encerrar a vida, continuar com descendente ou oferecer escolha.
+- **Regras detalhadas:** valores das necessidades, duração das fases, economia, probabilidades e equilíbrio.
+- **Escopo geográfico e histórico:** quais países, regiões e períodos serão simulados primeiro.
+
+## 18. Ordem sugerida de desenvolvimento futuro
+
+Somente depois de concluir o planejamento e receber autorização para implementação:
+
+1. Estrutura do personagem e nascimento.
+2. Sistema de tempo e mundo.
+3. Necessidades e cuidados.
+4. Crescimento e fases da vida.
+5. Eventos e consequências.
+6. Relacionamentos.
+7. Economia e profissões.
+8. Cartas Minha Vida.
+9. Morte, legado e gerações.
+10. Interface, equilíbrio e testes integrados.
+
+## 19. Estado e instruções para futuras sessões
+
+- Este arquivo é a memória de referência do conceito do **ATLAS — Simulador de Vida**.
+- Novas decisões do usuário deverão ser incorporadas aqui, mantendo explícita a diferença entre **definido**, **proposto** e **pendente**.
+- Não transformar sugestões do assistente em decisões do usuário sem confirmação.
+- Não confundir o simulador de vida com as funcionalidades já implementadas no ATLAS — Coleção de Cartas.
+- **Não alterar o jogo, seu código, interface ou dados enquanto o usuário estiver apenas reunindo ideias e definindo o projeto.**
+- Quando o usuário autorizar a implementação, primeiro auditar o estado atual do repositório e planejar a integração, preservando o jogo e seus recursos existentes.
