@@ -3,10 +3,12 @@ import {
   getCaregiver, getCareOptions, moveCharacter, performActivity, performCare, realMillisecondsToSimMinutes, setClockRunning
 } from "./domain.js";
 import { hasSavedWorld, loadWorld, saveWorld } from "./persistence.js";
+import { initOfflineSupport } from "./offline.js";
 import { CITY, cityTileAt, getCityPlace } from "./city.js";
-import { focusAtlasPlace, initializeAtlasMap, updateAtlasMapCharacters, updateAtlasMapPlaces } from "./geographic-map.js?v=16";
+import { focusAtlasPlace, initializeAtlasMap, updateAtlasMapCharacters, updateAtlasMapPlaces } from "./geographic-map.js?v=17";
 
 const byId = (id) => document.getElementById(id);
+initOfflineSupport();
 const state = { world: null, selectedId: null, activeTab: "worldPanel", lastTickAt: 0, lastSaveAt: 0, toastTimer: null, selectedCityPlaceId: "prefeitura", cityInteriorOpen: false };
 const startScreen = byId("startScreen");
 const gameScreen = byId("gameScreen");
