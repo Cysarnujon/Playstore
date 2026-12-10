@@ -83,3 +83,16 @@ A aba **Cidade** agora carrega uma visualização mundial baseada em OpenStreetM
 - Vale do Sol e os salvamentos antigos permanecem preservados.
 
 A arquitetura e o plano de execução estão em [MAPA-MUNDIAL-ARQUITETURA.md](./MAPA-MUNDIAL-ARQUITETURA.md). A especificação regional anterior está preservada como histórico em [MAPA-GEOGRAFICO-ARQUITETURA.md](./MAPA-GEOGRAFICO-ARQUITETURA.md).
+
+
+## Funcionamento offline
+
+O ATLAS possui suporte offline progressivo por Service Worker:
+
+- Na primeira abertura com internet, o navegador prepara um cache dos arquivos essenciais do aplicativo.
+- Depois que esse preparo termina, a página pode ser aberta novamente sem conexão e a simulação continua usando os dados locais.
+- Os mundos permanecem salvos no IndexedDB do navegador, com fallback em localStorage. A atualização do cache não apaga esses dados.
+- O mapa mundial, os tiles cartográficos e a busca de lugares continuam dependendo da internet. O Service Worker não tenta baixar nem armazenar o planeta inteiro.
+- Abra o ATLAS online ao menos uma vez e aguarde a indicação de conexão. O navegador precisa oferecer suporte a Service Workers e o site deve estar em HTTPS (GitHub Pages atende a esse requisito).
+
+O cache é versionado como `atlas-app-shell-v1`. Ao mudar os arquivos essenciais em uma atualização futura, a versão deverá ser incrementada no `sw.js` para substituir o cache anterior.
