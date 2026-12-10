@@ -282,27 +282,42 @@ Somente depois de concluir o planejamento e receber autorização para implement
 
 ## 20. Integração futura entre jogadores e nascimento como filho de outro personagem
 
-**Nova ideia apresentada pelo usuário — recurso futuro, ainda sem jogadores ativos.**
+**Ideia apresentada pelo usuário — recurso futuro, ainda sem jogadores ativos.**
 
-A visão futura é que novos jogadores possam entrar no mundo do ATLAS por meio de personagens que já existem. Em vez de criar um personagem isolado, o novo personagem poderá nascer como filho de um personagem pertencente a um jogador que já está no jogo.
+A visão futura é que novos jogadores possam entrar no mundo do ATLAS por meio de personagens que já existem. Um novo personagem poderá nascer como filho de um personagem pertencente a um jogador que já está no jogo.
 
 Como ainda não há jogadores ativos, essa funcionalidade não faz parte da primeira etapa. Por enquanto, o jogo deve permitir construir e testar vidas sem depender de uma comunidade ou de outros jogadores.
 
-### Funcionamento imaginado para o futuro
+### Funcionamento inicialmente imaginado
 
 - Jogadores existentes terão seus próprios personagens e famílias.
-- Quando uma nova pessoa entrar no jogo, poderá ser integrada à família de um personagem já existente como filho.
+- Um personagem controlado por jogador poderá ter filhos; a criança poderá ser controlada por outro jogador.
 - O novo personagem começará como bebê e passará pelas regras normais de nascimento, necessidades, cuidados, crescimento e escolhas.
-- Os pais poderão ser personagens controlados por outros jogadores; a criança será controlada pelo novo jogador.
 - A relação familiar deverá fazer parte do sistema de parentesco, histórico e álbum Minha Vida.
 - O nascimento deverá respeitar a época, localização, situação familiar e linha do tempo do mundo em que os pais vivem.
 
+### 20.1. Nascimento como consequência da vida — esclarecimento do usuário
+
+**Regra conceitual esclarecida pelo usuário:** a entrada de um novo jogador não deve provocar automaticamente um nascimento. O mundo deve primeiro ter uma vida e acontecimentos que justifiquem aquele nascimento.
+
+Exemplo de funcionamento futuro:
+
+1. Dois personagens adultos, controlados por jogadores existentes, podem desenvolver um relacionamento.
+2. Eles podem decidir ter filhos ou pode ocorrer uma gravidez não planejada, conforme as regras da simulação.
+3. Se ocorrer uma gravidez, o mundo acompanha sua evolução e o nascimento acontece como consequência dos acontecimentos da vida dos personagens.
+4. O bebê passa a existir no mundo independentemente de já haver alguém esperando para controlá-lo.
+5. Quando houver um novo jogador disponível e uma oportunidade compatível, esse jogador poderá assumir o papel daquele bebê e viver sua trajetória desde o nascimento.
+6. Se nenhum novo jogador assumir o bebê, ele continua existindo como personagem simulado pelo próprio jogo, sem interromper a história da família.
+
+Portanto, **criar uma conta ou entrar no jogo não gera automaticamente uma gravidez nem faz alguém nascer como filho de outro jogador**. A oportunidade de controlar um bebê surge a partir dos nascimentos que realmente acontecem no mundo simulado. A entrada de jogadores deve se adaptar à vida do mundo, e não obrigar o mundo a criar filhos para acomodar novas contas.
+
 ### Questões ainda não definidas
 
-- Como escolher ou encontrar os pais.
-- Se o nascimento será solicitado, combinado ou gerado por regras do mundo.
+- Como um novo jogador poderá encontrar ou receber a oportunidade de assumir um bebê disponível.
+- Se a oportunidade será oferecida por ordem de nascimento, compatibilidade, escolha ou outro critério.
 - Como lidar com a diferença entre o tempo de jogo dos pais e do novo jogador.
-- Como representar consentimento, privacidade e limites de interação entre jogadores.
+- Como representar consentimento, privacidade e limites de interação entre jogadores adultos.
+- Como tratar gravidez, acompanhamento, nascimento e situações inesperadas de modo coerente e respeitoso.
 - O que acontece se o jogador responsável pelo pai ou pela mãe ficar inativo ou sair do jogo.
 - Se irmãos e outros parentes poderão ser controlados por jogadores diferentes ou por personagens simulados.
 
