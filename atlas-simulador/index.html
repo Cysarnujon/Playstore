@@ -7,6 +7,7 @@
   <meta name="description" content="ATLAS — protótipo de simulador de vida.">
   <title>ATLAS — Simulador de Vida</title>
   
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -106,7 +107,7 @@
           <div><p class="eyebrow">MAPA GEOGRÁFICO REAL</p><h2>Joaçaba e Herval d’Oeste</h2></div>
           <span class="small-muted">Mapa navegável</span>
         </div>
-        <p class="city-intro">Explore o mapa geográfico real de Joaçaba e Herval d’Oeste. Arraste para navegar, use os controles de zoom e alterne entre as visões plana e 3D.</p>
+        <p class="city-intro">Explore o mapa real de Joaçaba e Herval d’Oeste. Veja ruas, bairros, rio e pontos do território. Arraste o mapa e use + e − para aproximar.</p>
         <div class="atlas-map-toolbar">
           <button id="atlasMapCenter" class="button button-small button-secondary" type="button">Recarregar mapa</button>
           
@@ -115,7 +116,7 @@
         </div>
         <div id="atlasRealMap" class="atlas-real-map" role="region" aria-label="Mapa geográfico interativo de Joaçaba e Herval d’Oeste"></div>
         <p id="atlasMapStatus" class="atlas-map-status" role="status">O mapa interativo será carregado ao abrir esta área.</p>
-        <p class="atlas-map-credit">Dados © OpenStreetMap contributors · Mapa por OpenFreeMap / OpenMapTiles.</p>
+        <p class="atlas-map-credit">Dados cartográficos © OpenStreetMap contributors.</p>
         <div class="section-heading">
           <div><p class="eyebrow">CENÁRIO ORIGINAL DO JOGO</p><h2>Vale do Sol</h2></div>
           <span class="small-muted">Cidade fictícia preservada</span>
@@ -185,6 +186,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   </main>
   
-  <script type="module" src="./src/main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="./src/main.js?v=6"></script>
 </body>
 </html>
