@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f4f5f2">
   <meta name="description" content="ATLAS — protótipo de simulador de vida.">
   <title>ATLAS — Simulador de Vida</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -102,6 +103,23 @@
       
       <section id="cityPanel" class="tab-panel" hidden>
         <div class="section-heading">
+          <div><p class="eyebrow">MAPA GEOGRÁFICO REAL</p><h2>Joaçaba e Herval d’Oeste</h2></div>
+          <span class="small-muted">Mapa navegável</span>
+        </div>
+        <p class="city-intro">Explore as ruas, bairros, rios e construções reais da região. Arraste para mover, use os controles para aproximar e incline a câmera para visualizar os edifícios em 3D.</p>
+        <div class="atlas-map-toolbar">
+          <button id="atlasMapCenter" class="button button-small button-secondary" type="button">Centralizar região</button>
+          <button id="atlasMapFlat" class="button button-small button-secondary" type="button">Visão plana</button>
+          <button id="atlasMap3d" class="button button-small button-secondary" type="button">Visão 3D</button>
+        </div>
+        <div id="atlasRealMap" class="atlas-real-map" role="region" aria-label="Mapa geográfico interativo de Joaçaba e Herval d’Oeste"></div>
+        <p id="atlasMapStatus" class="atlas-map-status" role="status">O mapa será carregado ao abrir esta área.</p>
+        <p class="atlas-map-credit">Mapa: OpenFreeMap · OpenMapTiles · Dados © OpenStreetMap contributors.</p>
+        <div class="section-heading">
+          <div><p class="eyebrow">CENÁRIO ORIGINAL DO JOGO</p><h2>Vale do Sol</h2></div>
+          <span class="small-muted">Cidade fictícia preservada</span>
+        </div>
+        <div class="section-heading">
           <div><p class="eyebrow">PRIMEIRA CIDADE</p><h2>Vale do Sol</h2></div>
           <span class="small-muted">Mapa urbano</span>
         </div>
@@ -169,6 +187,7 @@
     </section>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   </main>
+  <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>
