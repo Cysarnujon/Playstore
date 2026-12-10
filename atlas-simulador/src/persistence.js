@@ -1,5 +1,6 @@
 const DATABASE_NAME = "atlas-life-simulator";
 const DATABASE_VERSION = 1;
+const FALLBACK_KEY = "atlas-life-simulator-world";
 
 function requestResult(request) {
   return new Promise((resolve, reject) => {
@@ -17,7 +18,7 @@ function transactionDone(transaction) {
 }
 
 export function openDatabase() {
-  if (!("indexedDB" in globalThis)) return Promise.reject(new Error("Este navegador não oferece IndexedDB."));
+  if (!globalThis.indexedDB) return Promise.reject(new Error("IndexedDB indisponível."));
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION);
     request.onupgradeneeded = () => {
@@ -27,33 +28,59 @@ export function openDatabase() {
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error || new Error("Não foi possível abrir o banco local."));
-    request.onblocked = () => reject(new Error("Feche outras abas do ATLAS para atualizar o armazenamento."));
+    request.onblocked = () => reject(new Error("O banco local está bloqueado."));
   });
 }
 
-export async function saveWorld(world) {
-  const database = await openDatabase();
+function saveFallback(world) {
   try {
+    localStorage.setItem(FALLBACK_KEY, JSON.stringify(world));
+    return true;
+  } catch {
+    throw new Error("Não foi possível salvar neste navegador. Verifique o espaço disponível.");
+  }
+}
+
+function loadFallback() {
+  try {
+    const raw = localStorage.getItem(FALLBACK_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveWorld(world) {
+  let database;
+  try {
+    database = await openDatabase();
     const transaction = database.transaction(["worlds", "metadata"], "readwrite");
     transaction.objectStore("worlds").put(world);
     transaction.objectStore("metadata").put({ key: "activeWorldId", value: world.id });
     await transactionDone(transaction);
+    try { localStorage.setItem(FALLBACK_KEY, JSON.stringify(world)); } catch { /* IndexedDB já salvou com sucesso. */ }
     return true;
+  } catch {
+    return saveFallback(world);
   } finally {
-    database.close();
+    if (database) database.close();
   }
 }
 
 export async function loadWorld() {
-  const database = await openDatabase();
+  let database;
   try {
+    database = await openDatabase();
     const read = database.transaction("metadata", "readonly");
     const metadata = await requestResult(read.objectStore("metadata").get("activeWorldId"));
-    if (!metadata) return null;
+    if (!metadata) return loadFallback();
     const transaction = database.transaction("worlds", "readonly");
-    return await requestResult(transaction.objectStore("worlds").get(metadata.value)) || null;
+    const world = await requestResult(transaction.objectStore("worlds").get(metadata.value));
+    return world || loadFallback();
+  } catch {
+    return loadFallback();
   } finally {
-    database.close();
+    if (database) database.close();
   }
 }
 
