@@ -71,17 +71,15 @@ A primeira cidade do ATLAS foi criada como cenário urbano inicial, com mapa pr�
 
 **Limite desta etapa:** mapa, bairros, pontos de interesse e interiores são uma primeira camada visual e explorável. Ainda não representam simulação funcional de serviços nem deslocamento de personagens pela cidade.
 
-## Mapa geográfico regional 3D
+## Mapa geográfico mundial
 
-A arquitetura aprovada para substituir progressivamente a cidade fictícia por um mapa real de Joaçaba e Herval d’Oeste está documentada em [MAPA-GEOGRAFICO-ARQUITETURA.md](./MAPA-GEOGRAFICO-ARQUITETURA.md). O documento define tecnologias, separação entre geografia e simulação, migração compatível, funcionamento offline regional, fases e critérios de aceitação.
+A aba **Cidade** agora carrega uma visualização mundial baseada em OpenStreetMap, usando MapLibre GL JS e o estilo Liberty do OpenFreeMap. O mapa começa com o planeta inteiro e permite navegar, ampliar até ruas e edifícios onde houver dados e pesquisar lugares em diferentes países.
 
+- O escopo é mundial: Joaçaba e Herval d’Oeste são apenas locais possíveis dentro do planeta.
+- O mapa carrega dados pela internet conforme a área e o nível de zoom; não baixa o planeta inteiro no aparelho.
+- A busca geográfica usa o serviço Photon.
+- A cartografia informa © OpenStreetMap contributors; cobertura e detalhes variam por região.
+- A integração de personagens com locais reais, rotas e downloads offline por região ainda será desenvolvida.
+- Vale do Sol e os salvamentos antigos permanecem preservados.
 
-## Mapa geográfico real — primeira integração
-
-A aba **Cidade** agora inclui um mapa interativo real de Joaçaba e Herval d’Oeste, carregado sob demanda quando a área é aberta. O motor MapLibre GL JS usa o estilo Liberty do OpenFreeMap, baseado em dados OpenStreetMap, sem chave de API. Inclui navegação, zoom, rotação, inclinação da câmera e controles para visão plana/3D. A camada de edifícios é ativada em níveis de zoom próximos, conforme a cobertura disponível.
-
-- A cidade fictícia Vale do Sol continua preservada abaixo do mapa real.
-- Esta primeira integração depende de internet para buscar estilo e dados cartográficos.
-- A visualização 3D depende da existência de edifícios mapeados na região; alturas ausentes recebem altura visual estimada.
-- O modo offline regional, rotas e ligação dos personagens a endereços reais ainda serão etapas posteriores.
-- Créditos cartográficos: OpenFreeMap, OpenMapTiles e OpenStreetMap contributors. Consulte [OpenFreeMap](https://openfreemap.org/) e [OpenStreetMap Copyright](https://www.openstreetmap.org/copyright).
+A arquitetura e o plano de execução estão em [MAPA-MUNDIAL-ARQUITETURA.md](./MAPA-MUNDIAL-ARQUITETURA.md). A especificação regional anterior está preservada como histórico em [MAPA-GEOGRAFICO-ARQUITETURA.md](./MAPA-GEOGRAFICO-ARQUITETURA.md).
