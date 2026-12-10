@@ -44,3 +44,6 @@ Os efeitos e taxas são parâmetros iniciais de protótipo e poderão ser balanc
 A primeira etapa de movimentação e atividades foi integrada ao protótipo. O personagem selecionado pode caminhar um quadrado por vez; obstáculos, limites e ocupação são validados no domínio. Alex pode descansar, preparar alimento, arrumar a casa e brincar com Lia. Quando uma necessidade de Lia chega a 30 ou menos, Alex procura um caminho livre até ela e presta cuidado ao alcançar uma posição adjacente. Movimentos, atividades e cuidados autônomos geram eventos e são salvos no mundo.
 
 **Limites:** ainda não há animação contínua, agenda diária ou rotinas completas para vários NPCs. Próxima etapa: horários, destinos, interesses e atividades com duração/progresso mais ricos.
+
+
+As atividades agora têm efeitos visíveis: descansar recupera energia de Alex; preparar alimento acrescenta uma porção ao estoque; arrumar a casa aumenta a limpeza; brincar aumenta a tranquilidade de Lia. A ficha de Alex mostra energia, estoque de alimentos e limpeza. A linha do tempo usa títulos próprios para movimento, atividade e cuidado autônomo.
