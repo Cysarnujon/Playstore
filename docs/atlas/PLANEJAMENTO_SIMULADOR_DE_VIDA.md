@@ -958,8 +958,56 @@ Cada fase termina com critérios de aceitação, testes automatizados e demonstr
 
 ### 25.27. Itens que continuam sendo validações, não lacunas sem resposta
 
-A especificação funcional agora cobre todos os grupos identificados na auditoria. Permanecem decisões de produto e calibração que precisam da confirmação do usuário ou de testes: velocidade do tempo, primeiro país/região/época, estilo de controle, dificuldade, continuação após a morte, parâmetros numéricos, escala de população e plataforma/arquitetura técnica final.
+A especificação funcional agora cobre todos os grupos identificados na auditoria. Permanecem decisões de produto e calibração que precisam da confirmação do usuário ou de testes: velocidade do tempo, primeiro país/região/época, estilo de controle, dificuldade, continuação após a morte, parâmetros numéricos, escala de população e plataforma de publicação e parâmetros finais de desempenho. A arquitetura técnica recomendada está registrada na seção 28 e em `ARQUITETURA_TECNICA.md`.
 
 Até essas escolhas serem validadas, usar os princípios e fluxos desta versão-base como referência de planejamento, sem assumir que são decisões finais do usuário. Não bloquear o detalhamento dos demais sistemas por causa dessas escolhas.
 
 **Critério para encerrar o planejamento:** cada módulo deve ter objetivo, dados, regras, dependências, efeitos, riscos, critérios de aceitação e fase de entrega. A implementação só começa com autorização específica do usuário.
+
+
+## 28. Arquitetura técnica
+
+A arquitetura técnica completa está no documento separado **[`docs/atlas/ARQUITETURA_TECNICA.md`](ARQUITETURA_TECNICA.md)**. Esta seção mantém o resumo de continuidade.
+
+### 28.1. Decisão de separação
+
+- O simulador será criado futuramente em `atlas-simulador/`, separado de `cartas/index.html`.
+- A coleção de cartas é um projeto existente e não será substituída nem modificada para construir o simulador.
+- O repositório continuará hospedando experiências web independentes.
+
+### 28.2. Base tecnológica recomendada
+
+- TypeScript + ES Modules.
+- Vite para build estático.
+- HTML, CSS e TypeScript sem framework pesado no primeiro protótipo.
+- IndexedDB para salvamento local.
+- localStorage apenas para preferências pequenas.
+- Vitest para testes unitários e Playwright para testes de navegador.
+- GitHub Actions para verificação automatizada quando o código for autorizado.
+- GitHub Pages como hospedagem inicial, se a configuração do repositório permitir.
+
+Essas tecnologias são propostas técnicas recomendadas, não decisões irreversíveis. A validação final ocorre antes da implementação.
+
+### 28.3. Estilo arquitetural
+
+Usar monólito modular no navegador, separado em domínio, aplicação, infraestrutura e interface. O domínio não dependerá de HTML, navegador, IndexedDB ou rede. A interface só altera o mundo por casos de uso validados.
+
+### 28.4. Persistência e integridade
+
+IndexedDB será a fonte de persistência do modo individual. Operações de compra, venda, produção e construção deverão ser atômicas. Contas terão lançamentos rastreáveis; itens e recompensas terão origem. Salvamentos serão versionados, migráveis, exportáveis e recuperáveis.
+
+### 28.5. Simulação
+
+Um relógio central do mundo será injetável e testável. O motor processará comandos, validará condições, aplicará efeitos, registrará eventos e agendará consequências. A aleatoriedade usará semente persistida por mundo para permitir testes reproduzíveis. A política final de tempo e offline continua pendente de validação.
+
+### 28.6. Primeiro protótipo técnico
+
+A primeira fatia vertical será pequena: mundo local, bebê, responsável NPC, necessidades, cuidados, relógio controlado, eventos, memórias, resumo da vida e salvamento/recuperação.
+
+Mapa amplo, marketplace, multiplayer, empresas, construção avançada e população em grande escala ficam fora desse primeiro protótipo.
+
+### 28.7. Qualidade e segurança
+
+Cada etapa exige testes unitários, integração, persistência, regressão e build. O multiplayer só poderá ser considerado depois de o modo individual estar estável e de haver projeto de segurança próprio.
+
+**Estado:** arquitetura técnica documentada; nenhuma implementação foi iniciada. Próxima etapa: detalhar o modelo de dados e os casos de uso do protótipo vertical, validar as decisões mínimas de produto e apresentar o escopo para autorização específica.
