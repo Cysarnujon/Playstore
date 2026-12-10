@@ -1,9 +1,27 @@
 const CENTER = [-51.5034, -27.1726];
 let mapInstance = null;
 let mapStatus = null;
+let fallbackShown = false;
 
 function status(message) {
   if (mapStatus) mapStatus.textContent = message;
+}
+
+function showFallbackMap() {
+  const container = document.getElementById("atlasRealMap");
+  if (!container || fallbackShown) return;
+  fallbackShown = true;
+  try { mapInstance?.remove(); } catch (_) {}
+  mapInstance = null;
+  container.replaceChildren();
+  const frame = document.createElement("iframe");
+  frame.title = "Mapa interativo de Joaçaba e Herval d’Oeste";
+  frame.src = "https://www.openstreetmap.org/export/embed.html?bbox=-51.56%2C-27.22%2C-51.45%2C-27.12&layer=mapnik&marker=-27.1726%2C-51.5034";
+  frame.loading = "lazy";
+  frame.referrerPolicy = "no-referrer-when-downgrade";
+  frame.style.cssText = "width:100%;height:100%;border:0;display:block";
+  container.append(frame);
+  status("Mapa alternativo carregado · modo 2D · OpenStreetMap. O 3D não está disponível neste navegador.");
 }
 
 function add3DBuildings(map) {
@@ -37,11 +55,13 @@ export function initializeAtlasMap() {
   if (!container) return;
   mapStatus = document.getElementById("atlasMapStatus");
   if (!window.maplibregl) {
-    status("Não foi possível carregar o motor do mapa. Verifique a conexão e recarregue a página.");
+    showFallbackMap();
     return;
   }
   if (!mapInstance) {
     status("Carregando mapa real de Joaçaba e Herval d’Oeste…");
+    fallbackShown = false;
+    try {
     mapInstance = new window.maplibregl.Map({
       container,
       style: "https://tiles.openfreemap.org/styles/liberty",
@@ -55,14 +75,21 @@ export function initializeAtlasMap() {
     });
     mapInstance.addControl(new window.maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
     mapInstance.addControl(new window.maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-left");
+    let mapLoaded = false;
     mapInstance.on("load", () => {
+      mapLoaded = true;
       add3DBuildings(mapInstance);
       status("Mapa carregado · Joaçaba e Herval d’Oeste · dados OpenStreetMap");
     });
+    setTimeout(() => { if (!mapLoaded) showFallbackMap(); }, 12000);
     mapInstance.on("error", (event) => {
       if (event?.error) console.warn("ATLAS mapa:", event.error);
-      if (!mapInstance?.loaded()) status("Carregando dados do mapa… Se demorar, confira sua conexão.");
+      if (!mapLoaded) status("O mapa 3D está demorando. Tentando abrir a versão 2D…");
     });
+    } catch (error) {
+      console.error("ATLAS: falha ao iniciar o mapa 3D.", error);
+      showFallbackMap();
+    }
   } else {
     mapInstance.resize();
   }
