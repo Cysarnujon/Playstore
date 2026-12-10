@@ -526,3 +526,19 @@ A representação visual inicial pode ser simples, em 2D e com poucos elementos.
 A coleção existente em `cartas/index.html` continua sendo uma experiência própria. O simulador não importará seu armazenamento nem dependerá de seus componentes internos. Uma integração futura será uma decisão separada, com contrato de dados, migração quando necessária e testes que comprovem a ausência de regressões.
 
 **Estado:** arquitetura híbrida especificada em nível conceitual. O modelo detalhado de dados, os componentes visuais e os casos de uso serão refinados antes da implementação.
+
+
+## 22. Modelo de dados e casos de uso do protótipo híbrido
+
+O detalhamento operacional das entidades, invariantes, projeções de interface, comandos, consultas, casos de uso e testes está em `docs/atlas/MODELO_DE_DADOS_E_CASOS_DE_USO.md`.
+
+A arquitetura adota as seguintes regras:
+- World, Character, NeedState, CareRelationship, WorldLocation, WorldEvent, Memory, ScheduledEvent e SaveMetadata compõem o modelo mínimo do protótipo.
+- CharacterCardView e WorldSceneView são projeções de leitura, não fontes de verdade nem entidades duplicadas.
+- SelectionContext mantém seleção transitória por IDs estáveis ao alternar entre cartas e mundo.
+- `FulfillNeed` é o mesmo caso de uso independentemente de a interação começar pela carta ou pelo cenário.
+- Consultas são sem efeitos colaterais; comandos possuem identificador idempotente para impedir duplicação.
+- Testes comparam o resultado da mesma ação iniciada pelas duas apresentações.
+- O primeiro cenário é um bebê, um responsável NPC, um local inicial, necessidades essenciais, cuidados, relógio controlado, eventos, memórias e persistência.
+
+**Regra de implementação:** consultar o documento de modelo de dados antes de criar entidades ou telas. Se a implementação divergir, atualizar primeiro a especificação e preservar a regra de fonte única de verdade.
