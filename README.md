@@ -57,7 +57,7 @@ Os pilares deverão funcionar conectados, formando um ciclo de vida e sociedade:
 
 Nesse marco, os cinco pilares foram registrados e a visão de simular uma sociedade inteira foi confirmada. O trabalho realizado foi documental: nenhum dos cinco pilares foi implementado no código do jogo.
 
-**Etapa atual:** visão híbrida confirmada; especificação funcional e arquitetura técnica em atualização para contemplar cartas interativas + mundo visual sincronizados. Próxima atividade: detalhar o modelo de dados e os casos de uso do protótipo vertical já considerando as duas representações.
+**Etapa atual:** visão híbrida confirmada; especificação funcional, arquitetura técnica, modelo de dados e casos de uso do protótipo documentados. Próxima atividade: fechar decisões de produto sobre relógio, controle e representação visual; depois apresentar escopo final para autorização específica de implementação.
 
 ## Próximos passos — ordem de trabalho
 
@@ -65,7 +65,7 @@ A continuidade deve seguir esta sequência, atualizando este README e o document
 
 - [x] **1. Direção principal do produto:** simulador híbrido com cartas como interface e mundo visual sincronizado. Permanecem pendentes tempo, controle detalhado, cenário inicial, dificuldade, legado, plataforma e limites de conteúdo.
 - [x] **2. Arquitetura técnica:** documentar tecnologias propostas, separação do projeto, módulos, persistência, motor de simulação, testes, segurança e fases técnicas. Documento: `docs/atlas/ARQUITETURA_TECNICA.md`.
-- [ ] **3. Arquitetura da experiência híbrida + modelo de dados:** detalhar cartas interativas, mundo visual, sincronização de estado, campos, tipos, relações, invariantes e comandos do protótipo vertical.
+- [x] **3. Arquitetura da experiência híbrida + modelo de dados:** cartas interativas, mundo visual, sincronização, entidades, relações, invariantes, comandos, consultas e testes do protótipo documentados.
 - [ ] **4. Validação do protótipo:** confirmar cenário inicial, tempo, controle, avanço offline e critérios de aceitação.
 - [ ] **5. Autorização de implementação:** apresentar escopo, riscos e alterações previstas para aprovação específica do usuário.
 - [ ] **6. Construção por fases:** implementar e validar uma fase de cada vez, preservando o ATLAS — Coleção de Cartas.
@@ -197,6 +197,12 @@ O usuário confirmou em 10/12/2026 que o ATLAS terá os dois elementos: cartas c
 As cartas poderão representar personagens, locais, casas, objetos, profissões, habilidades, missões e acontecimentos, conforme regras futuras. O mundo visual permitirá observar locais, deslocamentos, rotinas e acontecimentos. As cartas não substituem o mundo, e o mundo não elimina a interface por cartas.
 
 A coleção atual em `cartas/index.html` permanece preservada e independente nesta etapa. Não assumir que seus baralhos, cartas ou armazenamento serão automaticamente compartilhados com o simulador. Uma integração futura deverá ser especificada por contratos de dados e testes de não regressão.
+
+## Modelo de dados e casos de uso do protótipo
+
+O modelo inicial define uma única fonte de verdade para o mundo. Cartas e mundo visual são projeções sincronizadas; as duas interfaces usam os mesmos casos de uso. O primeiro fluxo validará um bebê, um responsável NPC, necessidades, cuidados, relógio, eventos, memórias e salvamento. O documento também define IDs estáveis, invariantes, comandos idempotentes, casos de uso e testes de aceitação. Nenhum código foi implementado nesta etapa.
+
+Documento: [Modelo de Dados e Casos de Uso](docs/atlas/MODELO_DE_DADOS_E_CASOS_DE_USO.md).
 
 ## Documentos principais de planejamento
 
