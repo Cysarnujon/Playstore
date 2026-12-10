@@ -32,13 +32,14 @@ export function createWorld(name = "Meu primeiro mundo", idFactory = makeId, now
   };
   const caregiver = {
     id: caregiverId, worldId, displayName: "Alex", characterKind: "npc", lifeStage: "adulto",
-    currentLocationId: homeId, position: { x: 5, y: 2 }, status: "disponível", available: true
+    currentLocationId: homeId, position: { x: 5, y: 2 }, status: "disponível", available: true, energy: 70
   };
   return {
     schemaVersion: 1, id: worldId, name: String(name || "Meu primeiro mundo").slice(0, 40),
     createdAt: now, savedAt: now, simMinutes: 0,
     clock: { running: true, realToSim: 10 },
-    location: { id: homeId, worldId, name: "Casa", width: 8, height: 6, type: "home", decorations: [
+    resources: { foodServings: 0 },
+    location: { id: homeId, worldId, name: "Casa", width: 8, height: 6, type: "home", cleanliness: 80, decorations: [
       { id: idFactory(), name: "Cozinha", icon: "🍽️", x: 6, y: 1 },
       { id: idFactory(), name: "Berço", icon: "🛏️", x: 1, y: 1 },
       { id: idFactory(), name: "Banheiro", icon: "🛁", x: 1, y: 4 },
@@ -211,6 +212,12 @@ export function performActivity(worldInput, characterId, activityId, commandId, 
     const target = advanced.characters.find((item) => item.id === baby.id);
     target.calm = clamp(target.calm + 10);
   }
+  if (activityId === "rest") actor.energy = clamp((actor.energy ?? 70) + 25);
+  if (activityId === "prepare_food") {
+    advanced.resources ||= { foodServings: 0 };
+    advanced.resources.foodServings = (advanced.resources.foodServings || 0) + 1;
+  }
+  if (activityId === "tidy") advanced.location.cleanliness = clamp((advanced.location.cleanliness ?? 80) + 15);
   actor.status = activityId === "rest" ? "descansou" : activityId === "play" ? "brincou com Lia" : activityId === "tidy" ? "arrumou a casa" : "preparou alimento";
   advanced.processedCommandIds.push(commandId);
   appendEvent(advanced, "activity_completed", actor.displayName + " " + actor.status + ".", [actor.id], activityId === "play" && baby ? [baby.id] : [actor.id], options.idFactory || makeId);
