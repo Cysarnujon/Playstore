@@ -57,7 +57,7 @@ Os pilares deverão funcionar conectados, formando um ciclo de vida e sociedade:
 
 Nesse marco, os cinco pilares foram registrados e a visão de simular uma sociedade inteira foi confirmada. O trabalho realizado foi documental: nenhum dos cinco pilares foi implementado no código do jogo.
 
-**Etapa atual:** visão híbrida confirmada; especificação funcional, arquitetura técnica, modelo de dados e casos de uso do protótipo documentados. Próxima atividade: fechar decisões de produto sobre relógio, controle e representação visual; depois apresentar escopo final para autorização específica de implementação.
+**Etapa atual:** visão híbrida, especificação funcional, arquitetura técnica, modelo de dados e casos de uso documentados. As decisões de produto sobre relógio, controle, visualização e pausa ao fechar o jogo foram confirmadas e registradas nos três documentos. Próxima atividade: consolidar o escopo final do protótipo e apresentá-lo para autorização específica de implementação.
 
 ## Próximos passos — ordem de trabalho
 
@@ -66,7 +66,7 @@ A continuidade deve seguir esta sequência, atualizando este README e o document
 - [x] **1. Direção principal do produto:** simulador híbrido com cartas como interface e mundo visual sincronizado. Permanecem pendentes tempo, controle detalhado, cenário inicial, dificuldade, legado, plataforma e limites de conteúdo.
 - [x] **2. Arquitetura técnica:** documentar tecnologias propostas, separação do projeto, módulos, persistência, motor de simulação, testes, segurança e fases técnicas. Documento: `docs/atlas/ARQUITETURA_TECNICA.md`.
 - [x] **3. Arquitetura da experiência híbrida + modelo de dados:** cartas interativas, mundo visual, sincronização, entidades, relações, invariantes, comandos, consultas e testes do protótipo documentados.
-- [ ] **4. Validação do protótipo:** confirmar cenário inicial, tempo, controle, avanço offline e critérios de aceitação.
+- [x] **4. Decisões mínimas de produto:** relógio controlável com tempo correndo enquanto o jogo estiver aberto; cartas e mundo visual como controles equivalentes; mundo 2D visto de cima; simulação pausada ao fechar o jogo no primeiro protótipo. Cenário inicial e critérios finais ainda precisam ser consolidados.
 - [ ] **5. Autorização de implementação:** apresentar escopo, riscos e alterações previstas para aprovação específica do usuário.
 - [ ] **6. Construção por fases:** implementar e validar uma fase de cada vez, preservando o ATLAS — Coleção de Cartas.
 
@@ -120,15 +120,14 @@ Estes itens representam conteúdo e sistemas ainda a implementar ou expandir. A 
 
 Não assumir nenhuma destas opções sem discutir e registrar a decisão:
 
-- [ ] Passagem do tempo: contínua, por turnos/eventos ou híbrida.
 - [ ] História mundial: real, dinâmica ou híbrida com história alternativa.
-- [ ] Controle: menus e escolhas, movimentação livre ou combinação.
 - [ ] Dificuldade: tranquila, realista ou sobrevivência difícil.
 - [ ] Após a morte: encerrar, continuar com descendente ou oferecer escolha.
 - [ ] Escopo inicial de países, regiões e períodos históricos.
 - [ ] Quantidade de personagens e nível de detalhe da simulação.
 - [ ] Regras e balanceamento das necessidades, economia e probabilidades.
-- [ ] Persistência, salvamento, sincronização e funcionamento offline.
+- [ ] Política de simulação offline em fases futuras, limites e tratamento de eventos durante ausência.
+- [ ] Persistência, sincronização entre dispositivos e plataforma.
 - [ ] Regras detalhadas para adoção, proteção, parentesco e multiplayer.
 
 ## Como retomar em qualquer conversa
@@ -197,6 +196,17 @@ O usuário confirmou em 10/12/2026 que o ATLAS terá os dois elementos: cartas c
 As cartas poderão representar personagens, locais, casas, objetos, profissões, habilidades, missões e acontecimentos, conforme regras futuras. O mundo visual permitirá observar locais, deslocamentos, rotinas e acontecimentos. As cartas não substituem o mundo, e o mundo não elimina a interface por cartas.
 
 A coleção atual em `cartas/index.html` permanece preservada e independente nesta etapa. Não assumir que seus baralhos, cartas ou armazenamento serão automaticamente compartilhados com o simulador. Uma integração futura deverá ser especificada por contratos de dados e testes de não regressão.
+
+## Decisões de produto confirmadas — relógio, controles e mundo visual
+
+Em 10/12/2026, o usuário confirmou as decisões para o primeiro protótipo:
+
+- **Relógio:** híbrido e controlável. O mundo poderá correr enquanto o jogo estiver aberto, com comandos para pausar, continuar e avançar manualmente 1 hora, 6 horas ou 1 dia.
+- **Ao fechar o jogo:** a simulação ficará pausada no primeiro protótipo. O tempo offline não será processado nesta fase; uma política de continuidade offline poderá ser projetada posteriormente.
+- **Controles:** cartas interativas e mundo visual serão duas formas equivalentes de consultar e executar ações na mesma simulação.
+- **Visual:** mundo 2D visto de cima (top-down), priorizando leveza e usabilidade em celulares. Não implica pixel art ou estilo artístico específico.
+
+Essas escolhas definem a experiência inicial, sem declarar funcionalidades implementadas. O modelo de dados, o relógio e os testes deverão respeitar essa política; a coleção existente em `cartas/index.html` permanece independente.
 
 ## Modelo de dados e casos de uso do protótipo
 
