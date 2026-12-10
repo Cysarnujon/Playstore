@@ -1184,3 +1184,8 @@ A cena deixa de ser apenas estática com a entrega de movimentação manual, ati
 - Movimentos, atividades e cuidados autônomos entram na linha do tempo e são persistidos.
 
 **Limites:** passos discretos, sem animação contínua, agenda diária, múltiplos destinos ou sistema geral de atividades interrompíveis. Próxima evolução: rotinas por horário e personalidade, destinos/interesses, navegação entre cômodos e atividades com início, progresso, interrupção e conclusão.
+
+
+### Efeitos concretos das atividades
+
+A primeira versão também registra efeitos observáveis: descanso recupera energia de Alex; preparo de alimento adiciona uma porção ao estoque do mundo; arrumação melhora a limpeza da casa; brincadeira aumenta a tranquilidade de Lia. A ficha do responsável apresenta esses indicadores e a linha do tempo diferencia movimentação, atividade concluída e cuidado autônomo.
