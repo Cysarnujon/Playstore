@@ -105,3 +105,40 @@ test("o cenário inicial contém pontos residenciais dentro da grade", () => {
     assert.ok(item.y >= 0 && item.y < world.location.height);
   });
 });
+
+
+test("movimentação respeita limites, móveis e ocupação", async () => {
+  const { moveCharacter } = await import("../src/domain.js");
+  const world = createWorld("Movimento", deterministicIds());
+  const baby = getBaby(world);
+  const moved = moveCharacter(world, baby.id, 0, 1, "move-1");
+  assert.deepEqual(moved.world.characters.find((item) => item.id === baby.id).position, { x: 3, y: 3 });
+  assert.throws(() => moveCharacter(world, baby.id, -1, 0, "move-blocked"), /ocupado ou bloqueado/);
+  assert.throws(() => moveCharacter(world, baby.id, 0, -3, "move-out"), /direção por vez/);
+  assert.throws(() => moveCharacter(world, baby.id, 0, -1, "move-furniture"), /ocupado ou bloqueado/);
+});
+
+test("Alex realiza atividades e brincar aumenta a tranquilidade de Lia", async () => {
+  const { performActivity } = await import("../src/domain.js");
+  const world = createWorld("Atividades", deterministicIds());
+  const baby = getBaby(world);
+  const caregiver = world.characters.find((item) => item.characterKind === "npc");
+  caregiver.position = { x: 3, y: 1 };
+  const before = baby.calm;
+  const result = performActivity(world, caregiver.id, "play", "play-1");
+  assert.equal(result.world.simMinutes, 15);
+  assert.equal(getBaby(result.world).calm, before + 10);
+  assert.ok(result.world.events.some((event) => event.type === "activity_completed"));
+});
+
+test("responsável NPC se aproxima e cuida automaticamente quando uma necessidade fica crítica", () => {
+  const world = createWorld("Rotina", deterministicIds());
+  const baby = getBaby(world);
+  const caregiver = world.characters.find((item) => item.characterKind === "npc");
+  baby.needs.thirst = 20;
+  const first = advanceWorld(world, 1, { idFactory: deterministicIds() });
+  assert.deepEqual(first.characters.find((item) => item.id === caregiver.id).position, { x: 4, y: 2 });
+  const second = advanceWorld(first, 1, { idFactory: deterministicIds() });
+  assert.ok(getBaby(second).needs.thirst > getBaby(first).needs.thirst);
+  assert.ok(second.events.some((event) => event.type === "npc_care"));
+});
