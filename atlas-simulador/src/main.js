@@ -522,7 +522,26 @@ document.querySelectorAll("[data-move]").forEach((button) => {
 document.querySelectorAll(".time-button").forEach((button) => {
   button.addEventListener("click", () => advanceManual(Number(button.dataset.minutes)));
 });
-byId("createWorld").addEventListener("click", () => createNewWorld().catch((error) => notify(error.message)));
+byId("createWorld").addEventListener("click", async () => {
+  const button = byId("createWorld");
+  const notice = byId("storageNotice");
+  if (button.disabled) return;
+  button.disabled = true;
+  button.textContent = "Preparando o mundo…";
+  notice.textContent = "Verificando o salvamento e preparando a simulação…";
+  try {
+    await createNewWorld();
+  } catch (error) {
+    console.error("ATLAS: não foi possível criar o mundo", error);
+    notice.textContent = "Não foi possível criar o mundo: " + (error?.message || "erro inesperado");
+    notify(error?.message || "Não foi possível criar o mundo.");
+  } finally {
+    if (!state.world) {
+      button.disabled = false;
+      button.textContent = "Criar primeiro mundo";
+    }
+  }
+});
 byId("continueWorld").addEventListener("click", () => continueWorld().catch((error) => notify(error.message)));
 byId("clockToggle").addEventListener("click", toggleClock);
 byId("backToStart").addEventListener("click", goToStart);
