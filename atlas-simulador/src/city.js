@@ -24,7 +24,12 @@ export const CITY = {
     {id:"restaurante",name:"Restaurante da Praça",kind:"Alimentação",icon:"🍽️",x:2,y:11,neighborhood:"Centro",description:"Restaurante com salão, cozinha e atendimento.",rooms:["Salão","Balcão","Cozinha","Despensa","Banheiros"]},
     {id:"loja",name:"Loja de Roupas",kind:"Comércio",icon:"👕",x:6,y:11,neighborhood:"Bairro Comercial",description:"Loja de roupas, calçados e acessórios.",rooms:["Vitrine","Salão de vendas","Provadores","Caixa","Estoque"]},
     {id:"oficina",name:"Oficina Mecânica",kind:"Serviços",icon:"🔧",x:10,y:11,neighborhood:"Bairro Industrial",description:"Manutenção e reparação de automóveis e motocicletas.",rooms:["Recepção","Boxes de serviço","Área de ferramentas","Estoque de peças","Escritório"]},
-    {id:"quadra",name:"Centro Esportivo",kind:"Esporte e lazer",icon:"⚽",x:15,y:11,neighborhood:"Bairro Residencial",description:"Quadra, vestiários e espaço para atividades esportivas.",rooms:["Quadra poliesportiva","Arquibancada","Vestiário","Sala de atividades"]}
+    {id:"quadra",name:"Centro Esportivo",kind:"Esporte e lazer",icon:"⚽",x:15,y:11,neighborhood:"Bairro Residencial",description:"Quadra, vestiários e espaço para atividades esportivas.",rooms:["Quadra poliesportiva","Arquibancada","Vestiário","Sala de atividades"]},
+    {id:"casas",name:"Rua das Famílias",kind:"Residencial",icon:"🏠",x:0,y:11,neighborhood:"Bairro Residencial",description:"Trecho de rua com casas, calçadas, jardins e vizinhança.",rooms:["Casa térrea","Casa com quintal","Calçada","Jardim comunitário"]},
+    {id:"apartamentos",name:"Residencial das Flores",kind:"Moradia",icon:"🏢",x:13,y:11,neighborhood:"Bairro Residencial",description:"Conjunto de apartamentos com áreas comuns e pequenos jardins.",rooms:["Portaria","Hall","Apartamento modelo","Salão comum","Garagem","Jardim"]},
+    {id:"correios",name:"Agência dos Correios",kind:"Serviço público",icon:"📮",x:17,y:6,neighborhood:"Centro",description:"Envio e recebimento de correspondências e encomendas.",rooms:["Atendimento","Guichês","Triagem","Depósito"]},
+    {id:"terminal",name:"Terminal de Ônibus",kind:"Transporte público",icon:"🚌",x:17,y:2,neighborhood:"Bairro Comercial",description:"Terminal urbano com plataformas, bilheteria e área de espera.",rooms:["Plataformas","Bilheteria","Sala de espera","Sanitários","Administração"]},
+    {id:"praca",name:"Praça Central",kind:"Lazer e convivência",icon:"⛲",x:8,y:3,neighborhood:"Centro",description:"Praça pública com bancos, árvores, fonte e espaço para eventos.",rooms:["Coreto","Fonte","Jardins","Área de convivência","Parquinho"]}
   ],
   neighborhoods: [
     {name:"Centro",description:"Prefeitura, igreja, banco, biblioteca, restaurantes e serviços."},
