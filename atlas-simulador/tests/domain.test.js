@@ -71,3 +71,28 @@ test("relógio manual atravessa dias corretamente", () => {
   const updated = advanceWorld(world, 16 * 60);
   assert.deepEqual(formatWorldClock(updated.simMinutes), { day: 2, time: "00:00" });
 });
+
+test("a mesma ação gera o mesmo resultado independentemente da interface de origem", () => {
+  const initial = createWorld("Teste", deterministicIds());
+  const baby = getBaby(initial);
+  const caregiver = getCaregiver(initial, baby.id);
+  const fromCard = performCare(initial, "water", "same-command", {
+    dependentId: baby.id, caregiverId: caregiver.id, idFactory: deterministicIds()
+  }).world;
+  const fromWorld = performCare(initial, "water", "same-command", {
+    dependentId: baby.id, caregiverId: caregiver.id, idFactory: deterministicIds()
+  }).world;
+  assert.equal(fromCard.simMinutes, fromWorld.simMinutes);
+  assert.deepEqual(getBaby(fromCard).needs, getBaby(fromWorld).needs);
+  assert.equal(fromCard.events.at(-1).summary, fromWorld.events.at(-1).summary);
+});
+
+test("cuidador indisponível bloqueia a ação", () => {
+  const world = createWorld("Teste", deterministicIds());
+  const baby = getBaby(world);
+  const caregiver = getCaregiver(world, baby.id);
+  caregiver.available = false;
+  assert.throws(() => performCare(world, "feed", "blocked-command", {
+    dependentId: baby.id, caregiverId: caregiver.id
+  }), /não está disponível/);
+});

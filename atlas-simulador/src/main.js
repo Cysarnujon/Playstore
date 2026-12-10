@@ -112,7 +112,7 @@ function renderScene() {
         tile.append(name);
         tile.addEventListener("click", () => {
           selectCharacter(person.id);
-          activateTab("worldPanel");
+          activateTab("characterPanel");
         });
       } else {
         tile.setAttribute("aria-label", "Espaço da casa");
@@ -264,7 +264,8 @@ function advanceManual(minutes) {
   state.lastTickAt = Date.now();
   persist();
   render();
-  notify("O mundo avançou " + (minutes / 60) + (minutes === 60 ? " hora." : minutes === 360 ? " horas." : " dia."));
+  const label = minutes === 60 ? "1 hora" : minutes === 360 ? "6 horas" : "1 dia";
+  notify("O mundo avançou " + label + ".");
 }
 
 function toggleClock() {
@@ -302,7 +303,7 @@ function tick() {
   if (simulatedMinutes > 0) {
     state.world = advanceWorld(state.world, simulatedMinutes);
     renderClock();
-    renderNeeds(getBaby(state.world));
+    if (selectedCharacter().characterKind === "player") renderNeeds(getBaby(state.world));
     if (now - state.lastSaveAt > 5000) {
       state.lastSaveAt = now;
       persist();
