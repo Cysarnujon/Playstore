@@ -106,7 +106,7 @@
           <div><p class="eyebrow">MAPA GEOGRÁFICO REAL</p><h2>Joaçaba e Herval d’Oeste</h2></div>
           <span class="small-muted">Mapa navegável</span>
         </div>
-        <p class="city-intro">Mapa geográfico interativo de Joaçaba e Herval d’Oeste. Explore ruas e bairros diretamente nesta tela.</p>
+        <p class="city-intro">Explore o mapa geográfico e toque nos marcadores para abrir locais e serviços simulados do ATLAS. Os marcadores representam a cidade fictícia Vale do Sol sobre o mapa de referência.</p>
         <div class="atlas-map-toolbar">
           <button id="atlasMapCenter" class="button button-small button-secondary" type="button">Recentrar mapa</button>
           
@@ -114,7 +114,7 @@
         </div>
         <div id="atlasRealMap" class="atlas-real-map" role="region" aria-label="Mapa geográfico interativo de Joaçaba e Herval d’Oeste"></div>
         <p id="atlasMapStatus" class="atlas-map-status" role="status">O mapa interativo será carregado ao abrir esta área.</p>
-        <p class="atlas-map-credit">Dados cartográficos © OpenStreetMap contributors.</p>
+        <p class="atlas-map-credit">Marcadores e estabelecimentos são elementos fictícios do ATLAS, posicionados apenas para exploração do jogo. Dados cartográficos © OpenStreetMap contributors.</p>
         <div class="section-heading">
           <div><p class="eyebrow">CENÁRIO ORIGINAL DO JOGO</p><h2>Vale do Sol</h2></div>
           <span class="small-muted">Cidade fictícia preservada</span>
@@ -127,7 +127,7 @@
           <h3 id="cityPlaceName">Prefeitura Municipal</h3>
           <p id="cityPlaceMeta" class="small-muted"></p>
           <p id="cityPlaceDescription" class="city-description"></p>
-          <button id="cityInteriorButton" class="button button-secondary">Ver interior</button>
+          <div class="city-place-actions"><button id="cityFocusButton" class="button button-secondary" type="button">Ver no mapa geográfico</button><button id="cityInteriorButton" class="button button-secondary" type="button">Ver interior</button></div>
           <div id="cityInterior" class="city-interior"></div>
         </article>
         <div class="section-heading"><div><p class="eyebrow">ORGANIZAÇÃO URBANA</p><h3>Bairros da cidade</h3></div></div>
@@ -184,6 +184,6 @@
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   </main>
   
-  <script type="module" src="./src/main.js?v=9"></script>
+  <script type="module" src="./src/main.js?v=10"></script>
 </body>
 </html>
