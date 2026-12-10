@@ -63,7 +63,7 @@ Nesse marco, os cinco pilares foram registrados e a visão de simular uma socied
 
 A continuidade deve seguir esta sequência, atualizando este README e o documento de planejamento ao concluir cada etapa:
 
-- [x] **1. Direção principal do produto:** simulador híbrido com cartas como interface e mundo visual sincronizado. Permanecem pendentes tempo, controle detalhado, cenário inicial, dificuldade, legado, plataforma e limites de conteúdo.
+- [x] **1. Direção principal do produto:** simulador híbrido com cartas como interface e mundo visual sincronizado. Permanecem pendentes cenário inicial, dificuldade, legado, plataforma e limites de conteúdo.
 - [x] **2. Arquitetura técnica:** documentar tecnologias propostas, separação do projeto, módulos, persistência, motor de simulação, testes, segurança e fases técnicas. Documento: `docs/atlas/ARQUITETURA_TECNICA.md`.
 - [x] **3. Arquitetura da experiência híbrida + modelo de dados:** cartas interativas, mundo visual, sincronização, entidades, relações, invariantes, comandos, consultas e testes do protótipo documentados.
 - [x] **4. Decisões mínimas de produto:** relógio controlável com tempo correndo enquanto o jogo estiver aberto; cartas e mundo visual como controles equivalentes; mundo 2D visto de cima; simulação pausada ao fechar o jogo no primeiro protótipo. Cenário inicial e critérios finais ainda precisam ser consolidados.
