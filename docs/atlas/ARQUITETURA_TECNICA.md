@@ -1,0 +1,481 @@
+# ATLAS — Arquitetura Técnica do Simulador de Vida
+
+> Documento técnico de referência para orientar a futura implementação do ATLAS — Simulador de Vida.
+>
+> **Estado:** proposta de arquitetura para validação. Nenhum código do simulador foi criado por este documento.
+>
+> **Separação obrigatória:** o simulador será um projeto independente de `cartas/index.html`. Não reutilizar, substituir ou modificar o jogo ATLAS — Coleção de Cartas para construir o simulador.
+
+## 1. Objetivo e princípios técnicos
+
+A arquitetura deve permitir construir primeiro uma vida humana pequena e funcional e, depois, expandir para uma sociedade com muitos personagens e sistemas conectados.
+
+Princípios:
+
+1. Começar simples, com módulos bem separados, sem microserviços.
+2. Executar o modo individual sem servidor e sem conexão permanente.
+3. Usar regras de domínio independentes da interface e do armazenamento.
+4. Fazer com que dinheiro, itens, XP, propriedade e relações tenham origem rastreável.
+5. Garantir que ações críticas sejam atômicas: ou todas as mudanças acontecem, ou nenhuma.
+6. Compartilhar um relógio de mundo entre personagens, eventos e atividades.
+7. Permitir simulação detalhada perto do jogador e atualização resumida para personagens distantes.
+8. Preservar dados entre versões por meio de migrações e cópias de segurança.
+9. Testar regras e integração antes de ampliar a população.
+10. Manter o projeto leve e utilizável em celulares Android de recursos modestos.
+
+## 2. Diagnóstico do repositório e decisão de separação
+
+O repositório atual é um conjunto de experiências web estáticas. A raiz contém os projetos `cartas/`, `snake-io/` e `rpg/`, além de `sw.js` e documentação. O README identifica o jogo de cartas como experiência já implementada e distinta do simulador.
+
+**Decisão técnica proposta:** criar o simulador em uma pasta própria, `atlas-simulador/`, com sua própria entrada, estilos, módulos, dependências e testes. O código existente não será movido nem reescrito.
+
+O simulador não deve depender de caminhos internos do jogo de cartas. Compartilhamento futuro de componentes só será permitido depois de identificar uma necessidade concreta e garantir que não haja acoplamento.
+
+## 3. Tecnologias recomendadas
+
+| Camada | Tecnologia proposta | Motivo |
+|---|---|---|
+| Linguagem | TypeScript | Tipos explícitos para personagens, eventos, inventário e transações |
+| Módulos | ES Modules | Separação simples e nativa |
+| Build | Vite | Gera arquivos estáticos adequados ao GitHub Pages |
+| Interface inicial | HTML semântico, CSS e TypeScript | Leve, responsiva e sem framework pesado no primeiro protótipo |
+| Persistência local | IndexedDB | Armazena dados estruturados e históricos maiores que preferências simples |
+| Preferências | localStorage | Apenas configurações pequenas da interface |
+| Testes unitários | Vitest | Testa regras puras e casos de domínio |
+| Testes de interface | Playwright | Valida fluxos reais no navegador |
+| Automação | GitHub Actions | Executa verificação, testes e build em cada alteração |
+| Hospedagem inicial | GitHub Pages | Publicação estática, sem servidor obrigatório |
+
+**Não adotar agora:** microserviços, backend obrigatório, banco remoto, login, marketplace online, framework visual pesado ou integração com pagamentos reais. Essas tecnologias só entram quando uma necessidade comprovada justificar sua complexidade.
+
+A arquitetura deve permitir trocar a camada de persistência e adicionar uma API no futuro sem reescrever as regras do jogo.
+
+## 4. Estilo arquitetural
+
+Adotar um **monólito modular no navegador**, organizado em quatro camadas:
+
+1. **Domínio:** entidades, regras e invariantes do mundo. Não conhece navegador, HTML, IndexedDB ou rede.
+2. **Aplicação:** casos de uso que coordenam as operações do jogador e dos NPCs.
+3. **Infraestrutura:** IndexedDB, relógio real, geração aleatória, importação/exportação e futura comunicação remota.
+4. **Interface:** telas, componentes visuais, navegação, acessibilidade e apresentação do estado.
+
+Fluxo de dependência:
+
+```text
+Interface
+   ↓ chama
+Aplicação (casos de uso)
+   ↓ usa
+Domínio (regras e entidades)
+   ↑ implementado por
+Infraestrutura (persistência, relógio, aleatoriedade)
+```
+
+O domínio não importa módulos da interface ou do navegador. A interface não altera entidades diretamente: ela solicita um caso de uso e apresenta o resultado.
+
+## 5. Estrutura de pastas proposta
+
+```text
+atlas-simulador/
+├── index.html
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── vite.config.ts
+├── public/
+│   └── icons/
+├── src/
+│   ├── main.ts
+│   ├── app/
+│   │   ├── bootstrap.ts
+│   │   ├── routes.ts
+│   │   └── container.ts
+│   ├── domain/
+│   │   ├── shared/
+│   │   ├── character/
+│   │   ├── needs/
+│   │   ├── personality/
+│   │   ├── relationships/
+│   │   ├── memory/
+│   │   ├── world/
+│   │   ├── events/
+│   │   ├── progression/
+│   │   ├── inventory/
+│   │   ├── resources/
+│   │   ├── economy/
+│   │   └── property/
+│   ├── application/
+│   │   ├── commands/
+│   │   ├── queries/
+│   │   ├── use-cases/
+│   │   └── ports/
+│   ├── simulation/
+│   │   ├── clock/
+│   │   ├── scheduler/
+│   │   ├── npc/
+│   │   ├── events/
+│   │   └── offline/
+│   ├── infrastructure/
+│   │   ├── persistence/
+│   │   ├── random/
+│   │   ├── backup/
+│   │   └── adapters/
+│   ├── ui/
+│   │   ├── screens/
+│   │   ├── components/
+│   │   ├── state/
+│   │   └── styles/
+│   └── styles/
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── e2e/
+└── docs/
+```
+
+A estrutura é uma referência inicial. Pastas só devem ser criadas quando houver código correspondente; não criar dezenas de arquivos vazios antecipadamente.
+
+## 6. Módulos e responsabilidades
+
+| Módulo | Responsabilidade | Não deve fazer |
+|---|---|---|
+| Character | Identidade, idade, desenvolvimento e estado do personagem | Decidir sozinho eventos ou pagamentos |
+| Needs & Health | Necessidades, saúde, cuidados e recuperação | Criar itens ou dinheiro |
+| Personality | Traços, preferências, valores e tendências | Determinar decisões de forma rígida |
+| Relationships | Parentesco, confiança, vínculos e conflitos | Confundir adoção com filiação biológica |
+| Memory | Lembranças subjetivas e seus efeitos | Substituir o registro factual do mundo |
+| World & Location | Calendário, locais, clima, serviços e contexto | Avançar um relógio independente |
+| Event Engine | Gatilhos, eventos, resultados e consequências | Ignorar requisitos e histórico |
+| Progression | XP, habilidades e aprendizado | Liberar ações sem requisitos materiais ou legais |
+| Inventory & Resources | Itens, recursos, capacidade, durabilidade e fabricação | Duplicar itens em transferências |
+| Economy | Contas, lançamentos, preços, dívidas e transações | Criar saldo sem origem |
+| Property & Construction | Terrenos, imóveis, obras e manutenção | Construir sem custo, materiais ou permissões |
+| NPC Simulation | Rotinas, objetivos e decisões de personagens não jogadores | Controlar diretamente telas ou armazenamento |
+| Persistence | Salvamento, migração, recuperação e backup | Alterar regras do domínio |
+| UI | Mostrar estado e enviar comandos | Ser a fonte da verdade do jogo |
+
+Os módulos podem começar pequenos. A divisão lógica não obriga a criar um arquivo ou pacote separado para cada item desde o primeiro dia.
+
+## 7. Modelo de dados inicial
+
+Todas as entidades persistentes terão identificador estável e datas em formato padronizado. Usar UUID para IDs internos, salvo quando uma sequência local tiver vantagem clara.
+
+Entidades principais:
+
+- **World:** id, nome, versão do esquema, calendário, configuração, semente aleatória e instante simulado.
+- **Character:** id, worldId, dados de identidade, nascimento, localização, fase de vida, estado e controle (jogador/NPC).
+- **NeedState:** characterId, tipo, valor, tendência e última atualização.
+- **PersonalityProfile:** characterId, dimensões graduais, preferências, valores e objetivos.
+- **Relationship:** id, sourceCharacterId, targetCharacterId, tipo, intensidade, confiança e histórico.
+- **Memory:** id, characterId, eventId, importância, emoção, interpretação e acessibilidade.
+- **SkillProgress:** characterId, skillId, nível, progresso e histórico de prática.
+- **InventoryEntry:** id, ownerId, itemDefinitionId, quantidade, condição e localização de armazenamento.
+- **Account:** id, ownerId, currencyId e saldo derivado do livro de lançamentos.
+- **LedgerEntry:** id, origem, destino, valor, moeda, instante, motivo e referência da operação.
+- **WorldEvent:** id, categoria, participantes, contexto, instante e efeitos registrados.
+- **ScheduledEvent:** id, worldId, instante de execução, prioridade, tipo e dados necessários.
+- **Location:** id, parentLocationId, tipo, características e serviços disponíveis.
+- **Property:** id, locationId, ownerId, tipo, condição, estrutura e permissões.
+- **SaveMetadata:** versão do formato, data do salvamento, versão do aplicativo e integridade.
+
+Relações de parentesco devem guardar tipo e origem. Não usar um único campo genérico de "pai/mãe" para representar simultaneamente biologia, adoção, guarda e responsabilidade cotidiana.
+
+Valores monetários devem usar inteiros na menor unidade da moeda simulada (por exemplo, centavos), evitando erros de ponto flutuante. Quantidades de itens também devem ter unidade explícita.
+
+## 8. Persistência local com IndexedDB
+
+O IndexedDB será a fonte de persistência do modo individual. Proposta inicial de object stores:
+
+- `worlds`
+- `characters`
+- `needs`
+- `personalities`
+- `relationships`
+- `memories`
+- `skills`
+- `inventory`
+- `accounts`
+- `ledger`
+- `locations`
+- `properties`
+- `worldEvents`
+- `scheduledEvents`
+- `saveMetadata`
+
+Criar índices por `worldId`, `characterId`, proprietário, instante e tipo de evento conforme as consultas reais. Não indexar tudo indiscriminadamente.
+
+**Operações atômicas obrigatórias:**
+- Comprar: validar saldo e estoque; debitar; creditar; transferir item; registrar transação — tudo em uma transação IndexedDB.
+- Vender: validar propriedade; remover ou reduzir item; creditar valor; registrar lançamento — tudo em uma transação.
+- Produzir: consumir entradas; validar capacidade e equipamento; criar produto e subprodutos; registrar custos — tudo em uma transação.
+- Construir: reservar/consumir materiais e dinheiro; atualizar etapa da obra; registrar evento — tudo em uma transação.
+
+O saldo exibido deverá ser calculado ou reconciliado a partir de lançamentos imutáveis. Nunca permitir que a interface altere um saldo diretamente.
+
+### 8.1. Salvamento e recuperação
+
+- Salvar após operações relevantes e em pontos seguros.
+- Não depender somente de eventos de fechamento de aba, pois o navegador pode encerrá-la sem aviso.
+- Manter versão do esquema e executar migrações sequenciais.
+- Validar dados ao carregar; registros inválidos devem ser isolados e reportados, não apagados silenciosamente.
+- Disponibilizar exportação e importação de backup com validação de formato e versão.
+- Antes de importar, mostrar qual mundo será substituído ou adicionado e exigir confirmação.
+- Não prometer sincronização em nuvem no modo inicial.
+
+## 9. Motor de simulação e relógio
+
+O relógio do mundo será uma dependência central. Sistemas não devem chamar `Date.now()` para decidir diretamente o que aconteceu dentro do mundo.
+
+Separar:
+- **Tempo real:** relógio do dispositivo, usado para calcular quanto tempo real passou.
+- **Tempo do mundo:** calendário simulado, usado por necessidades, rotinas, trabalhos e eventos.
+- **Política de avanço:** define quando e quanto o mundo progride (pausado, por etapas, contínuo ou híbrido). A escolha final permanece pendente.
+
+O motor deverá oferecer comandos como:
+- avançar intervalo simulado;
+- pausar/retomar;
+- processar eventos vencidos;
+- atualizar um personagem;
+- atualizar um grupo de NPCs;
+- calcular o período transcorrido offline.
+
+Para testes, o relógio será injetável e controlável, sem depender do relógio real do computador.
+
+### 9.1. Processamento por eventos
+
+Fluxo recomendado:
+
+1. Receber comando (ex.: alimentar bebê, iniciar estudo, aceitar trabalho).
+2. Validar personagem, idade, estado, localização, recursos e requisitos.
+3. Calcular duração e custo.
+4. Aplicar mudanças dentro de uma operação consistente.
+5. Registrar evento de domínio.
+6. Agendar consequências futuras.
+7. Atualizar projeções para a interface.
+8. Persistir o resultado.
+
+Eventos agendados devem ter prioridade e ordenação determinística. Se dois eventos disputarem o mesmo recurso, a regra de resolução deve ser explícita.
+
+### 9.2. Aleatoriedade reproduzível
+
+Cada mundo terá uma semente aleatória persistida. O gerador será injetado nos módulos que precisam de probabilidades. Com a mesma semente, estado inicial e sequência de comandos, os testes devem produzir resultados reproduzíveis.
+
+Não usar `Math.random()` espalhado pelas regras do domínio.
+
+### 9.3. Simulação offline
+
+Ao abrir um mundo:
+1. Ler o último instante processado.
+2. Calcular o intervalo de tempo real desde o último acesso.
+3. Aplicar a política de avanço escolhida.
+4. Processar eventos essenciais em ordem.
+5. Agrupar atualizações de personagens distantes.
+6. Validar invariantes (cuidados infantis, saldo, estoque, compromissos).
+7. Salvar o novo estado e produzir um resumo do período.
+
+O limite de avanço offline e quais acontecimentos podem ocorrer sem o jogador ainda são decisões de produto. A implementação deverá oferecer limites configuráveis e nunca aplicar punições irreversíveis sem regras explícitas.
+
+## 10. NPCs e escala de população
+
+Cada NPC terá objetivos, necessidades, rotina, relações, capacidades e recursos. A IA inicial será baseada em regras e prioridades transparentes, não em chamadas obrigatórias a modelos de linguagem.
+
+Níveis de simulação:
+- **Detalhado:** personagem controlado, familiares e pessoas presentes em eventos ativos.
+- **Resumido:** personagens conhecidos e relevantes, com atualização por intervalos.
+- **Agregado:** população distante, com estatísticas e eventos coletivos preservando tendências importantes.
+
+A mudança de nível não pode apagar relações, nascimentos, mortes, patrimônio ou acontecimentos relevantes. Quando um NPC voltar a ser relevante, seu estado deve ser reconstruído a partir do último estado e dos eventos ocorridos no intervalo.
+
+Não definir promessa de "milhares de NPCs simultâneos" antes de medir memória e processamento em aparelhos reais.
+
+## 11. Contratos de aplicação
+
+A interface usará casos de uso, por exemplo:
+
+- `CreateNewLife`
+- `LoadWorld`
+- `AdvanceWorldTime`
+- `FulfillNeed`
+- `MakeCharacterDecision`
+- `StartActivity`
+- `CompleteActivity`
+- `AddMemory`
+- `GainSkillProgress`
+- `TransferInventoryItem`
+- `ExecutePurchase`
+- `ExecuteSale`
+- `CreateBackup`
+- `RestoreBackup`
+
+Cada caso de uso recebe entrada validada, consulta o estado necessário, executa regras de domínio, persiste mudanças e retorna um resultado explícito (sucesso, motivo de bloqueio ou erro recuperável).
+
+Consultas de tela devem ser separadas de comandos que alteram o mundo. A interface não deve executar SQL/IndexedDB nem editar objetos persistidos diretamente.
+
+## 12. Interface e navegação inicial
+
+A primeira interface deve ser mobile-first, com leitura simples e poucos elementos simultâneos.
+
+Telas do protótipo:
+1. Início e seleção de mundo.
+2. Resumo da vida atual.
+3. Perfil do personagem.
+4. Necessidades e cuidados.
+5. Família e relações.
+6. Linha do tempo / Minha Vida.
+7. Histórico do que ocorreu enquanto o jogador esteve ausente.
+8. Configurações e backup.
+
+Não implementar mapa, marketplace, construção visual completa ou gestão empresarial no primeiro protótipo. Esses sistemas ficam para fases posteriores.
+
+A interface deve mostrar por que uma ação está disponível ou bloqueada, seu custo, duração e consequências conhecidas. Ações irreversíveis exigem confirmação.
+
+## 13. Segurança, privacidade e limites
+
+- O modo inicial não terá contas online nem coleta de dados pessoais.
+- Não incluir chaves de API ou segredos no código do navegador.
+- Dados salvos localmente pertencem ao dispositivo e podem ser apagados pelo usuário; oferecer exportação/backup.
+- Importações precisam validar esquema, tipos, tamanhos e referências antes de persistir.
+- Conteúdo textual importado deve ser tratado como dado, nunca como código executável.
+- Recursos multiplayer, chat, conteúdo criado por usuários e marketplace exigem desenho de segurança e moderação próprios.
+- Crianças e temas sensíveis exigem regras específicas antes de qualquer recurso online.
+
+## 14. Estratégia de testes
+
+### Testes unitários
+- Cálculo de idade e fase de vida.
+- Variação de necessidades com tempo.
+- Requisitos e resultados de ações.
+- Ganho de XP e habilidade.
+- Cálculo de custos e preços.
+- Regras de parentesco e relações.
+- Gatilhos, prioridade e agendamento de eventos.
+- Reprodutibilidade do gerador aleatório.
+
+### Testes de integração
+- Salvar e carregar mundo completo.
+- Cuidadores NPC atendem necessidades do bebê.
+- Ação consome tempo e recursos corretos.
+- Compra/venda não duplica saldo ou item.
+- Produção consome entradas e gera saídas corretas.
+- Migração preserva dados antigos.
+- Avanço offline mantém invariantes.
+
+### Testes de ponta a ponta
+- Criar mundo e iniciar uma vida.
+- Ver necessidades e solicitar cuidado.
+- Avançar tempo e observar consequências.
+- Fechar e reabrir sem perder o estado.
+- Exportar e restaurar backup.
+- Verificar que o jogo de cartas continua acessível e sem regressão.
+
+### Portão de qualidade
+
+Uma alteração só poderá ser integrada quando passar por:
+1. formatação/lint, se configurados;
+2. verificação de tipos;
+3. testes unitários;
+4. testes de integração;
+5. build de produção;
+6. testes E2E dos fluxos críticos, conforme a fase.
+
+Falha crítica bloqueia a conclusão da fase. Não marcar como pronto apenas porque a página abriu.
+
+## 15. Integração contínua e publicação
+
+Quando o código do simulador for autorizado e criado, configurar GitHub Actions para executar em pull request e push para `main`:
+
+```text
+checkout
+→ configurar Node LTS
+→ npm ci
+→ typecheck
+→ testes unitários e integração
+→ build
+→ testes E2E críticos
+→ publicar somente quando o fluxo de publicação estiver explicitamente configurado
+```
+
+O pipeline deverá falhar se qualquer etapa obrigatória falhar. A publicação no GitHub Pages deve apontar para a saída do Vite e respeitar o caminho-base do projeto. Não publicar conteúdo incompleto automaticamente.
+
+## 16. Protótipo vertical: primeiro recorte técnico
+
+O primeiro protótipo deve comprovar uma única experiência completa, sem tentar simular a sociedade inteira.
+
+**Escopo:**
+- Criar um mundo local com semente e calendário.
+- Criar um bebê e pelo menos um responsável NPC.
+- Registrar necessidades essenciais.
+- Permitir que o responsável cuide do bebê por regras simples.
+- Avançar o relógio de forma controlada para testes.
+- Gerar eventos relevantes e memórias iniciais.
+- Exibir resumo da vida e histórico.
+- Salvar, fechar, reabrir e recuperar o mundo.
+
+**Fora do primeiro recorte:** mapa navegável, multiplayer, marketplace, empresas, construção avançada, economia nacional, milhares de NPCs e integração com IA generativa.
+
+**Critério de aceite:** o cenário funciona do início ao fim, persiste após reinicialização, tem testes automatizados e não altera o jogo de cartas.
+
+## 17. Fases técnicas de implementação
+
+| Fase | Entrega técnica | Condição para avançar |
+|---|---|---|
+| T0 | Validar decisões de produto e esta arquitetura | Escopo e limites aprovados |
+| T1 | Base Vite/TypeScript, testes e estrutura modular | Build e testes vazios/estruturais aprovados |
+| T2 | Domínio de mundo, personagem, relógio e necessidades | Regras unitárias aprovadas |
+| T3 | NPC cuidador, eventos e memória | Cenário do bebê aprovado |
+| T4 | IndexedDB, migrações e backup | Persistência e recuperação aprovadas |
+| T5 | Interface do protótipo vertical | Fluxo E2E completo |
+| T6 | Família, relações, educação e trabalho | Testes integrados aprovados |
+| T7 | Inventário, recursos, produção e economia local | Transações atômicas aprovadas |
+| T8 | Mapa, moradia, construção e negócios | Fluxos de dependência aprovados |
+| T9 | Simulação populacional e offline | Testes de desempenho e invariantes |
+| T10 | Multiplayer opcional | Projeto de segurança, backend e autorização específica |
+
+## 18. Riscos técnicos e prevenção
+
+| Risco | Prevenção |
+|---|---|
+| Crescimento descontrolado do escopo | Entregar fatias verticais e bloquear funcionalidades fora da fase |
+| Acoplamento entre módulos | Domínio puro e contratos explícitos |
+| Perda ou corrupção de salvamento | Migrações, backups, validação e testes de recuperação |
+| Dinheiro/itens duplicados | Transações atômicas e lançamentos auditáveis |
+| Simulação lenta | Níveis de detalhe, processamento em lotes e medições |
+| Resultados aleatórios impossíveis de reproduzir | Semente por mundo e relógio injetável |
+| Interface difícil em celular | Mobile-first e testes em viewport pequeno |
+| Regressão no jogo de cartas | Pasta independente e teste E2E de não regressão |
+| Multiplayer prematuro | Manter fora do MVP e exigir arquitetura de segurança própria |
+
+## 19. Decisões técnicas propostas e decisões ainda abertas
+
+### Propostas recomendadas para a primeira versão
+
+- Aplicação web estática, independente do jogo de cartas.
+- TypeScript + Vite, sem framework de interface no primeiro protótipo.
+- Monólito modular no navegador.
+- IndexedDB como persistência local.
+- Vitest e Playwright para testes.
+- Simulação determinística com semente por mundo.
+- Modo individual como prioridade.
+- GitHub Pages como hospedagem inicial, se compatível com a configuração do repositório.
+
+### Ainda precisam de validação
+
+- Política definitiva de passagem do tempo.
+- País, região e período inicial do primeiro mundo.
+- Interface final: menus, movimentação ou combinação.
+- Regras de avanço offline e limites de ausência.
+- Escala-alvo de personagens por dispositivo.
+- Necessidade futura de backend e sincronização entre dispositivos.
+- Identidade visual e fluxo completo de navegação.
+
+Essas escolhas não impedem preparar a estrutura técnica, mas devem ser aprovadas antes de consolidar decisões irreversíveis.
+
+## 20. Próxima etapa
+
+1. Revisar e aprovar ou ajustar as propostas tecnológicas.
+2. Fechar as decisões de produto mínimas da Fase 0.
+3. Especificar o modelo de dados do protótipo em detalhes (campos, tipos, relações e invariantes).
+4. Escrever os casos de uso e os testes de aceitação do cenário do bebê.
+5. Apresentar o escopo exato de implementação para autorização específica.
+
+**Regra:** este documento orienta a implementação futura, mas não autoriza criar código, alterar a coleção de cartas ou publicar o simulador. 
