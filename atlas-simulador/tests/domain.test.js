@@ -113,9 +113,13 @@ test("movimentação respeita limites, móveis e ocupação", async () => {
   const baby = getBaby(world);
   const moved = moveCharacter(world, baby.id, 0, 1, "move-1");
   assert.deepEqual(moved.world.characters.find((item) => item.id === baby.id).position, { x: 3, y: 3 });
-  assert.throws(() => moveCharacter(world, baby.id, -1, 0, "move-blocked"), /ocupado ou bloqueado/);
-  assert.throws(() => moveCharacter(world, baby.id, 0, -3, "move-out"), /direção por vez/);
-  assert.throws(() => moveCharacter(world, baby.id, 0, -1, "move-furniture"), /ocupado ou bloqueado/);
+  assert.throws(() => moveCharacter(world, baby.id, 0, -3, "move-invalid"), /direção por vez/);
+  const blockedWorld = structuredClone(world);
+  blockedWorld.characters.find((item) => item.id === baby.id).position = { x: 2, y: 1 };
+  assert.throws(() => moveCharacter(blockedWorld, baby.id, -1, 0, "move-furniture"), /ocupado ou bloqueado/);
+  const edgeWorld = structuredClone(world);
+  edgeWorld.characters.find((item) => item.id === baby.id).position = { x: 0, y: 0 };
+  assert.throws(() => moveCharacter(edgeWorld, baby.id, -1, 0, "move-out"), /limites do mapa/);
 });
 
 test("Alex realiza atividades e brincar aumenta a tranquilidade de Lia", async () => {
