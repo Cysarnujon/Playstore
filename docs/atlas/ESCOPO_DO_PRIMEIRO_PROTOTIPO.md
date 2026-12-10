@@ -234,3 +234,10 @@ Os efeitos são valores iniciais de balanceamento, não verdades biológicas; de
 O trabalho está autorizado dentro do escopo deste documento. Permanecem fora da autorização: alterar ou integrar automaticamente a coleção de cartas existente, adicionar multiplayer, nuvem, simulação offline, economia completa, IA generativa autônoma, publicar uma versão de lançamento ou fazer mudanças destrutivas nos demais jogos.
 
 A implementação deve continuar na branch main, preservando os projetos existentes. O protótipo só poderá ser declarado concluído depois de validar os fluxos de navegador, persistência, regressão e automação.
+
+
+## 17. Extensão funcional: movimentação e atividades
+
+Primeira entrega: movimentação manual por passos em grade, bloqueio de células ocupadas/obstáculos, atividades básicas do responsável NPC e rotina autônoma para atender necessidades críticas do bebê.
+
+Critérios de aceitação: movimento válido altera posição uma vez; movimento inválido preserva o estado; atividade registra evento; brincar exige proximidade e altera tranquilidade; quando uma necessidade chega a 30 ou menos, o NPC encontra rota livre, aproxima-se e atende a necessidade mais urgente respeitando intervalo; eventos permanecem após salvar/restaurar.
