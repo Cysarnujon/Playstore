@@ -634,3 +634,8 @@ A rotina autônoma inicial usa busca em largura (BFS) para encontrar uma célula
 `performActivity` centraliza descanso, preparo de alimento, arrumação e brincadeira. A brincadeira exige proximidade e altera a tranquilidade de Lia. A interface apenas envia comandos; não altera diretamente posição, necessidades ou histórico.
 
 Limites: não há ainda animação contínua, agenda diária, múltiplos destinos, rotinas completas ou atividades interrompíveis. A evolução deverá preservar uma única fonte de verdade no domínio.
+
+
+### Estado e efeitos das atividades
+
+O protótipo registra `Character.energy`, `World.resources.foodServings` e `WorldLocation.cleanliness` como indicadores simples. Descanso, preparo de alimento e arrumação alteram esses valores; brincar altera `Character.calm` do bebê. Valores ausentes em salvamentos antigos recebem padrões de compatibilidade na leitura/aplicação da atividade. A interface apresenta os indicadores na ficha do responsável.
