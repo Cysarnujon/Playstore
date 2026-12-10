@@ -565,3 +565,13 @@ A tranquilidade é um indicador complementar de estado, não uma quinta necessid
 IndexedDB mantém um registro de mundo e metadado do mundo ativo. A gravação do objeto de mundo e do ponteiro ativo ocorre em uma única transação readwrite. Ao restaurar, o aplicativo força o relógio a pausado e não calcula tempo offline.
 
 **Cobertura automatizada:** nove testes de domínio passaram no workflow ATLAS validation. Persistência real e fluxos de navegador ainda exigem testes de integração/e2e.
+
+
+## 23. Movimentação e atividades — extensão do contrato
+
+- `Character.position` é a célula ocupada no local atual; coordenadas permanecem dentro da grade.
+- `MoveCharacter` é um comando idempotente de um passo ortogonal e não atravessa obstáculos nem ocupa a célula de outra pessoa.
+- `Character.status` apresenta o estado/ação mais recente sem substituir posição ou identidade.
+- `PerformActivity` valida personagem, atividade e proximidade quando necessária.
+- A rotina autônoma do NPC é regra do domínio acionada pelo avanço do relógio, nunca pela renderização. A busca de caminho termina em célula livre adjacente ao dependente.
+- Eventos `character_moved`, `activity_completed` e `npc_care` alimentam a linha do tempo; telas não criam eventos.
