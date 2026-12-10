@@ -4,7 +4,7 @@
 >
 > **Estado:** proposta de arquitetura para validação. Nenhum código do simulador foi criado por este documento.
 >
-> **Separação obrigatória:** o simulador será um projeto independente de `cartas/index.html`. Não reutilizar, substituir ou modificar o jogo ATLAS — Coleção de Cartas para construir o simulador.
+> **Direção de produto confirmada:** o simulador será híbrido, com cartas interativas e mundo visual sincronizados sobre a mesma simulação. A coleção existente em `cartas/index.html` permanece preservada como experiência própria; não será substituída nem acoplada automaticamente ao simulador.
 
 ## 1. Objetivo e princípios técnicos
 
@@ -29,7 +29,7 @@ O repositório atual é um conjunto de experiências web estáticas. A raiz cont
 
 **Decisão técnica proposta:** criar o simulador em uma pasta própria, `atlas-simulador/`, com sua própria entrada, estilos, módulos, dependências e testes. O código existente não será movido nem reescrito.
 
-O simulador não deve depender de caminhos internos do jogo de cartas. Compartilhamento futuro de componentes só será permitido depois de identificar uma necessidade concreta e garantir que não haja acoplamento.
+O simulador não deve depender de caminhos internos do jogo de cartas. Compartilhamento futuro de dados ou componentes só será permitido por contratos explícitos, depois de identificar uma necessidade concreta e garantir compatibilidade e testes de não regressão.
 
 ## 3. Tecnologias recomendadas
 
@@ -313,17 +313,20 @@ Consultas de tela devem ser separadas de comandos que alteram o mundo. A interfa
 
 ## 12. Interface e navegação inicial
 
-A primeira interface deve ser mobile-first, com leitura simples e poucos elementos simultâneos.
+A interface deve ser mobile-first, com leitura simples e poucos elementos simultâneos. A decisão de produto confirmada exige duas apresentações complementares do mesmo estado: cartas interativas e mundo visual. Não são simulações independentes.
 
-Telas do protótipo:
+Telas e apresentações do protótipo:
 1. Início e seleção de mundo.
 2. Resumo da vida atual.
-3. Perfil do personagem.
-4. Necessidades e cuidados.
-5. Família e relações.
-6. Linha do tempo / Minha Vida.
-7. Histórico do que ocorreu enquanto o jogador esteve ausente.
-8. Configurações e backup.
+3. Mundo visual simplificado com o local inicial e personagens essenciais.
+4. Cartas interativas para personagem, necessidades, cuidados e ações disponíveis.
+5. Perfil do personagem, acessível tanto pela carta quanto pela seleção no mundo.
+6. Família e relações.
+7. Linha do tempo / Minha Vida.
+8. Histórico do que ocorreu enquanto o jogador esteve ausente.
+9. Configurações e backup.
+
+Cartas e mundo devem consultar o mesmo estado e chamar os mesmos casos de uso. A seleção de um personagem em qualquer apresentação deve abrir a mesma identidade e ficha. Uma mudança iniciada por carta deve atualizar o mundo visual; uma ação iniciada no mundo deve atualizar as cartas. A interface não poderá manter cópias independentes de necessidades, inventário, dinheiro ou relações.
 
 Não implementar mapa, marketplace, construção visual completa ou gestão empresarial no primeiro protótipo. Esses sistemas ficam para fases posteriores.
 
@@ -479,3 +482,47 @@ Essas escolhas não impedem preparar a estrutura técnica, mas devem ser aprovad
 5. Apresentar o escopo exato de implementação para autorização específica.
 
 **Regra:** este documento orienta a implementação futura, mas não autoriza criar código, alterar a coleção de cartas ou publicar o simulador. 
+
+
+## 21. Arquitetura da experiência híbrida: cartas + mundo visual
+
+### 21.1. Decisão de produto
+
+O simulador terá duas apresentações sincronizadas da mesma simulação:
+- **Cartas interativas:** interface compacta para consultar entidades, entender seu estado e executar ações.
+- **Mundo visual:** representação espacial para observar locais, personagens, moradias, rotinas e acontecimentos.
+
+O estado do mundo existe no domínio e na persistência, nunca dentro de uma tela ou carta. As duas apresentações são clientes da mesma camada de aplicação.
+
+### 21.2. Fluxo de arquitetura
+
+`Carta ou interação no mundo → comando/caso de uso → validação de domínio → alteração do estado → evento de domínio → atualização das duas apresentações`
+
+A interface visual não pode simular regras próprias nem alterar dados diretamente. Cartas também não podem aplicar efeitos por conta própria: ambas enviam comandos para os mesmos casos de uso.
+
+### 21.3. Contratos de identidade e seleção
+
+- Toda entidade persistente possui ID estável e único no mundo.
+- A carta de uma entidade referencia esse ID; não cria uma segunda entidade.
+- O elemento visual selecionável referencia o mesmo ID.
+- A seleção atual (entidade, local e contexto) deve sobreviver à alternância entre apresentações.
+- Dados apresentados em cartas são projeções/consultas do estado central, não cópias autoritativas.
+
+### 21.4. Primeira fatia vertical
+
+O protótipo deverá validar:
+1. Um mundo local com um local inicial representado visualmente.
+2. Um bebê e um responsável NPC identificados por IDs estáveis.
+3. Cartas do bebê e do responsável mostrando os dados do domínio.
+4. Selecionar o bebê no mundo abre sua mesma ficha/carta.
+5. Uma ação de cuidado iniciada pela carta passa pelo caso de uso e atualiza o estado e a representação visual.
+6. Uma ação iniciada no mundo passa pelo mesmo caso de uso e atualiza a carta.
+7. Salvar e restaurar mantém IDs, relações e consistência entre as duas apresentações.
+
+A representação visual inicial pode ser simples, em 2D e com poucos elementos. Não é requisito do primeiro protótipo construir um mundo 3D, mapa amplo, animações complexas ou população em grande escala.
+
+### 21.5. Proteção da coleção atual
+
+A coleção existente em `cartas/index.html` continua sendo uma experiência própria. O simulador não importará seu armazenamento nem dependerá de seus componentes internos. Uma integração futura será uma decisão separada, com contrato de dados, migração quando necessária e testes que comprovem a ausência de regressões.
+
+**Estado:** arquitetura híbrida especificada em nível conceitual. O modelo detalhado de dados, os componentes visuais e os casos de uso serão refinados antes da implementação.
