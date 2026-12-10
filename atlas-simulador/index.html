@@ -114,11 +114,6 @@
           <button id="atlasMapCenter" class="button button-small button-secondary" type="button">Recentrar</button>
           <button id="atlasZoomIn" class="button button-small button-secondary" type="button">＋ Zoom</button>
           <button id="atlasZoomOut" class="button button-small button-secondary" type="button">－ Zoom</button>
-          <button id="atlasPlaceBuilding" class="button button-small button-primary" type="button" aria-pressed="false">＋ Construir no mapa</button>
-          <input id="atlasBuildingName" class="atlas-map-search" type="text" maxlength="60" placeholder="Nome da construção" aria-label="Nome da construção">
-          <select id="atlasBuildingType" class="atlas-map-search" aria-label="Tipo de construção">
-            <option value="house">Casa</option><option value="apartment">Apartamento</option><option value="shop">Comércio</option><option value="office">Empresa</option><option value="school">Escola</option><option value="hospital">Hospital</option><option value="park">Parque</option>
-          </select>
           <input id="atlasMapSearch" class="atlas-map-search" type="search" placeholder="Buscar qualquer lugar do mundo..." aria-label="Buscar cidade no mapa">
         </div>
         <div id="atlasRealMap" class="atlas-real-map" role="region" aria-label="Mapa geográfico mundial baseado em OpenStreetMap"></div>
@@ -196,7 +191,7 @@
   
   <script type="module">
     try {
-      await import("./src/main.js?v=18");
+      await import("./src/main.js?v=17");
     } catch (error) {
       console.error("ATLAS: falha ao iniciar o jogo", error);
       const notice = document.getElementById("storageNotice");

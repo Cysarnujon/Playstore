@@ -46,7 +46,6 @@ export function createWorld(name = "Meu primeiro mundo", idFactory = makeId, now
       { id: idFactory(), name: "Sala", icon: "🛋️", x: 6, y: 4 }
     ] },
     characters: [baby, caregiver],
-    mapBuildings: [],
     careRelationships: [{ id: idFactory(), worldId, caregiverId, dependentId: babyId, careType: "primary" }],
     events: [{
       id: idFactory(), worldId, type: "world_created", occurredAt: 0,
