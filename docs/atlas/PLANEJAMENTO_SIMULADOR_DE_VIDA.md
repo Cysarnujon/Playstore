@@ -305,11 +305,20 @@ Exemplo de funcionamento futuro:
 1. Dois personagens adultos, controlados por jogadores existentes, podem desenvolver um relacionamento.
 2. Eles podem decidir ter filhos ou pode ocorrer uma gravidez não planejada, conforme as regras da simulação.
 3. Se ocorrer uma gravidez, o mundo acompanha sua evolução e o nascimento acontece como consequência dos acontecimentos da vida dos personagens.
-4. O bebê passa a existir no mundo independentemente de já haver alguém esperando para controlá-lo.
-5. Quando houver um novo jogador disponível e uma oportunidade compatível, esse jogador poderá assumir o papel daquele bebê e viver sua trajetória desde o nascimento.
-6. Se nenhum novo jogador assumir o bebê, ele continua existindo como personagem simulado pelo próprio jogo, sem interromper a história da família.
+4. Depois do nascimento, os jogadores responsáveis pela situação familiar decidem como será o cuidado com o bebê: criá-lo, encaminhá-lo para adoção ou abandoná-lo, conforme as regras e consequências que ainda serão projetadas.
+5. Se o bebê for disponibilizado para adoção, outros jogadores poderão assumir a responsabilidade por ele e passar a cuidar dele. Assim, um jogador poderá entrar na história como responsável/adotante de uma criança que já nasceu no mundo.
+6. A responsabilidade pelo bebê deverá ser representada no sistema familiar: quem cuida, quem possui vínculo legal/social dentro da ficção do jogo e como isso afeta parentesco, convivência e álbum Minha Vida.
+7. Se ninguém assumir a responsabilidade, o jogo deverá continuar simulando o destino e os cuidados da criança, de acordo com as regras de adoção, proteção e abandono que ainda serão definidas. A criança não desaparece nem deixa de existir apenas por não haver um jogador para controlá-la.
 
-Portanto, **criar uma conta ou entrar no jogo não gera automaticamente uma gravidez nem faz alguém nascer como filho de outro jogador**. A oportunidade de controlar um bebê surge a partir dos nascimentos que realmente acontecem no mundo simulado. A entrada de jogadores deve se adaptar à vida do mundo, e não obrigar o mundo a criar filhos para acomodar novas contas.
+Portanto, **criar uma conta ou entrar no jogo não gera automaticamente uma gravidez nem faz alguém nascer como filho de outro jogador**. Os nascimentos surgem dos acontecimentos e relacionamentos do mundo. Depois, as decisões dos personagens sobre cuidado, adoção ou abandono podem abrir oportunidades para outros jogadores assumirem a responsabilidade por uma criança já existente.
+
+### 20.2. Cuidado, adoção e abandono — regras a projetar
+
+- Os jogadores envolvidos na situação familiar poderão decidir cuidar da criança ou encaminhá-la para adoção.
+- Outros jogadores poderão assumir a responsabilidade por uma criança disponibilizada para adoção, passando a participar de sua vida desde a fase em que ela estiver.
+- O abandono é uma possibilidade narrativa mencionada pelo usuário, mas deverá ter consequências próprias e coerentes no mundo — por exemplo, intervenção de responsáveis, serviços de proteção ou instituições disponíveis naquela época e local.
+- A adoção e a responsabilidade pela criança deverão ser diferenciadas da filiação biológica, mantendo um histórico claro de origem, responsáveis e vínculos afetivos.
+- A criança deverá continuar existindo e recebendo cuidados mesmo quando nenhum jogador assumir seu controle.
 
 ### Questões ainda não definidas
 
