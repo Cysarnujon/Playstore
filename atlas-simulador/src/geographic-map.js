@@ -1,36 +1,58 @@
-const CENTER = [-51.5034, -27.1726];
-const EMBED_URL = "https://www.openstreetmap.org/export/embed.html?bbox=-51.56%2C-27.22%2C-51.45%2C-27.12&layer=mapnik&marker=-27.1726%2C-51.5034";
+const MAP_ID = "1_eZysfpTQSch6ckl9bRIlaikzaKe_uo";
+const EMBED_URL = "https://www.google.com/maps/d/embed?mid=" + MAP_ID;
+const FULL_MAP_URL = "https://www.google.com/maps/d/viewer?mid=" + MAP_ID;
 let initialized = false;
 
-export function initializeAtlasMap() {
-  const container = document.getElementById("atlasRealMap");
+function setStatus(message) {
   const status = document.getElementById("atlasMapStatus");
-  if (!container) return;
+  if (status) status.textContent = message;
+}
 
-  // Use the native OpenStreetMap embed directly. This avoids waiting for
-  // MapLibre/WebGL/CDN assets, which frequently fail inside mobile WebViews.
-  if (!initialized || !container.querySelector("iframe")) {
-    container.replaceChildren();
-    const frame = document.createElement("iframe");
-    frame.title = "Mapa de Joaçaba e Herval d’Oeste";
-    frame.src = EMBED_URL;
+function showMap() {
+  const container = document.getElementById("atlasRealMap");
+  if (!container) return;
+  let frame = container.querySelector("iframe");
+  if (!frame) {
+    frame = document.createElement("iframe");
+    frame.title = "Mapa personalizado do Google My Maps";
     frame.loading = "eager";
     frame.allow = "fullscreen";
     frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.setAttribute("allowfullscreen", "");
     frame.style.cssText = "display:block;width:100%;height:100%;min-height:360px;border:0;background:#e8eee5";
-    container.append(frame);
-    initialized = true;
+    container.replaceChildren(frame);
   }
+  if (!initialized) {
+    frame.src = EMBED_URL;
+    initialized = true;
+    setStatus("Abrindo o mapa que foi adicionado ao ATLAS…");
+    frame.addEventListener("load", () => setStatus("Mapa do Google My Maps carregado. Arraste para navegar e use os controles de zoom."), { once: true });
+  }
+}
 
-  if (status) status.textContent = "Mapa de Joaçaba e Herval d’Oeste · OpenStreetMap · modo 2D";
-  const centerButton = document.getElementById("atlasMapCenter");
-  if (centerButton && !centerButton.dataset.bound) {
-    centerButton.dataset.bound = "true";
-    centerButton.addEventListener("click", () => {
+export function initializeAtlasMap() {
+  const container = document.getElementById("atlasRealMap");
+  if (!container) return;
+  showMap();
+
+  const reloadButton = document.getElementById("atlasMapCenter");
+  if (reloadButton && !reloadButton.dataset.bound) {
+    reloadButton.dataset.bound = "true";
+    reloadButton.addEventListener("click", () => {
       const frame = container.querySelector("iframe");
-      if (frame) frame.src = EMBED_URL;
+      if (frame) {
+        frame.src = EMBED_URL;
+        setStatus("Recarregando o mapa do Google My Maps…");
+      }
     });
   }
+
+  const openButton = document.getElementById("atlasMapOpen");
+  if (openButton && !openButton.dataset.bound) {
+    openButton.dataset.bound = "true";
+    openButton.addEventListener("click", () => window.open(FULL_MAP_URL, "_blank", "noopener"));
+  }
+
   const flatButton = document.getElementById("atlasMapFlat");
   const threeDButton = document.getElementById("atlasMap3d");
   if (flatButton) flatButton.hidden = true;
