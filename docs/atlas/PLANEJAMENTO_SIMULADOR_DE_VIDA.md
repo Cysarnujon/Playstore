@@ -414,3 +414,128 @@ Os sistemas deverão trabalhar em conjunto:
 4. Depois, conectar esses sistemas ao motor de eventos e à simulação do mundo.
 
 **Estado:** prioridade confirmada pelo usuário; características, regras, dados e funcionamento detalhado ainda pendentes. Nenhum código do jogo foi alterado.
+
+## 23. Arquitetura da sociedade viva — cinco pilares conectados
+
+**Direção aprovada pelo usuário:** planejar como o mundo do ATLAS funciona por trás das histórias, conectando personalidade, memória, acontecimentos reais, simulação independente do mundo e consequências. A visão é simular uma sociedade inteira, e não somente a vida do personagem do jogador.
+
+Esta seção amplia o planejamento conceitual. Não significa que os sistemas estejam implementados nem que todos os detalhes técnicos estejam decididos.
+
+### 23.1. Pilar 1 — Personalidade e comportamento humano
+
+Cada personagem deverá possuir características individuais que influenciam sua percepção, comportamento, decisões e relacionamentos.
+
+Dimensões a projetar:
+- Personalidade e temperamento.
+- Medos, sonhos, objetivos e motivações.
+- Qualidades, dificuldades e defeitos.
+- Gostos, interesses e preferências.
+- Crenças, valores e limites pessoais.
+- Habilidades, conhecimentos e limitações.
+- Hábitos e formas de reagir a situações.
+
+A personalidade não deverá ser um rótulo fixo. Deverá considerar desenvolvimento, idade, experiências, criação, cultura, ambiente e circunstâncias. Personagens com características semelhantes ainda poderão reagir de formas diferentes.
+
+### 23.2. Pilar 2 — Memória e consequências ao longo da vida
+
+Os personagens deverão carregar efeitos de experiências anteriores. A memória fará a ligação entre passado, presente e decisões futuras.
+
+Exemplos que o sistema deverá conseguir representar:
+- Uma infância difícil pode influenciar a confiança, o comportamento e as relações na vida adulta.
+- Uma amizade antiga pode permanecer importante durante décadas.
+- Uma traição pode dificultar a confiança em relacionamentos futuros.
+- Uma conquista pode gerar experiência, reconhecimento ou novas oportunidades.
+- A forma como alguém foi criado pode influenciar como educa os próprios filhos, sem determinar inevitavelmente seu comportamento.
+
+A memória deverá considerar relevância, intensidade, contexto e interpretação da experiência. As consequências poderão ser emocionais, sociais, familiares, educacionais ou econômicas. Não deverão ser automáticas nem iguais para todas as pessoas.
+
+**Distinção importante:** a memória psicológica e comportamental dos personagens não é a mesma coisa que o álbum colecionável Minha Vida. O álbum registra acontecimentos; a memória influencia como o personagem vive e interpreta sua história.
+
+### 23.3. Pilar 3 — Biblioteca de acontecimentos reais
+
+O ATLAS deverá possuir uma biblioteca organizada de situações inspiradas em casos, pesquisas e experiências documentadas da vida real. Essa biblioteca servirá como referência para criar acontecimentos coerentes, e não como uma lista de eventos aleatórios.
+
+Cada situação poderá ser catalogada por:
+- Faixa etária e fase da vida.
+- País, região, cultura e contexto social.
+- Época histórica.
+- Situação financeira e condições de moradia.
+- Saúde, deficiência, necessidades e acesso a serviços.
+- Estrutura familiar, parentesco e responsabilidades.
+- Educação, profissão e trabalho.
+- Amizades, conflitos e relacionamentos.
+- Contexto ambiental, institucional e comunitário.
+
+Cada acontecimento deverá ter requisitos de contexto, possíveis participantes, fatores que influenciam sua ocorrência, resultados plausíveis e consequências possíveis. A mesma situação poderá produzir resultados diferentes conforme as pessoas e circunstâncias.
+
+**Critério de autenticidade:** pesquisar fontes confiáveis, respeitar privacidade, evitar exposição de pessoas identificáveis e distinguir fatos documentados de interpretações ou cenários fictícios. Histórias compostas e personagens fictícios poderão representar padrões reais sem reproduzir indevidamente a história privada de alguém.
+
+### 23.4. Pilar 4 — Mundo independente e sociedade em funcionamento
+
+**Direção aprovada:** o mundo não deverá existir apenas quando o jogador toma decisões. A sociedade deverá continuar funcionando enquanto o personagem do jogador estuda, trabalha, dorme ou está ausente.
+
+O mundo deverá simular, dentro dos limites técnicos definidos futuramente:
+- Personagens que possuem rotinas, objetivos, necessidades e relações próprias.
+- Pessoas que estudam, trabalham, mudam de profissão e procuram oportunidades.
+- Famílias que se formam, têm filhos, cuidam de crianças, enfrentam conflitos e envelhecem.
+- Gravidez, nascimento, adoção e mudanças na estrutura familiar como acontecimentos da simulação.
+- Amizades, relacionamentos, separações, conflitos, cooperação e vida comunitária.
+- Acontecimentos econômicos, culturais, políticos, ambientais e institucionais que afetam a população.
+- Gerações que nascem, crescem, vivem e deixam descendentes ou legado.
+
+O personagem do jogador será parte desse mundo, não o centro causal de tudo o que acontece. Eventos poderão ocorrer sem sua presença ou conhecimento imediato; ele poderá descobrir alguns deles por conversas, notícias, relações, documentos ou consequências observáveis.
+
+O mundo deverá manter continuidade temporal e causal. Personagens não jogadores não podem simplesmente desaparecer ou ficar congelados quando o jogador não os observa.
+
+**Questões técnicas pendentes:** quantidade de personagens simulados, nível de detalhe por distância/importância, atualização do mundo quando o jogador estiver offline, sincronização temporal, desempenho e persistência dos acontecimentos.
+
+### 23.5. Pilar 5 — Consequências, responsabilidade e contexto
+
+As decisões deverão produzir resultados plausíveis, considerando contexto e responsabilidade, sem reduzir situações complexas a escolhas simples de certo ou errado.
+
+Exemplo de referência: abandonar uma criança não deverá ser apenas uma opção de menu. A situação poderá afetar a criança, os responsáveis, familiares, relações, instituições e serviços de proteção existentes naquele país e época.
+
+O sistema deverá considerar:
+- Quem tomou a decisão e quais responsabilidades possuía.
+- Idade, dependência e vulnerabilidade das pessoas envolvidas.
+- Condições familiares, econômicas, culturais e institucionais.
+- Consequências imediatas e efeitos que podem surgir anos depois.
+- Reações de outras pessoas e instituições.
+- Possibilidades de apoio, reparação, proteção, mudança e recuperação.
+- Resultados diferentes conforme contexto e circunstâncias.
+
+O jogo deverá evitar julgamentos automáticos e consequências moralistas simplificadas. Também não deverá tratar situações graves como entretenimento sem contexto: a representação precisa ser respeitosa e compatível com a decisão de manter o ATLAS baseado em situações reais.
+
+### 23.6. Como os cinco pilares trabalham juntos
+
+Os pilares não serão sistemas isolados. O objetivo é formar um ciclo de simulação conectado:
+
+1. A sociedade e o contexto criam condições e oportunidades.
+2. A biblioteca de acontecimentos fornece situações plausíveis para aquele contexto.
+3. A personalidade influencia como cada personagem percebe e reage.
+4. As decisões e ações produzem consequências para si e para outras pessoas.
+5. As experiências geram memórias e podem modificar comportamentos futuros.
+6. Os acontecimentos alteram famílias, relações, instituições e a própria sociedade.
+7. O mundo continua evoluindo e produzindo novas situações para outras pessoas e gerações.
+
+Exemplo: uma família enfrenta uma crise financeira. Isso pode afetar moradia, alimentação, estudos, saúde e relacionamentos. Cada integrante reage conforme personalidade, idade, memória e recursos disponíveis. As decisões podem aproximar ou afastar pessoas, gerar mudanças de cidade ou profissão e influenciar a trajetória dos filhos. Enquanto isso, vizinhos, colegas e outras famílias continuam vivendo suas próprias histórias.
+
+### 23.7. Visão de sociedade inteira
+
+**Visão central aprovada pelo usuário:** o ATLAS deverá simular uma sociedade inteira. O jogador acompanha e influencia sua própria trajetória, mas milhares de outras histórias poderão acontecer ao redor dele.
+
+Essa sociedade deverá conter famílias, amizades, conflitos, nascimentos, adoções, profissões, instituições, comunidades e gerações. O número de personagens e o grau de simulação serão definidos por critérios técnicos de desempenho e escala; a expressão “milhares” representa a visão de mundo, não uma quantidade já garantida na primeira versão.
+
+O modo individual deverá funcionar mesmo sem outros jogadores. A maior parte da população poderá ser simulada pelo próprio jogo. Uma integração futura permitirá que jogadores assumam personagens dentro de famílias e relações já existentes, conforme as regras da seção 20.
+
+### 23.8. Ordem de prioridade do planejamento
+
+Prioridade conceitual proposta e confirmada pelo usuário:
+1. Detalhar personalidade e comportamento humano.
+2. Detalhar memória e efeitos das experiências.
+3. Projetar a biblioteca de acontecimentos reais e seus critérios de pesquisa.
+4. Projetar o motor de simulação independente do mundo.
+5. Definir o cálculo de consequências e responsabilidades.
+6. Integrar e testar a interação entre os cinco pilares.
+
+**Estado:** os cinco pilares e a visão de sociedade inteira foram confirmados como direção de planejamento. Modelos de dados, algoritmos, escala, fontes, regras de simulação e implementação continuam pendentes. Nenhum código do jogo foi alterado.
