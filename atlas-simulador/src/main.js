@@ -201,10 +201,7 @@ function selectCityPlace(placeId) {\n  if (!getCityPlace(placeId)) return;\n  st
         tile.setAttribute("aria-label", place.name + " — " + place.neighborhood);
         if (place.id === state.selectedCityPlaceId) tile.classList.add("selected");
         tile.addEventListener("click", () => {
-          state.selectedCityPlaceId = place.id;
-          state.cityInteriorOpen = false;
-          renderCityMap();
-          renderCityPlace();
+          selectCityPlace(place.id);
         });
       } else {
         tile.textContent = cityTileAt(x, y) === "tree" ? "🌲" : cityTileAt(x, y) === "river" ? "〰️" : cityTileAt(x, y) === "bridge" ? "═" : "";
