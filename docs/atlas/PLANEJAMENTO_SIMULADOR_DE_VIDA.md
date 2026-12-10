@@ -1011,3 +1011,65 @@ Mapa amplo, marketplace, multiplayer, empresas, construção avançada e popula�
 Cada etapa exige testes unitários, integração, persistência, regressão e build. O multiplayer só poderá ser considerado depois de o modo individual estar estável e de haver projeto de segurança próprio.
 
 **Estado:** arquitetura técnica documentada; nenhuma implementação foi iniciada. Próxima etapa: detalhar o modelo de dados e os casos de uso do protótipo vertical, validar as decisões mínimas de produto e apresentar o escopo para autorização específica.
+
+
+## 29. Decisão confirmada: simulador híbrido com cartas e mundo visual
+
+**Decisão do usuário (10/12/2026):** o futuro do ATLAS será híbrido. O simulador deverá usar cartas como interface e também apresentar um mundo visual.
+
+### 29.1. Princípio de produto
+
+O simulador terá duas formas complementares e sincronizadas de interação com a mesma simulação:
+
+1. **Interface por cartas:** cartões interativos para consultar e acionar personagens, lugares, propriedades, objetos, profissões, habilidades, missões, relações e acontecimentos.
+2. **Mundo visual:** ambiente navegável/observável no qual o jogador reconhece locais, personagens, casas, deslocamentos, rotinas e eventos.
+
+Não serão dois jogos com estados separados. Uma única fonte de verdade alimentará as duas representações. Uma alteração feita por uma carta deverá aparecer no mundo visual, e uma ação iniciada no mundo visual deverá atualizar as cartas e os dados correspondentes.
+
+### 29.2. Exemplos de interação
+
+- Abrir a carta de um personagem mostra perfil, idade, personalidade, necessidades, relações, inventário e histórico.
+- Selecionar o personagem no mundo visual abre a mesma ficha/carta.
+- Usar uma carta de objeto aplica a ação ao personagem ou local válido e atualiza o cenário.
+- Abrir a carta de uma casa mostra moradores, cômodos, propriedade e estado; o mundo visual mostra a casa e seus espaços conforme a fase de construção.
+- Uma missão ou evento aparece como carta informativa/acionável e também pode ser representado no local e na situação correspondente do mundo.
+- Mudanças de tempo, relações, necessidades e economia devem ser refletidas nas duas interfaces.
+
+### 29.3. Separação entre coleção e simulador
+
+A coleção de cartas existente em `cartas/index.html` continua preservada como experiência própria do repositório. A decisão híbrida não autoriza substituir, reescrever ou misturar automaticamente o código, os baralhos ou o salvamento da coleção com o simulador.
+
+A relação entre as experiências será definida posteriormente. Se houver compartilhamento, deverá ocorrer por modelos/contratos explícitos, com migração e testes de não regressão. O simulador não poderá depender do funcionamento interno da coleção atual.
+
+### 29.4. Consequências para a arquitetura
+
+- O domínio e o motor de simulação permanecem independentes da interface.
+- A camada de interface passa a ter duas apresentações: componentes de cartas e mundo visual.
+- Ambas chamam os mesmos casos de uso e consultam os mesmos modelos de estado.
+- Seleção de personagem/local deve manter identidade compartilhada entre as duas vistas.
+- Eventos e mudanças de estado precisam emitir atualizações observáveis para ambas as vistas.
+- A navegação deverá permitir alternar entre cartas e mundo sem perder o contexto selecionado.
+- O protótipo vertical deverá validar pelo menos um fluxo iniciado por carta e outro iniciado no mundo visual.
+- A implementação visual será progressiva: primeiro uma representação simples do local inicial e dos personagens essenciais; mapa amplo, animações complexas e mundo em grande escala ficam para fases posteriores.
+
+### 29.5. Critérios de aceitação da experiência híbrida
+
+1. Uma entidade possui um identificador único e o mesmo estado nas duas interfaces.
+2. Abrir um personagem por carta ou selecioná-lo no mundo mostra a mesma ficha.
+3. Uma ação válida iniciada por carta altera o estado central e a representação visual.
+4. Uma ação válida iniciada no mundo altera o estado central e a carta correspondente.
+5. Trocar de interface não duplica personagens, itens, dinheiro, eventos ou recompensas.
+6. O estado permanece correto após salvar, fechar e restaurar o mundo.
+7. A coleção atual continua funcionando sem regressão e sem compartilhamento implícito de armazenamento.
+
+### 29.6. Próximo trabalho documental
+
+Atualizar a arquitetura técnica, o modelo de dados e os casos de uso para contemplar:
+- identificadores e referências comuns;
+- seleção e contexto compartilhados;
+- comandos iniciados por cartas ou pelo mundo;
+- atualização sincronizada das representações;
+- estado visual derivado dos dados do mundo, sem criar uma simulação paralela;
+- testes de integração e E2E dos dois caminhos de interação.
+
+**Estado:** decisão de produto confirmada e registrada. Nenhuma dessas funcionalidades foi implementada ainda. A autorização continua limitada à documentação até aprovação específica da implementação.
