@@ -4,8 +4,8 @@ Repositório de jogos e experiências web.
 
 ## Projetos
 
-- **ATLAS — Simulador de Vida:** projeto em planejamento. A visão, decisões, estado atual, próxima etapa e backlog estão registrados abaixo e em `docs/atlas/PLANEJAMENTO_SIMULADOR_DE_VIDA.md`.
-- **ATLAS — Coleção de Cartas:** jogo web mobile já implementado em `cartas/index.html`. É um projeto existente e distinto do simulador de vida.
+- **ATLAS — Experiência híbrida:** o produto terá coleção de cartas e simulador de vida. No simulador, cartas serão uma interface de interação sincronizada com um mundo visual; não serão apenas itens decorativos.
+- **ATLAS — Coleção de Cartas:** jogo web mobile já implementado em `cartas/index.html`. Continua preservado como experiência própria; qualquer integração futura com o simulador deverá usar contratos explícitos, sem acoplamento ou alteração automática do jogo atual.
 - **Snake IO:** jogo de cobra em `snake-io/index.html`.
 - **RPG:** protótipo em `rpg/index.html`.
 
@@ -21,7 +21,7 @@ O jogador começa uma vida como bebê. País, região, época, família, condiç
 
 **Princípio central:** cada personagem terá uma trajetória própria. Pessoas em circunstâncias parecidas ainda poderão viver experiências e tomar decisões diferentes.
 
-> **Estado real:** planejamento conceitual. Os sistemas descritos neste documento são objetivos e decisões de projeto; não devem ser considerados funcionalidades já implementadas. O código atual de `cartas/index.html` pertence ao jogo de coleção de cartas.
+> **Estado real:** planejamento conceitual. A decisão de produto está confirmada: o simulador terá duas representações sincronizadas do mesmo estado — cartas interativas e mundo visual. Os sistemas descritos neste documento são objetivos e decisões de projeto; não devem ser considerados funcionalidades já implementadas. O código atual de `cartas/index.html` pertence à coleção existente e permanece preservado.
 
 ## O que já definimos
 
@@ -53,19 +53,19 @@ Os pilares deverão funcionar conectados, formando um ciclo de vida e sociedade:
 
 ## Onde paramos
 
-**Último marco confirmado:** commit `50dcb7ea6359f5df7356527924995e7bbf9dc7d2` — `docs(atlas): planejar arquitetura da sociedade viva` (10/12/2026).
+**Último marco confirmado antes da decisão híbrida:** commit `66377a49f5e4fa462de668c40e3c365e0a239c60` — `docs(atlas): atualizar continuidade da arquitetura técnica` (10/12/2026).
 
 Nesse marco, os cinco pilares foram registrados e a visão de simular uma sociedade inteira foi confirmada. O trabalho realizado foi documental: nenhum dos cinco pilares foi implementado no código do jogo.
 
-**Etapa atual:** especificação funcional integrada e arquitetura técnica documentadas (seção 25 e seção 28 do planejamento). Próxima atividade: detalhar o modelo de dados e os casos de uso do protótipo vertical, validar as decisões mínimas de produto e preparar o escopo para autorização de implementação.
+**Etapa atual:** visão híbrida confirmada; especificação funcional e arquitetura técnica em atualização para contemplar cartas interativas + mundo visual sincronizados. Próxima atividade: detalhar o modelo de dados e os casos de uso do protótipo vertical já considerando as duas representações.
 
 ## Próximos passos — ordem de trabalho
 
 A continuidade deve seguir esta sequência, atualizando este README e o documento de planejamento ao concluir cada etapa:
 
-- [ ] **1. Validação de produto:** confirmar tempo, controle, cenário inicial, dificuldade, legado, plataforma e limites de conteúdo.
+- [x] **1. Direção principal do produto:** simulador híbrido com cartas como interface e mundo visual sincronizado. Permanecem pendentes tempo, controle detalhado, cenário inicial, dificuldade, legado, plataforma e limites de conteúdo.
 - [x] **2. Arquitetura técnica:** documentar tecnologias propostas, separação do projeto, módulos, persistência, motor de simulação, testes, segurança e fases técnicas. Documento: `docs/atlas/ARQUITETURA_TECNICA.md`.
-- [ ] **3. Modelo de dados e casos de uso:** detalhar campos, tipos, relações, invariantes e comandos do protótipo vertical.
+- [ ] **3. Arquitetura da experiência híbrida + modelo de dados:** detalhar cartas interativas, mundo visual, sincronização de estado, campos, tipos, relações, invariantes e comandos do protótipo vertical.
 - [ ] **4. Validação do protótipo:** confirmar cenário inicial, tempo, controle, avanço offline e critérios de aceitação.
 - [ ] **5. Autorização de implementação:** apresentar escopo, riscos e alterações previstas para aprovação específica do usuário.
 - [ ] **6. Construção por fases:** implementar e validar uma fase de cada vez, preservando o ATLAS — Coleção de Cartas.
@@ -189,6 +189,14 @@ Objetivo definido; dados e regras especificados; dependências mapeadas; entrada
 **Estado:** planejamento funcional ampliado. Nada nesta seção significa que o simulador foi implementado. O documento principal contém a especificação detalhada e os cenários de aceitação.
 
 ---
+
+## Decisão de produto confirmada — experiência híbrida
+
+O usuário confirmou em 10/12/2026 que o ATLAS terá os dois elementos: cartas como interface e um mundo visual. No simulador, ambos representam o mesmo mundo e o mesmo estado dos personagens. O jogador poderá consultar/acionar um personagem por sua carta ou encontrá-lo no ambiente visual; uma ação feita em uma representação deverá refletir na outra.
+
+As cartas poderão representar personagens, locais, casas, objetos, profissões, habilidades, missões e acontecimentos, conforme regras futuras. O mundo visual permitirá observar locais, deslocamentos, rotinas e acontecimentos. As cartas não substituem o mundo, e o mundo não elimina a interface por cartas.
+
+A coleção atual em `cartas/index.html` permanece preservada e independente nesta etapa. Não assumir que seus baralhos, cartas ou armazenamento serão automaticamente compartilhados com o simulador. Uma integração futura deverá ser especificada por contratos de dados e testes de não regressão.
 
 ## Documentos principais de planejamento
 
