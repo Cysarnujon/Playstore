@@ -1,63 +1,39 @@
-const CENTER = [-27.17, -51.50];
-const BOUNDS = [[-27.23, -51.57], [-27.11, -51.42]];
-let atlasMap = null;
+const GOOGLE_MAP_EMBED = "https://www.google.com/maps?q=Joa%C3%A7aba%2C%20SC%20e%20Herval%20d%27Oeste%2C%20SC&z=14&output=embed";
+const GOOGLE_MAP_PAGE = "https://www.google.com/maps/search/?api=1&query=Joa%C3%A7aba%2C%20SC%20e%20Herval%20d%27Oeste%2C%20SC";
 
 export function initializeAtlasMap() {
   const container = document.getElementById("atlasRealMap");
   const status = document.getElementById("atlasMapStatus");
   if (!container) return;
 
-  if (!window.L) {
-    if (status) status.textContent = "Não foi possível carregar o motor visual do mapa. Verifique a conexão e tente novamente.";
-    return;
+  if (!container.querySelector("iframe")) {
+    const frame = document.createElement("iframe");
+    frame.title = "Google Maps — Joaçaba e Herval d’Oeste, Santa Catarina";
+    frame.src = GOOGLE_MAP_EMBED;
+    frame.loading = "lazy";
+    frame.referrerPolicy = "no-referrer-when-downgrade";
+    frame.allowFullscreen = true;
+    frame.setAttribute("aria-label", frame.title);
+    container.replaceChildren(frame);
+    if (status) status.textContent = "Google Maps carregado. Use os controles do próprio mapa para mover e aproximar.";
   }
-
-  if (!atlasMap) {
-    container.replaceChildren();
-    atlasMap = window.L.map(container, {
-      zoomControl: true,
-      scrollWheelZoom: true,
-      preferCanvas: true
-    }).setView(CENTER, 14);
-
-    window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(atlasMap);
-
-    window.L.marker(CENTER).addTo(atlasMap)
-      .bindPopup("<strong>Joaçaba e Herval d’Oeste</strong><br>Santa Catarina, Brasil")
-      .openPopup();
-
-    window.L.rectangle(BOUNDS, {
-      color: "#526d55",
-      weight: 1,
-      fill: false,
-      dashArray: "5 6"
-    }).addTo(atlasMap);
-
-    if (status) status.textContent = "Mapa geográfico carregado. Arraste para explorar, use + e − para aproximar e toque no marcador.";
-    atlasMap.on("tileerror", () => {
-      if (status) status.textContent = "Algumas imagens do mapa não carregaram. Verifique a conexão; o mapa tentará novamente.";
-    });
-  }
-
-  requestAnimationFrame(() => atlasMap.invalidateSize());
 
   const reload = document.getElementById("atlasMapCenter");
   if (reload && !reload.dataset.bound) {
     reload.dataset.bound = "true";
+    reload.textContent = "Recarregar Google Maps";
     reload.addEventListener("click", () => {
-      atlasMap.setView(CENTER, 14);
-      if (status) status.textContent = "Mapa centralizado em Joaçaba e Herval d’Oeste.";
+      const frame = container.querySelector("iframe");
+      if (frame) frame.src = GOOGLE_MAP_EMBED;
+      if (status) status.textContent = "Google Maps recarregado.";
     });
   }
 
   const full = document.getElementById("atlasMapFlat");
   if (full && !full.dataset.bound) {
     full.dataset.bound = "true";
-    full.textContent = "Ver região";
-    full.addEventListener("click", () => atlasMap.fitBounds(BOUNDS));
+    full.textContent = "Abrir no Google Maps";
+    full.addEventListener("click", () => window.open(GOOGLE_MAP_PAGE, "_blank", "noopener,noreferrer"));
   }
 
   const threeD = document.getElementById("atlasMap3d");
