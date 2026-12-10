@@ -4,7 +4,7 @@ import {
 } from "./domain.js";
 import { hasSavedWorld, loadWorld, saveWorld } from "./persistence.js";
 import { CITY, cityTileAt, getCityPlace } from "./city.js";
-import { initializeAtlasMap } from "./geographic-map.js?v=10";
+import { focusAtlasPlace, initializeAtlasMap, updateAtlasMapPlaces } from "./geographic-map.js?v=11";
 
 const byId = (id) => document.getElementById(id);
 const state = { world: null, selectedId: null, activeTab: "worldPanel", lastTickAt: 0, lastSaveAt: 0, toastTimer: null, selectedCityPlaceId: "prefeitura", cityInteriorOpen: false };
@@ -54,7 +54,7 @@ function activateTab(tabId) {
     panel.hidden = !active;
     panel.classList.toggle("active", active);
   });
-  if (tabId === "cityPanel") requestAnimationFrame(() => initializeAtlasMap());
+  if (tabId === "cityPanel") requestAnimationFrame(() => initializeAtlasMap(CITY.places, state.selectedCityPlaceId, selectCityPlace));
 }
 
 function createActionButtons(container, source) {
@@ -184,7 +184,7 @@ function renderScene() {
 }
 
 
-function renderCityMap() {
+function selectCityPlace(placeId) {\n  if (!getCityPlace(placeId)) return;\n  state.selectedCityPlaceId = placeId;\n  state.cityInteriorOpen = false;\n  renderCityMap();\n  renderCityPlace();\n}\n\nfunction renderCityMap() {
   const grid = byId("cityGrid");
   if (!grid) return;
   grid.replaceChildren();
@@ -215,7 +215,7 @@ function renderCityMap() {
     }
   }
   const legend = byId("cityLegend");
-  legend.textContent = "🌲 Árvores · 〰️ Rio · ═ Ponte · ■ Ruas · 🏢 Locais públicos e comércios";
+  legend.textContent = "🌲 Árvores · 〰️ Rio · ═ Ponte · ■ Ruas · 🏢 Locais públicos e comércios";\n  updateAtlasMapPlaces(CITY.places, state.selectedCityPlaceId, selectCityPlace);
 }
 
 function renderCityPlace() {
@@ -455,7 +455,7 @@ function tick() {
   }
 }
 
-byId("cityInteriorButton").addEventListener("click", () => { state.cityInteriorOpen = !state.cityInteriorOpen; renderCityPlace(); });
+byId("cityInteriorButton").addEventListener("click", () => { state.cityInteriorOpen = !state.cityInteriorOpen; renderCityPlace(); });\nbyId("cityFocusButton").addEventListener("click", () => {\n  activateTab("cityPanel");\n  requestAnimationFrame(() => {\n    initializeAtlasMap(CITY.places, state.selectedCityPlaceId, selectCityPlace);\n    focusAtlasPlace(state.selectedCityPlaceId);\n  });\n});
 document.querySelectorAll(".tab-button").forEach((button) => {
   button.addEventListener("click", () => activateTab(button.dataset.tab));
 });
