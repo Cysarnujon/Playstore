@@ -47,3 +47,26 @@ A primeira etapa de movimentação e atividades foi integrada ao protótipo. O p
 
 
 As atividades agora têm efeitos visíveis: descansar recupera energia de Alex; preparar alimento acrescenta uma porção ao estoque; arrumar a casa aumenta a limpeza; brincar aumenta a tranquilidade de Lia. A ficha de Alex mostra energia, estoque de alimentos e limpeza. A linha do tempo usa títulos próprios para movimento, atividade e cuidado autônomo.
+
+
+## Próximas evoluções confirmadas
+
+### 1. Rotinas diárias inteligentes
+- [ ] Personagens acordam, fazem refeições, descansam, estudam, trabalham, visitam lugares e conversam.
+- [ ] Cada NPC escolhe atividades considerando horário, necessidades, personalidade, objetivos e relações.
+- [ ] Criar agendas, destinos, interesses e atividades com estados (planejada, deslocando, executando, concluída ou interrompida).
+- [ ] O mundo deve parecer vivo sem depender de comandos constantes do jogador.
+- [ ] Integrar rotinas ao relógio, navegação, necessidades, relações e histórico, sem executar ações duplicadas.
+
+### 2. Primeira cidade — Vale do Sol
+A primeira cidade do ATLAS foi criada como cenário urbano inicial, com mapa próprio, bairros e locais selecionáveis:
+- [x] Centro, bairros residenciais, comerciais, da saúde, ribeirinho e industrial.
+- [x] Ruas, cruzamentos, rio, ponte, árvores, áreas verdes e parque.
+- [x] Prefeitura, hospital, escola, creche, igreja, delegacia, bombeiros, banco, supermercado, posto de gasolina, biblioteca, farmácia, padaria, restaurante, lojas, oficina e centro esportivo.
+- [x] Cada local possui descrição e uma representação inicial de seus ambientes internos.
+- [ ] Conectar a cidade à movimentação real dos personagens e ao sistema de destinos.
+- [ ] Permitir entrar/sair de edifícios e percorrer ruas e bairros.
+- [ ] Dar funções reais aos estabelecimentos: consultas, escola, compras, trabalho, lazer, serviços públicos e encontros.
+- [ ] Expandir casas, apartamentos, residências, praças, pontos de ônibus, transporte, indústrias e serviços conforme a simulação evoluir.
+
+**Limite desta etapa:** mapa, bairros, pontos de interesse e interiores são uma primeira camada visual e explorável. Ainda não representam simulação funcional de serviços nem deslocamento de personagens pela cidade.
